@@ -1,4 +1,4 @@
-"""MotionWeave 3.0 studio, command line and Model Context Protocol server."""
+"""MotionWeave 3.1 studio, command line and Model Context Protocol server."""
 import argparse
 import json
 from pathlib import Path
@@ -8,7 +8,8 @@ from studio import models
 from studio.rig import require
 from toolkit.library import Library,LIMIT
 from toolkit.service import TOOLS, execute, from_file
-from toolkit.transport import serve, registry, public_error
+from toolkit.transport import serve, registry, public_error, GAME_TOOLS
+from toolkit.catalog import response as visible_response
 
 
 def configure():
@@ -37,10 +38,11 @@ def configure():
 def parser():
     cli=argparse.ArgumentParser(description=__doc__)
     cli.add_argument("--root",type=Path,help="dedicated local workspace (projects, inbox, exports, commands)")
-    cli.add_argument("--version",action="version",version="MotionWeave 3.0.0")
+    cli.add_argument("--version",action="version",version="MotionWeave 3.1.0")
     commands=cli.add_subparsers(dest='command')
     window=commands.add_parser("studio",help="start the local desktop editor")
     window.add_argument("--port",type=int,default=17428)
+    window.add_argument("--all-tools",action="store_true",help="also show the legacy art boards and non-game design tools")
     window.add_argument("--no-browser",action="store_true",help="serve only on 127.0.0.1")
     m=commands.add_parser("mcp",help="start an MCP server over stdin/stdout")
     m.add_argument("--allow-codex",action="store_true",help="allow explicitly requested Codex text generation via the existing CLI subscription")
@@ -48,6 +50,8 @@ def parser():
     spec.add_argument("tool",nargs="?",choices=list(TOOLS))
     call=commands.add_parser("call",help="invoke a registered tool")
     call.add_argument("tool",choices=list(TOOLS))
+    for surface in (m,spec,call):
+        surface.add_argument("--all-tools",action="store_true",help="show extended design and publishing tools")
     src=call.add_mutually_exclusive_group()
     src.add_argument("--json",dest="json_text",help="JSON object or - for stdin")
     src.add_argument("--args-file",type=Path,help="UTF-8 JSON arguments")
@@ -68,15 +72,16 @@ def main():
     configure()
     args=parser().parse_args()
     if args.command=='tools':
-        print(json.dumps(TOOLS[args.tool] if args.tool else registry(),ensure_ascii=False,indent=2))
+        tools=TOOLS if args.all_tools else GAME_TOOLS
+        print(json.dumps(tools.get(args.tool,TOOLS.get(args.tool)) if args.tool else registry(not args.all_tools),ensure_ascii=False,indent=2))
         return 0
     lib=Library(args.root)
     if args.command in (None,"studio"):
         from toolkit.hub import run
-        run(lib,getattr(args,"port",17428),getattr(args,"no_browser",False))
+        run(lib,getattr(args,"port",17428),getattr(args,"no_browser",False),getattr(args,"all_tools",False))
         return 0
     if args.command=="mcp":
-        serve(lib,args.allow_codex)
+        serve(lib,args.allow_codex,not args.all_tools)
         return 0
     if args.command=="import":
         f=args.input.resolve(strict=True)
@@ -88,6 +93,7 @@ def main():
         if raw=='-':raw=sys.stdin.buffer.read(2000001).decode('utf8')
         require(len(raw)<=2000000,"参数过长")
         result=execute(lib,args.tool,json.loads(raw),args.allow_codex)
+        if not args.all_tools:result=visible_response(args.tool,result)
     print(json.dumps(result,ensure_ascii=False))
     return 0
 

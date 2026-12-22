@@ -21,7 +21,7 @@ The Windows build was tested with Python 3.14 x64. From a checkout on Windows, u
 python -m venv .venv
 $py = (Resolve-Path -LiteralPath '.\.venv\Scripts\python.exe').Path
 & $py -m pip install -r requirements.txt
-& $py -B -m unittest -v checks2.test_toolbox checks3.test_creative checks3.test_delivery checks3.test_public
+& $py -B -m unittest -v checks2.test_toolbox checks3.test_creative checks3.test_delivery checks3.test_public checks3.test_playtest
 & $py -B mw.py studio
 ```
 
@@ -42,7 +42,9 @@ Use a fresh build destination. PyInstaller produces both executables under `out/
 ```powershell
 npm install --no-save --package-lock=false --ignore-scripts @modelcontextprotocol/sdk@1.32.2
 $cli = (Resolve-Path -LiteralPath '.\out\build\dist\Windows\mw.exe').Path
-node checks3/standard.cjs offline $cli --root .\out\mcp-work mcp
+node checks3/standard.cjs game $cli --root .\out\mcp-work mcp
+node checks3/standard.cjs offline $cli --root .\out\extended mcp --all-tools
+& $py -B -m checks3.binary .\out\build\dist\Windows .\out\game-tests --games
 & $py -B -m checks3.binary .\out\build\dist\Windows .\out\desktop
 ```
 

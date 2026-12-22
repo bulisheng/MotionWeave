@@ -1,7 +1,8 @@
 import {icon,icons} from '/icons.js';
 import {Player} from '/surface.js';
+import {startPlaytest, showGuide} from '/playtest.js';
 import {startRoom} from '/art.js';
-let room=null,promptOwner=null;
+let room=null,promptOwner=null,level,lastHero='character';
 const $=s=>document.getElementById(s),all=(s,el=document)=>Array.from(el.querySelectorAll(s));
 const e=x=>String(x).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const token=document.querySelector('meta[name=mw-session]').content;
@@ -9,7 +10,7 @@ const clamp=(n,a,b)=>Math.max(a,Math.min(b,n));
 const copy=o=>structuredClone(o);
 const blank=()=>({meta:null,doc:null,dirty:false,seq:0,undo:[],redo:[]});
 const slots={map:blank(),board:blank(),surface:blank(),character:blank()};
-const lang={direction:'项目设定',map:'分层地图',character:'骨骼动画',board:'App / 网页',surface:'网格动画'};
+const lang={level:'关卡联调',direction:'项目设定',map:'分层地图',character:'骨骼动画',board:'App / 网页',surface:'网格动画'};
 const tag={'mw-map-2':'map','mw-surface-1':'surface','mw-board-2':'board','motionweave-1':'character'};
 const artLabels={web:'网页首屏',app:'App 引导页',poster:'竖版海报',icon:'应用图标'};
 const ideas={
@@ -87,6 +88,8 @@ async function history(src,dst){
   await refresh()
 }
 async function replace(next,meta=null,markDirty=false){
+  if(next.format==='mw-level-1'){await level.open(next,meta);return true}
+  if(cfg.gameOnly&&(next.format==='mw-board-2'||next.format==='mw-direction-1'&&next.product!=='game'))throw Error('这是扩展工具的工程。请用 studio --all-tools 启动完整模式，原文件未改变。');
   if(next.format==='mw-direction-1'){await room.planFromFile(next,meta);return true}
   const tab=tag[next.format];if(!tab)throw Error('未知作品格式');
   const prev=slots[tab];
@@ -109,6 +112,8 @@ async function replace(next,meta=null,markDirty=false){
   return true
 }
 async function switchTo(tab,force=false){
+  if(tab==='board'&&cfg.gameOnly)throw Error('当前为游戏模式');
+  if(tab==='surface'||tab==='character')lastHero=tab;
   if(tab===kind&&!force)return;
   if(kind==='character'&&tab!=='character'&&actorReady)await actor('stop');
   if((kind==='map'||kind==='board')&&promptOwner)promptBook.set(promptOwner,$('prompt').value);
@@ -189,13 +194,15 @@ function mapControls(){
   $('transport').innerHTML=btn('panPlay',moving?'停止视差':'视差预览',moving?'pause':'play',moving?'on':'secondary')+
     '<input type="range" min="-90" max="90" class="wideControl" aria-label="横向镜头" id="lookX" value="'+deltaX+'">'+
     '<output id="panValue">'+Math.round(deltaX)+' px</output><span class="fill"></span>'+
-    btn('travel',travel?'停止试走':'角色试走',travel?'pause':'move',travel?'on':'')+btn('toBoard','转到画板','send','secondary');
+    btn('travel',cfg.gameOnly?'带角色试走':travel?'停止试走':'角色试走',travel?'pause':'move',travel?'on':'')+
+    (cfg.gameOnly?'':btn('toBoard','转到画板','send','secondary'));
   on('panPlay',()=>{moving=!moving;mapControls();drawMap()});
   $('lookX').oninput=()=>{moving=false;deltaX=Number($('lookX').value);deltaY=0;$('panValue').textContent=deltaX+' px';$('panPlay').innerHTML=icon('play')+'视差预览';drawMap()};
   on('travel',()=>{
+    if(cfg.gameOnly)return launchLevel();
     if(!mapData?.check.path.length)return note('当前路线不可用，请先连通起点和终点',true);
     travel=!travel;walkPercent=0;mapControls();drawMap()
-  });on('toBoard',convert)
+  });if($('toBoard'))on('toBoard',convert)
 }
 function mapSide(){
   const s=doc();if(!s)return;
@@ -536,9 +543,9 @@ function surfaceControls(){
     const result=await api('change',{doc:p,changes:{seconds:Number($('seconds').value),loop:$('looping').checked,intensity:Number($('intensity').value),mirror:$('mirror').checked,muted}});
     before();active().doc=result.doc;lab=null;surfacePlaying=false;mark();await refresh()
   });
-  $('transport').innerHTML=mini('meshPlay',surfacePlaying?'pause':'play','播放 / 暂停',true)+'<input class="wideControl" aria-label="时间位置" id="meshTime" type="range" min="0" max="1" step=".001" value="'+surfaceTime+'"><output id="timeVal"></output><div class="fill"></div>'+btn('meshBoard','转到画板','send','secondary');
+  $('transport').innerHTML=mini('meshPlay',surfacePlaying?'pause':'play','播放 / 暂停',true)+'<input class="wideControl" aria-label="时间位置" id="meshTime" type="range" min="0" max="1" step=".001" value="'+surfaceTime+'"><output id="timeVal"></output><div class="fill"></div>'+(cfg.gameOnly?btn('meshLevel','放进地图','play','secondary'):btn('meshBoard','转到画板','send','secondary'));
   on('meshPlay',()=>{surfacePlaying=!surfacePlaying;if(surfaceTime>=1)surfaceTime=0;drawMesh()});
-  on('meshBoard',convert);
+  if($('meshBoard'))on('meshBoard',convert);else on('meshLevel',launchLevel);
   $('meshTime').oninput=()=>{surfacePlaying=false;surfaceTime=Number($('meshTime').value);drawMesh()}
 }
 async function setupSurfaces(id){
@@ -648,7 +655,8 @@ async function importFile(file){
     setBusy(true,'正在读取和校准');
     try{
       const result=await api('raw',{file:file.name,data,options});
-    if(result.doc.format!=='mw-direction-1')room.leave();
+      if(cfg.gameOnly&&(result.doc.format==='mw-board-2'||result.doc.format==='mw-direction-1'&&result.doc.product!=='game'))throw Error('该工程属于扩展工具，请以 studio --all-tools 打开。');
+      if(!['mw-direction-1','mw-level-1'].includes(result.doc.format))room.leave();
       if(await replace(result.doc,null,true)){room.toDraft();note('已载入 '+result.doc.title)}
     }finally{setBusy(false)}
   };
@@ -702,6 +710,7 @@ on('export',()=>{
   if(kind==='board')entries=[['export','App + 网页 + 海报 + 图标',()=>sendFile('zip')],...entries];
   if(kind==='map'||kind==='surface')entries=[['export','Godot + Unity 完整包',()=>sendFile('both')],['folder','仅 Godot 接入包',()=>sendFile('godot')],['folder','仅 Unity 接入包',()=>sendFile('unity')],...entries];
   entries.unshift(['ok','交付净包 · 不含工程与意见',async()=>{const src=kind==='character'?(await actor('get')).doc:doc();download(await api('art-clean',{doc:src},true),src.name+'-delivery.zip')}]);
+  if(cfg.gameOnly)entries=[['play','关卡联调与引擎包',launchLevel],...entries.filter(v=>v[2]!==convert)];
   popup('export',entries)
 });
 async function convert(){
@@ -711,7 +720,7 @@ async function convert(){
   await replace(converted.doc,null,true)
 }
 on('library',async()=>{
-  const {projects}=await api('list');
+  const projects=(await api('list')).projects.filter(v=>!cfg.gameOnly||v.kind!=='board'&&(v.kind!=='direction'||!v.product||v.product==='game'));
   const cards=projects.map((v,n)=>'<div class="row fileRow" data-id="'+e(v.id)+'"><div class="fill"><b>'+e(v.title)+'</b><br><small>'+e(lang[v.kind])+'　'+e(v.id)+'　'+new Date(v.updated).toLocaleString('zh-CN',{hour12:false,timeZone:'Asia/Shanghai'})+'</small></div><select aria-label="版本">'+options(Array.from({length:Math.min(v.revision,300)},(_,i)=>[String(v.revision-i),'v'+(v.revision-i)]),String(v.revision))+'</select><button class="secondary">打开</button></div>').join('');
   modal('本机作品库','<p>保存时追加版本。打开历史版本会新建副本，原记录仍保留。</p><code>'+e(cfg.workspace)+'</code>'+(cards||'<p>这里还没有作品。点击“保存”记录当前版本。</p>'),
     [['当前作品另存副本',()=>save(true)],['关闭',()=>true,'primary']],730);
@@ -719,7 +728,7 @@ on('library',async()=>{
     const row=b.closest('.fileRow'),id=row.dataset.id,revision=Number(row.querySelector('select').value);
     const r=await api('open',{id,revision});$('overlay').close();
     const historical=projects.find(v=>v.id===id).revision!==revision;
-    if(r.doc.format!=='mw-direction-1')room.leave();
+    if(!['mw-direction-1','mw-level-1'].includes(r.doc.format))room.leave();
     if(await replace(r.doc,historical?null:r.meta,historical))room.toDraft()
   }))
 });
@@ -783,9 +792,15 @@ window.addEventListener('message',event=>{
 });
 async function obey(event){
   if(busy||$('overlay').open||drag)return 'unsaved';
+  if($('playScreen').open)return level.remote(event);
   const item=await api('open',{id:event.id,revision:event.revision});
   const space=item.meta.kind,work=slots[space],action=event.action,q=event.params;
-  if(!work)return 'rejected';
+  if(space==='level'){
+    if(active().dirty||$('playScreen').open)return 'unsaved';
+    if(!['open','play','pause','seek'].includes(action)||action!=='open'&&item.meta.checks.length)return 'rejected';
+    await level.open(item.doc,item.meta,q.position??0,action==='play');return 'applied'
+  }
+  if(!work||cfg.gameOnly&&space==='board')return 'rejected';
   if(work.dirty||active().dirty||busy||$('overlay').open||drag)return 'unsaved';
   if(action==='role'&&!cfg.catalog.jobs[q.role])return 'rejected';
   if(action==='layout'&&space!=='board'||action==='look'&&space!=='map'||action==='seek'&&!['surface','character'].includes(space))return 'rejected';
@@ -838,9 +853,9 @@ async function poll(){
   }catch{$('bridgeText').textContent='本地服务断开'}finally{polling=false}
 }
 on('help',()=>modal('织动 AI 工具箱',
-  '<p><strong>角色</strong>　用已有骨架编排动作，或者直接绘制角色。内层“样例”可通过上方“导入”打开。导出还能把当前角色转去做 App、网页画板。</p>'+
+  '<p><strong>角色</strong>　用已有骨架编排动作，或者直接绘制角色。内层“样例”可通过上方“导入”打开。选择「关卡联调」可以把当前角色带进地图试走。</p>'+
   '<p><strong>地图</strong>　选地形笔刷连续涂格，选物件后点击放置。按 Esc 切回选择，可把物件拖到另一格。支持独立 PNG 图层和视差。角色试走按低代价道路寻路，一次可上下一级台阶。</p>'+
-  '<p><strong>画板</strong>　主图、标题和配色同时应用于网页、App、海报和图标。按“导出全套”得到可编辑 SVG、PNG、WebP、响应式页面、iOS 与 Android 切图。</p>'+
+  (cfg.gameOnly?'<p><strong>关卡联调</strong>　带当前角色和地图试走，查看剪影、明暗和遮挡，单独保存并导出双引擎包。WASD 按格移动，空格播放，R 回到起点。完整模式启动参数为 studio --all-tools。</p>':'<p><strong>画板</strong>　主图、标题和配色同时应用于网页、App、海报和图标。按“导出全套”得到可编辑 SVG、PNG、WebP、响应式页面、iOS 与 Android 切图。</p>')+
   '<p><strong>网格</strong>　导入单页 Spine JSON ZIP，勾选图集对应的透明模式。支持常规骨骼、加权网格、透明和部分贝塞尔轨道。原始 .skel、约束、FFD 和动态换序不支持。单段动作可按网格导入，含独立贴图的 4.2 线性区域附件包也可按分件打开。</p>'+
   '<p><strong>工作区</strong>　Ctrl+S 写入本机作品库，Ctrl+Z / Ctrl+Y 撤销重做。多入口编辑同一作品时请先保存，再用别的入口打开。底栏 CLI · MCP 可查看调用方式。</p>'+
   '<p><strong>欢迎反馈</strong>　<a id="feedbackLink" href="https://github.com/bulisheng/MotionWeave/issues/new/choose" target="_blank" rel="noopener noreferrer">在 GitHub 提建议或报告问题 ↗</a>。公开页面不会自动附带任何工程。请先去掉账号、密钥、私人路径和未公开素材。</p>',[['知道了',()=>{},'primary']],590));
@@ -852,6 +867,7 @@ for(const b of all('[data-space]'))b.onclick=task(async()=>{if(!room||!room.leav
 on('undo',()=>history('undo','redo'));on('redo',()=>history('redo','undo'));
 on('minus',()=>zoom(scale/1.25));on('plus',()=>zoom(scale*1.25));on('fit',fitView);on('zoom',fitView);
 window.addEventListener('keydown',ev=>{
+  if($('playScreen').open)return;
   if(ev.key==='Escape')$('menu').hidden=true;
   if($('overlay').open)return;
   if((ev.ctrlKey||ev.metaKey)&&ev.key.toLowerCase()==='s'){ev.preventDefault();save().catch(fail);return}
@@ -863,7 +879,7 @@ window.addEventListener('keydown',ev=>{
   if(kind==='map'&&ev.key==='Delete')deleteProp();
   if(ev.code==='Space'&&kind==='surface'){ev.preventDefault();$('meshPlay').click()}
 });
-window.addEventListener('beforeunload',ev=>{if(busy||Object.values(slots).some(s=>s.dirty)){ev.preventDefault();ev.returnValue=''}});
+window.addEventListener('beforeunload',ev=>{if(busy||level?.dirty()||Object.values(slots).some(s=>s.dirty)){ev.preventDefault();ev.returnValue=''}});
 let last=performance.now();
 function tick(t){
   let dt=Math.min(.1,(t-last)/1000);last=t;
@@ -887,8 +903,17 @@ async function boot(){
   cfg=await api('boot');cursor=cfg.cursor;
   slots.map.doc=cfg.intro;slots.board.doc=cfg.art;
   aiProvider=cfg.modelsEnabled.codex?'codex':'local';modelPicker();
+  document.body.classList.toggle('games',cfg.gameOnly);
+  document.querySelector('[data-space=board]').hidden=cfg.gameOnly;
+  level=startPlaytest({api,task,download,note,lessons:cfg.lessons,openItem:async (p,current)=>{
+    if(current){room.leave();await switchTo(tag[p.format],true);if(kind==='character')await actor('fit');return true}
+    if(!await replace(p,null,true))return false;
+    room.leave();room.toDraft();return true
+  }});
   connectRoom();
-  await switchTo('board',true);
+  on('levelOpen',launchLevel);
+  await switchTo(cfg.gameOnly?'character':'board',true);
+  if(cfg.gameOnly)slots.character.doc=(await actor('get')).doc;
   await room.open('director');
   new ResizeObserver(()=>{if(kind==='map')drawMap()}).observe($('stage'));
   $('workspace').dataset.ready='true';setInterval(poll,1150);requestAnimationFrame(tick)
@@ -958,10 +983,20 @@ function makeIllustration(){
 }
 
 
+async function launchLevel(){
+  if(busy||room.pending())throw Error('请等当前任务结束');
+  const src=lastHero==='surface'&&slots.surface.doc?{doc:slots.surface.doc}:actorReady?await actor('get'):{doc:(await api('art-sample',{key:'post'})).doc};
+  if(actorReady)await actor('stop');
+  surfacePlaying=false;moving=travel=false;
+  const chosen=room.visible()&&kind==='character'&&$('reviewClip')?$('reviewClip').value:src.clip;
+  const pack={format:'mw-level-1',world:slots.map.doc,actor:src.doc,clip:chosen,size:122,lift:src.doc.bones?.some(b=>b.id==='farWing')?30:0,pace:.46,follow:.15};
+  await level.open(pack,null,0,false,true);
+}
 function connectRoom(){
   let currentClip=null;
   room=startRoom({
-    api,modal,task,note,fail,download,convert,data:getData,save,
+    api,modal,task,note,fail,download,convert,data:getData,save,launchLevel,
+    design:(job,add)=>showGuide(cfg.lessons,modal,job,add),
     source:async()=>{
       if(kind==='character'){
         const result=await actor('get');currentClip=result.clip;return result.doc

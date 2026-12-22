@@ -9,11 +9,11 @@ import sys
 import time
 from studio.rig import require, identifier, InputError, ROOT, validate as check_actor
 from studio.pack import dumps
-from . import scene,board,mesh
+from . import scene,board,mesh,playtest
 from artroom import brief,quality
 
-CHECKERS={brief.FORMAT:brief.validate,"motionweave-1":check_actor,scene.FORMAT:scene.validate,board.FORMAT:board.validate,mesh.FORMAT:mesh.validate}
-KINDS={brief.FORMAT:"direction","motionweave-1":"character",scene.FORMAT:"map",board.FORMAT:"board",mesh.FORMAT:"surface"}
+CHECKERS={playtest.FORMAT:playtest.validate,brief.FORMAT:brief.validate,"motionweave-1":check_actor,scene.FORMAT:scene.validate,board.FORMAT:board.validate,mesh.FORMAT:mesh.validate}
+KINDS={playtest.FORMAT:'level',brief.FORMAT:"direction","motionweave-1":"character",scene.FORMAT:"map",board.FORMAT:"board",mesh.FORMAT:"surface"}
 LIMIT=64*1024*1024
 
 
@@ -60,7 +60,7 @@ def summary(doc,key,rev):
     kind=KINDS[doc["format"]]
     info=dict(id=key,revision=rev,kind=kind,title=doc["title"],name=doc.get("name","Guide"))
     if kind=="direction":
-        return dict(info,medium=doc['medium'],active=brief.cast(doc)['name'],count=len(doc['cast']))
+        return dict(info,medium=doc['medium'],product=doc['product'],active=brief.cast(doc)['name'],count=len(doc['cast']))
     if doc.get('brief'):
         info.update(medium=doc['brief']['medium'],direction=doc['brief']['title'])
         if kind=='character':
@@ -68,6 +68,9 @@ def summary(doc,key,rev):
             active=next((c['name'] for c in doc['brief']['cast'] if c['id']==owner),doc['title'])
             info.update(member=owner,character=active)
     info['stage']=quality.signature_state(doc)
+    if kind=='level':
+        route=scene.audit(doc['world'])
+        return dict(info,actor=doc['actor']['title'],map=doc['world']['title'],clip=doc['clip'],steps=len(route['path']),checks=route['issues'])
     if kind=="map":
         r=scene.audit(doc)
         info.update(theme=doc["theme"],objects=len(doc["objects"]),layers=len(doc["layers"]),walkable=r["walkable"],checks=r["issues"])

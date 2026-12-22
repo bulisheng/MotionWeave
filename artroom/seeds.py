@@ -13,6 +13,7 @@ def record(key):
 
 def character_brief(key):
     d=deepcopy(record(key)['brief'])
+    if key=='muhe':d['product']='game'
     if key=='keeper':
         d.update(use='从长喙和钥匙识别守桥人正在侧身等信',subject='海鹭守桥人单腿站立，红披肩下面露出黄铜钥匙')
     return d

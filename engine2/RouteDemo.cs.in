@@ -1,0 +1,124 @@
+using System;
+using UnityEngine;
+using MotionWeave.Worlds;
+using Performer = __PERFORMER__;
+
+namespace MotionWeave.Playtest
+{
+    [Serializable]
+    public sealed class __KIND__RouteSettings
+    {
+        public string clip, mapName, heroName;
+        public float scale, ox, oy, follow, duration, length, props, land;
+        public int span;
+        public bool loop;
+        public WorldMap.Cell[] route;
+    }
+
+    public sealed class __KIND__RouteDemo : MonoBehaviour
+    {
+        public WorldMap world;
+        public Performer actor;
+        public __KIND__RouteSettings settings;
+        public bool running = true;
+        public float Phase { get; private set; }
+        public Vector2Int Cell { get; private set; }
+        public bool Manual { get; private set; }
+        private Renderer[] mapSprites, actorSprites;
+        private int[] mapOrders, actorOrders;
+        private float clock;
+
+        private void Start() => Initialize();
+
+        public void Initialize()
+        {
+            if (mapSprites != null) return;
+            __BEGIN__
+            actor.Pause();
+            actor.transform.localScale=Vector3.one*settings.scale;
+            mapSprites=world.GetComponentsInChildren<Renderer>(true);
+            actorSprites=actor.GetComponentsInChildren<Renderer>(true);
+            mapOrders=Array.ConvertAll(mapSprites, r=>r.sortingOrder);
+            actorOrders=Array.ConvertAll(actorSprites, r=>r.sortingOrder);
+            SeekRoute(0);
+        }
+
+        private void Place(Vector2 q,float seconds)
+        {
+            var pan=(q-new Vector2(640,410))*settings.follow;
+            pan.x=Mathf.Clamp(pan.x,-78,78);
+            pan.y=Mathf.Clamp(pan.y,-46,46);
+            world.SetLook(pan);
+            var loc=q-pan*settings.land+new Vector2(settings.ox,settings.oy);
+            actor.transform.localPosition=WorldMap.Local(loc.x,loc.y);
+            int cut=world.ActorOrder(q.y+pan.y*(settings.props-settings.land));
+            for(int i=0;i<mapSprites.Length;i++)
+                mapSprites[i].sortingOrder=mapOrders[i]+(mapOrders[i]>cut?settings.span:0);
+            for(int i=0;i<actorSprites.Length;i++)
+                actorSprites[i].sortingOrder=actorOrders[i]+cut;
+            actor.Seek(settings.loop?Mathf.Repeat(seconds,settings.duration):Mathf.Min(seconds,settings.duration));
+        }
+
+        public void SeekRoute(float value)
+        {
+            Manual=false;
+            Phase=Mathf.Clamp01(value);
+            float f=Phase*(settings.route.Length-1);
+            int i=Mathf.Min((int)f,settings.route.Length-2);
+            var a=settings.route[i];
+            var b=settings.route[i+1];
+            var q=settings.route[Mathf.FloorToInt(f+.5f)];
+            Cell=new Vector2Int(q.i,q.j);
+            clock=Phase*settings.length;
+            Place(Vector2.Lerp(new Vector2(a.x,a.y),new Vector2(b.x,b.y),f-i),clock);
+        }
+
+        public bool Step(Vector2Int direction)
+        {
+            if(!world.CanStep(Cell,Cell+direction)) return false;
+            Cell+=direction;
+            Manual=true;
+            running=false;
+            var cell=world.Find(Cell.x,Cell.y);
+            Place(new Vector2(cell.x,cell.y),clock);
+            return true;
+        }
+
+        private void Update()
+        {
+#if ENABLE_INPUT_SYSTEM
+            var kb=UnityEngine.InputSystem.Keyboard.current;
+            if(kb!=null) {
+                if(kb.spaceKey.wasPressedThisFrame) Toggle();
+                if(kb.rKey.wasPressedThisFrame) ResetRoute();
+                if(kb.wKey.wasPressedThisFrame) Step(Vector2Int.down);
+                if(kb.sKey.wasPressedThisFrame) Step(Vector2Int.up);
+                if(kb.aKey.wasPressedThisFrame) Step(Vector2Int.left);
+                if(kb.dKey.wasPressedThisFrame) Step(Vector2Int.right);
+            }
+#elif ENABLE_LEGACY_INPUT_MANAGER
+            if(Input.GetKeyDown(KeyCode.Space)) Toggle();
+            if(Input.GetKeyDown(KeyCode.R)) ResetRoute();
+            if(Input.GetKeyDown(KeyCode.W)) Step(Vector2Int.down);
+            if(Input.GetKeyDown(KeyCode.S)) Step(Vector2Int.up);
+            if(Input.GetKeyDown(KeyCode.A)) Step(Vector2Int.left);
+            if(Input.GetKeyDown(KeyCode.D)) Step(Vector2Int.right);
+#endif
+            if(Manual) {
+                clock+=Time.deltaTime;
+                var q=world.Find(Cell.x,Cell.y);
+                Place(new Vector2(q.x,q.y),clock);
+            } else if(running) {
+                SeekRoute(Phase+Time.deltaTime/settings.length);
+                if(Phase>=1f) running=false;
+            }
+        }
+
+        public void ResetRoute() { SeekRoute(0); running=false; }
+        public void Toggle()
+        {
+            if(Manual || Phase>=1f) { SeekRoute(0); running=true; }
+            else running=!running;
+        }
+    }
+}

@@ -233,6 +233,21 @@ def preview_set(doc,view="web"):
     return result
 
 
+def game_start(data):
+    """A clean game working map with a brief. No previous board or example character is attached."""
+    role=data["role"]
+    require(role in ('scene','character'),"请选择游戏角色或场景")
+    medium=data['medium']
+    require(medium in brief.MEDIA,"请选择媒介")
+    title=word(data["title"],30);subject=word(data["subject"],168)
+    d=brief.template(title,"game",medium,brief.line(data.get('audience',''),96),
+        "看清主角与道具，辨认动作意图" if role=='character' else "看清起点和任务目标，找到一条能走通的路",
+        subject,brief.MEDIA[medium]['colors'],[brief.line(data.get("actorName",""),20) or title[:18],subject[:68],"","","",""])
+    p=scene.blank()
+    p.update(title=title,name="NewMap",brief=brief.validate(d))
+    return validated(p)
+
+
 def kickoff(title,product,subject,audience,medium,role,actor_name="",colors=None):
     """Produce a clean starting brief without copying any unrelated sample art or prompts."""
     from PIL import Image

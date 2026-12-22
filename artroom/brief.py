@@ -164,6 +164,9 @@ def workflow(info,role,scope,prompt,revision=""):
     if role in ("character","animator","illustrator"):
         payload["cast"]={k:v for k,v in c.items() if k!="id"}
     if role in ("character","animator"):payload["subject"]=c["identity"]+" · "+c["outline"]+" · "+c["signature"]
+    if d['product']=='game' and role in ('character','animator','scene'):
+        from .game_design import advice
+        payload["gameReadability"]=advice(role,scope)
     if role=="interface":payload.update(voice=d["voice"],brand=d['title'])
     # Attach only the fields needed by this role. Reference images, paths and unrelated cast never leave the machine.
     return dict(instructions=payload,removed=conflict,briefHash=digest(d),role=role,scope=scope)

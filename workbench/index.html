@@ -1,8 +1,8 @@
 <!doctype html>
 <html lang="zh-CN"><head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="mw-session" content="__MW_SESSION__"><title>织动 3 · 美术创作台</title>
-<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/art.css"><script type="module" src="/desk.js"></script>
+<meta name="mw-session" content="__MW_SESSION__"><title>织动 3.1 · 游戏美术</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/desk.css"><link rel="stylesheet" href="/art.css"><link rel="stylesheet" href="/playtest.css"><script type="module" src="/desk.js"></script>
 </head>
 <body>
 <header id="top">
@@ -11,8 +11,9 @@
     <button id="launchRoom" class="on"><i data-i="folder"></i>创作台</button>
     <button data-space="character"><i data-i="bone"></i>骨骼动画</button>
     <button data-space="map"><i data-i="layer"></i>分层地图</button>
-    <button data-space="board"><i data-i="grid"></i>App / 网页</button>
+    <button data-space="board" hidden><i data-i="grid"></i>App / 网页</button>
     <button data-space="surface"><i data-i="clips"></i>网格对照</button>
+    <button id="levelOpen" title="把当前角色和地图放在一起预演"><i data-i="play"></i>关卡联调</button>
   </nav>
   <div class="fill"></div>
   <button id="projectDirection" title="项目设定"><i data-i="adjust"></i><span>设定</span></button>
@@ -23,6 +24,7 @@
   <button id="export" class="primary"><i data-i="export"></i>导出<i data-i="arrow" data-size="12"></i></button>
   <button id="help" data-i="help" title="帮助及 MCP 接入"></button>
 </header>
+<dialog id="playScreen" aria-label="关卡联调"></dialog>
 <section id="room" aria-label="美术创作台" hidden></section>
 <main id="workspace">
   <aside id="left">
@@ -60,7 +62,7 @@
   </aside>
 </main>
 <iframe id="actor" title="骨骼编辑器" hidden></iframe>
-<footer><button id="bridge" title="查看 CLI 与 MCP 控制指令"><i data-i="terminal"></i><span id="bridgeText">CLI · MCP</span></button><span class="sep"></span><span id="status">正在打开工作台…</span><div class="fill"></div><span id="stats"></span><span class="sep"></span><span>MotionWeave 3.0</span></footer>
+<footer><button id="bridge" title="查看 CLI 与 MCP 控制指令"><i data-i="terminal"></i><span id="bridgeText">CLI · MCP</span></button><span class="sep"></span><span id="status">正在打开工作台…</span><div class="fill"></div><span id="stats"></span><span class="sep"></span><span>MotionWeave 3.1</span></footer>
 <div id="toast" hidden role="status"></div><div id="menu" hidden></div>
 <dialog id="overlay"><div class="heading"><h2 id="title"></h2><div class="fill"></div><button id="close" title="关闭" data-i="close"></button></div><div id="contents"></div></dialog>
 <input id="file" type="file" hidden accept=".json,.zip,.psd,.png,.jpg,.jpeg,.webp">

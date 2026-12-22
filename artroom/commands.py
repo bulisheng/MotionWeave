@@ -58,8 +58,8 @@ def register(declare,spec,ID,REV,TEXT,TITLE,BOOL,LAYER_ID):
             ["id","other","task"],id=ID,revision=REV,other=ID,otherRevision=REV,task=short(130),view=enum("web","app","poster","icon"),clip=TITLE,otherClip=TITLE,ground=enum("light","dark","paper"))
     declare("mw_ground_variant","Make a separate high-contrast ink variant for a vector character against a light or dark background. Preserves rig and clips.",
             ["id","ground"],id=ID,revision=REV,ground=enum("light","dark"))
-    declare("mw_art_sample","Open a recorded example in the library: post, keeper and muhe are articulated characters; focus, letter, key and valley are boards.",
-            ["preset"],preset=enum("post","keeper","muhe","focus","letter","key","valley","town"))
+    declare("mw_art_sample","Open a recorded example in the library: post, keeper and muhe are articulated characters; focus, letter, key and valley are boards. Town and windmill are game maps.",
+            ["preset"],preset=enum("post","keeper","muhe","focus","letter","key","valley","town","windmill"))
     declare("mw_clean_export","Export art/engine assets without editable project files, work notes or review comments. Does not publish.",["id"],id=ID,revision=REV)
     declare("mw_art_handoff","Write an internal review packet with preview poses for the chosen clip, project brief and decisions. Never publishes.",
             ["id"],id=ID,revision=REV,clip=TITLE)
@@ -68,6 +68,9 @@ def register(declare,spec,ID,REV,TEXT,TITLE,BOOL,LAYER_ID):
 def example(key):
     if key in ('post','keeper','muhe'):return seeds.actor(key)
     if key=='town':return seeds.town()
+    if key=='windmill':
+        from studio.rig import ROOT
+        return validated(json.loads((ROOT/'directions/windmill.json').read_text(encoding='utf8')))
     return seeds.canvas({"letter":"post","key":"keeper"}.get(key,key),published=True)
 
 
@@ -117,7 +120,11 @@ def cli(lib,tool,arg,allow):
     if tool=='mw_brief_update':
         require(doc['format']==brief.FORMAT,"只允许编辑设定")
         return lib.save(brief.save_changes(doc,dict(doc,**arg['changes'])),key,arg["base"])
-    if tool=='mw_review':return quality.audit(doc,False,arg.get('clip'))
+    if tool=='mw_review':
+        if KINDS[doc['format']]=='level':
+            from toolkit.playtest import check
+            return check(doc)
+        return quality.audit(doc,False,arg.get('clip'))
     if tool=='mw_return':return lib.save(quality.sign(doc,"revise",[],arg["note"],quality.render_hash(doc)),key,arg['base'])
     if tool in ('mw_contact','mw_pin_contact'):
         from .contact import Probe,stabilize

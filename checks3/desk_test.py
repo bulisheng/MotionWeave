@@ -10,7 +10,7 @@ def check(dest,url=None,work=None,full=True):
     dest.mkdir(exist_ok=True,parents=True)
     lib=Library(work or dest/'queue');srv=None
     if not url:
-        srv=hub.create(lib,0)
+        srv=hub.create(lib,0,all_tools=True)
         threading.Thread(target=srv.serve_forever,daemon=True).start()
         url=srv.origin
     drivers=Path.home()/'AppData/Local/ms-playwright'
@@ -105,7 +105,7 @@ def run_flows(page,lib,dest,click,change,ready,wait,expect,shot):
     click('[data-setpage=rules]');click('[data-lock=art]')
     page.locator('[data-lock=art]').evaluate("el=>el.checked=true")
     click('#contents .primary')
-    page.wait_for_selector('dialog',state='hidden')
+    page.wait_for_selector('#overlay',state='hidden')
     role('illustrator')
     assert page.locator('#createTask').is_disabled()
     role('director')
@@ -153,7 +153,7 @@ def run_flows(page,lib,dest,click,change,ready,wait,expect,shot):
     click('#contrastProof');expect('#title','底色适配')
     wait("()=>[...document.querySelectorAll('.draftCompare img')].every(i=>i.naturalWidth)")
     shot("12-contrast")
-    click("#contents .primary");page.wait_for_selector('dialog',state='hidden')
+    click("#contents .primary");page.wait_for_selector('#overlay',state='hidden')
     assert any(v["title"]=="桥伯 · 深底" and v['stage']=='draft' for v in lib.list())
     click('#goEditor')
     page.frame_locator('#actor').locator('#studio[data-ready=true]').wait_for()
@@ -175,7 +175,7 @@ def run_flows(page,lib,dest,click,change,ready,wait,expect,shot):
         if index==1:shot('13-repair')
         count=len(lib.list())
         click('#contents .actions button:nth-child('+str(index)+')')
-        page.wait_for_selector('dialog',state='hidden')
+        page.wait_for_selector('#overlay',state='hidden')
         assert len(lib.list())==count+(index==2)
     ready()
     click('#save')
@@ -198,7 +198,7 @@ def run_flows(page,lib,dest,click,change,ready,wait,expect,shot):
     wait("()=>document.querySelector('#reuseImage')?.naturalWidth>0")
     change('#poseIndex','43');expect('#poseValue','43%')
     page.wait_for_timeout(700);shot('14-gallery')
-    click('#contents .primary');page.wait_for_selector('dialog',state='hidden')
+    click('#contents .primary');page.wait_for_selector('#overlay',state='hidden')
     expect('.originNote','43%');ready()
     save()
     sample=next(v for v in lib.list() if v['kind']=='board' and v['title']=='雪野')
@@ -232,7 +232,7 @@ def run_flows(page,lib,dest,click,change,ready,wait,expect,shot):
     change('#pinX','-105');expect('#pinResult','可以预览位置修正')
     click('#pinMake');expect('#pinPreview','固定后最大偏移')
     assert page.locator('#pinPreview img').count()==5
-    click('#pinSave');page.wait_for_selector('dialog',state='hidden')
+    click('#pinSave');page.wait_for_selector('#overlay',state='hidden')
     original=next(v for v in lib.list() if v['title']=='木禾')
     assert original['clips']==['alive','alivePin1']
     role('review');page.wait_for_selector('#reviewClip')
@@ -244,14 +244,14 @@ def run_flows(page,lib,dest,click,change,ready,wait,expect,shot):
     shot('17-reimport')
     change('#clipIndex','look');change('#meshSamples','64')
     click('#contents .primary')
-    page.wait_for_selector('dialog',state='hidden')
+    page.wait_for_selector('#overlay',state='hidden')
     page.wait_for_selector('#comparison canvas')
     expect('#stats','2.2')
     page.locator('#file').set_input_files([])
     page.locator('#file').set_input_files(str(file))
     page.wait_for_selector('#meshSamples')
     click('#contents .actions button:first-child')
-    page.wait_for_selector('dialog',state='hidden')
+    page.wait_for_selector('#overlay',state='hidden')
     page.wait_for_selector('#actor:not([hidden])')
     click('#quality');page.wait_for_selector('#reviewClip')
     assert page.locator('#reviewClip option').count()==2

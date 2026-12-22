@@ -17,20 +17,33 @@ from .transport import public_error
 
 WEB=ROOT/"workbench"
 STATIC={"/":"index.html","/desk.js":"desk.js","/desk.css":"desk.css","/surface.js":"surface.js"}
-STATIC.update({"/art.css":"art.css","/art.js":"art.js"})
+STATIC.update({"/playtest.js":"playtest.js","/playtest.css":"playtest.css","/art.css":"art.css","/art.js":"art.js"})
 
 
-def routine(operation,payload,lib):
+def routine(operation,payload,lib,all_tools=False):
+    if operation in ('play-build','play-check','play-pose'):
+        from . import playtest
+        p=playtest.validate(payload['doc'])
+        if operation=='play-build':return playtest.assemble(p)
+        if operation=='play-pose':return playtest.details(p)
+        return playtest.check(p,9,True)
+    if operation=="game-new":
+        from artroom import production
+        return dict(doc=production.game_start(payload))
     if operation.startswith("art-"):
         from artroom.commands import api
         return api(operation,payload,lib)
     if operation=="boot":
         from artroom import seeds,commands
         initial=seeds.town()
-        art=seeds.canvas("post")
+        from artroom import game_design
+        art=seeds.canvas("post") if all_tools else None
+        from .transport import GAME_TOOLS
+        cfg=commands.home_data()
+        if not all_tools:cfg=game_design.prepare_catalog(cfg)
         return dict(**service.available(),modelsEnabled=models.status(),workspace=str(lib.root),
-                    intro=initial,art=art,catalog=commands.home_data(),
-                    cursor=lib.mailbox(None)["cursor"],registered=len(service.TOOLS),roles=choreography.ROLES)
+                    intro=initial,art=art,catalog=cfg,gameOnly=not all_tools,lessons=game_design.cards(),
+                    cursor=lib.mailbox(None)["cursor"],registered=len(service.TOOLS if all_tools else GAME_TOOLS),roles=choreography.ROLES)
     if operation=="list":return dict(projects=lib.list())
     if operation=='palette':
         theme=payload['theme']
@@ -115,7 +128,7 @@ class Handler(app.Handler):
     def do_GET(self):
         path=urlsplit(self.path).path
         if self.headers.get("Host")!=self.server.host:return self.reply({},403)
-        if path in ["/demo-"+k+".png" for k in ("post","keeper","letter","focus","valley","muhe")]+["/style-"+k+".png" for k in ("press","cel","pen","pixel")]:
+        if path in ["/demo-"+k+".png" for k in ("post","keeper","letter","focus","valley","muhe","windmill")]+["/style-"+k+".png" for k in ("press","cel","pen","pixel")]:
             return self.reply((ROOT/"directions"/path[1:]).read_bytes(),mime="image/png")
         if path=="/animator":
             content=(app.WEB/"index.html").read_bytes().replace(b'__MW_SESSION__',self.server.token.encode())
@@ -149,7 +162,7 @@ class Handler(app.Handler):
                 require(taken,"模型正在生成，未重复调用")
             body=json.loads(self.rfile.read(int(n)).decode("utf-8"))
             require(isinstance(body,dict),"请求无效")
-            result=routine(op,body,s.lib)
+            result=routine(op,body,s.lib,s.all_tools)
             self.reply(result,mime="application/octet-stream" if isinstance(result,bytes) else None)
         except ConnectionError:
             pass
@@ -161,19 +174,20 @@ class Handler(app.Handler):
             s.workers.release()
 
 
-def create(lib,port):
+def create(lib,port,all_tools=False):
     server=app.Server(port)
     server.RequestHandlerClass=Handler
     server.lib=lib
+    server.all_tools=all_tools
     return server
 
 
-def run(lib,port=17428,no_browser=False):
+def run(lib,port=17428,no_browser=False,all_tools=False):
     require(0<=port<=65535,"端口范围 0 到 65535")
-    try:server=create(lib,port)
+    try:server=create(lib,port,all_tools)
     except OSError:
         if no_browser:raise
-        server=create(lib,0)
+        server=create(lib,0,all_tools)
     if sys.stdout:print(server.origin,flush=True)
     if not no_browser:app.desktop(server.origin+"/")
     threading.Thread(target=app.monitor,args=(server,0 if no_browser else 240),daemon=True).start()

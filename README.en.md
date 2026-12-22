@@ -1,6 +1,6 @@
 # MotionWeave 织动
 
-A local-first 2D art studio for rigged characters, parallax scenes and reusable illustrations. Edit by hand, or ask a model for a specific change and inspect the result before applying it.
+A local-first studio for 2D game art, skeletal animation and playable parallax maps. Preview your own rig or mesh on the map and export the scene to Godot and Unity.
 
 [Windows x64 release](https://github.com/bulisheng/MotionWeave/releases/latest) · [简体中文](README.md) · [Report a bug](https://github.com/bulisheng/MotionWeave/issues/new?template=bug.yml) · [Suggest a feature](https://github.com/bulisheng/MotionWeave/issues/new?template=suggestion.yml)
 
@@ -17,18 +17,18 @@ The UI is primarily in Simplified Chinese. The labels below match the app.
 1. Download the **Windows-x64.zip** asset from [Releases](https://github.com/bulisheng/MotionWeave/releases/latest). Extract the full folder to a writable location. Start `Windows\MotionWeave.exe` and keep its `_internal` directory. The editor runs on your computer and opens in a local browser window. The Windows build is unsigned. Check the SHA-256 against the accompanying checksums before running it.
 2. Choose **阿渡** (Adu), select **角色原画** (character art), then **试一次信封返修** (try a letter revision). This replays a recorded model edit. It adds two marks to the envelope while keeping the other eight parts, ten bones and existing animations unchanged.
 3. Try **放弃候选** (discard), **只存到作品库** (keep a copy), or **采用并继续** (apply). Use **新建** to start your own project and **保存** for a new local revision.
-4. Open `作品与使用入口.html` in the extracted folder for the gallery. The timer page, artwork previews and blind comparison sheet run locally.
+4. Choose **放进地图** (place on map). Select **风车驿站** (Windmill Post). Use WASD for grid steps, Space for route playback and R to reset. Open **设计与心理学** for design notes and sources.
 
 ![Detail and full-character comparison](review/after/13-repair.png)
 
 ## What's inside
 
-- **Art direction.** Keep color choices, silhouettes, signature objects, voice and exclusions together. Seven working roles constrain each task. Up to sixteen character profiles can share a project.
+- **Art direction.** Keep color choices, silhouettes, signature objects, voice and exclusions together. Five working roles guide game production. Up to sixteen character profiles can share a project.
 - **Animation.** Import layered art, set up joints, add keyframes, check attachment drift and export a copy. Save an existing pose for a new illustration without repainting the character.
 - **Maps.** Build layered isometric maps with paths, blocking shapes, height differences, prop placement and parallax. The scene is 2D.
-- **App and web art.** Reuse a subject across a landing page, onboarding art, posters and icons. Deliver SVG, PNG, WebP and web assets. Mobile output consists of design assets.
+- **Playtest.** Switch to grayscale or a silhouette, check occlusion at nine route positions and try locating the character after a brief glimpse. These are diagnostic aids, not measures of player preference.
 - **Review.** Check the silhouette at 48 px, inspect light and dark backdrops, hand off a review packet or export assets without project notes. Create a randomized A/B sheet that collects feedback in local JSON files.
-- **Automation.** The CLI and MCP server share a registry of [43 tools](review/checks/tools.json). You can preview task inputs, create variants, compare clips, control the open editor and check receipts. There is no automated approval tool.
+- **Automation.** The CLI and MCP server share a registry of [41 game tools](review/checks/tools-game.json). You can preview task inputs, create variants, compare clips, control the open editor and check receipts. There is no automated approval tool.
 
 ![Godot playback with the three characters and a six-layer town](review/engines/gd/town0.png)
 
@@ -37,6 +37,14 @@ The UI is primarily in Simplified Chinese. The labels below match the app.
 For Godot import `project.godot` and run `PostTown.tscn`. For Unity first use a blank project, import the package and open `Assets/WeaveTown/PostTown.unity`. The demo was tested on Windows with Godot 4.8, Unity 2022.3 and Unity 6. You should verify your own renderer, scale, layering and build target.
 
 MotionWeave exports a subset of **Spine 4.2 JSON** for single-skin region attachments. It can sample selected single-page 3.8, 4.2 and 4.3 JSON animations into mesh tracks. Proprietary .spine projects, .skel binaries, multiple atlas pages and the full constraint, deformation, clipping and dynamic draw-order systems are outside the supported subset. This independent implementation ships its own players. No official Spine software or runtimes are bundled.
+
+### New in 3.1
+
+![Windmill route with the navigation overlay turned off](review/game/09-windmill.png)
+
+Try the [Godot route sample](engines/Playtest-Godot.zip) or [Unity route sample](engines/Playtest.unitypackage). Godot runs Preview.tscn or Mesh.tscn. In the supplied Unity package open RigPlaytest.unity or MeshPlaytest.unity in Assets/MotionWeavePlay. For fresh exports import the Assets folders, then select Tools → MotionWeave → Create Rig Playtest or Create Mesh Playtest. Open the generated scene alone.
+
+Legacy design boards are still available with `mw.exe studio --all-tools`. Pass the same flag after `mcp` to discover all 47 tools. No existing work is deleted.
 
 ## From source
 
@@ -65,7 +73,7 @@ Use the client’s standard stdio configuration with an absolute path to the exe
 }
 ```
 
-Start with `mw_status`, `mw_roles` and `mw_list`. Use the latest revision as `base` for edits. Both processes must point to the same workspace to control an open studio. Try `mw_focus` with `action: "role"` and `role: "interface"`, then query `mw_receipt`. A queued command may still be refused if you have unsaved edits.
+Start with `mw_status`, `mw_roles` and `mw_list`. Use the latest revision as `base` for edits. Both processes must point to the same workspace to control an open studio. Try `mw_focus` with `action: "role"` and `role: "animator"`, then query `mw_receipt`. A queued command may still be refused if you have unsaved edits.
 
 ### Privacy and optional models
 

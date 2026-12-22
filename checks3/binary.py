@@ -4,7 +4,7 @@ from pathlib import Path
 from studio.rig import ROOT
 
 
-def test(dist,out):
+def test(dist,out,games=False):
     dist=dist.resolve()
     output=out.resolve()
     output.mkdir(parents=True,exist_ok=False)
@@ -16,7 +16,7 @@ def test(dist,out):
     token=""
     http=urllib.request.build_opener(urllib.request.ProxyHandler({}))
     env={k:v for k,v in os.environ.items() if not k.endswith("API_KEY")}
-    gui=subprocess.Popen([dist/"MotionWeave.exe","--root",root,"studio","--no-browser","--port",str(port)],env=env,
+    gui=subprocess.Popen([dist/"MotionWeave.exe","--root",root,"studio",*([] if games else ['--all-tools']),"--no-browser","--port",str(port)],env=env,
                          cwd=dist,creationflags=getattr(subprocess,"CREATE_NO_WINDOW",0))
     def call(*cmd):
         proc=subprocess.run([str(dist/"mw.exe"),"--root",str(root),*cmd],check=True,capture_output=True,env=env,
@@ -34,9 +34,9 @@ def test(dist,out):
         status=call("call","mw_status")
         print("BINARY_OK",status["installed"],"tools",len(call("tools")),flush=True)
         testenv=dict(env,MW_BINARY=str(dist/"mw.exe"))
-        subprocess.run([sys.executable,'-B','-u','-m','checks3.desk_test',str(output/'shots'),'--url',base,
+        subprocess.run([sys.executable,'-B','-u','-m','checks3.game_desk' if games else 'checks3.desk_test',str(output/'shots'),'--url',base,
                         '--work',str(root)],cwd=ROOT,env=testenv,check=True)
-        subprocess.run([sys.executable,'-B','-u','-m','checks3.live_probe',str(output/'link'),'--url',base,
+        subprocess.run([sys.executable,'-B','-u','-m','checks3.live_probe',str(output/'link'),*(['--games'] if games else []),'--url',base,
                         '--work',str(root)],cwd=ROOT,env=testenv,check=True)
         print("CLI_WORKSPACE",len(call("call","mw_list")["projects"]),flush=True)
         result=call("import",str(ROOT/"examples"/"Puffstar.zip"),"--clip","alive","--samples","48")
@@ -61,4 +61,5 @@ if __name__=='__main__':
     cli=argparse.ArgumentParser()
     cli.add_argument("dist",type=Path)
     cli.add_argument("out",type=Path)
+    cli.add_argument('--games',action='store_true')
     test(**vars(cli.parse_args()))

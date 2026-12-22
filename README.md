@@ -1,8 +1,8 @@
 # 织动 MotionWeave
 
-**在本机制作 2D 角色动画、视差地图、App 和网页美术。** 可以手工编辑，也可以请模型只修改选中的部件、动作或文案。
+**本机制作 2D 游戏角色、骨骼动画和视差地图。** 从原画到关卡预演，在同一个工作区查遮挡、试路线，再导入 Godot 或 Unity。
 
-[Windows x64 下载](https://github.com/bulisheng/MotionWeave/releases/latest) · [English](README.en.md) · [使用说明](使用说明.md) · [CLI 与 MCP](自动化接口.md) · [提建议](https://github.com/bulisheng/MotionWeave/issues/new?template=suggestion.yml)
+[Windows x64 下载](https://github.com/bulisheng/MotionWeave/releases/latest) · [English](README.en.md) · [游戏设计手册](游戏设计手册.md) · [使用说明](使用说明.md) · [CLI 与 MCP](自动化接口.md) · [提建议](https://github.com/bulisheng/MotionWeave/issues/new?template=suggestion.yml)
 
 <table>
 <tr>
@@ -16,6 +16,14 @@
 画好一只送信的雨燕后，如果只想给信封加一枚印章，怎样才能让鸟的脸、翅膀和飞行姿态都保持原样？
 
 现在你可以只选信封，先看局部，再看全身，最后决定要不要用。在上面的阿渡样例中，给信封加铜印只新增了两条笔画，其他八件贴图和两段动作都保留了。
+
+## 3.1 · 把自己的角色带进地图
+
+点「放进地图」，选择「风车驿站」。试试在关闭路线提示时找到角色与风车，再打开路线检查。用 WASD 按格移动，空格播放或暂停，R 回起点。可以保存组合，也可以把分件或网格角色和地图一起导出。
+
+![雨燕进入风车驿站，关闭路线提示的关卡联调画面](review/game/09-windmill.png)
+
+[直接下载本版](https://github.com/bulisheng/MotionWeave/releases/tag/v3.1.0) · [风车驿站工程](samples/Windmill.mwlevel.json) · [Godot 试走包](engines/Playtest-Godot.zip) · [Unity 试走包](engines/Playtest.unitypackage)
 
 ## 第一次打开，先试试这封信
 
@@ -36,9 +44,9 @@
 | 做一个角色或追加动作 | 「角色原画」制作分件，「动作设计」编辑骨骼和关键帧。「查接触」可测脚底、手或工具的相对漂移 |
 | 把已有动作带进游戏 | [分件角色样例](samples/Adu/Adu.zip) 支持两套原生播放器。已有单页 Spine JSON 图集可以按受支持的网格子集采样 |
 | 做有纵深的 2D 地图 | 「分层地图」绘制地形、布置物件、试走并调整视差。附 [Godot 工程](engines/Godot) 和 [Unity 包](engines/WeaveTown.unitypackage) |
-| 用同一幅画做不同尺寸 | 从角色原稿库选姿势，在画板生成网页、手机引导页、海报、SVG、PNG、WebP 和图标 |
+| 检查玩家是否能看懂 | 打开「设计与心理学」，给岗位加入一条要求。在关卡里用灰阶、剪影、短看和九帧检查找出需要复查的位置 |
 | 收集修改意见 | 「审稿交付」可以生成离线盲选页、记录退修意见、导出内部审稿包或去掉工作记录的交付包 |
-| 让其他 AI 客户端操作 | [43 个 CLI / MCP 工具](自动化接口.md) 共用本机作品库，支持预检、候选、导出与桌面回执 |
+| 让其他 AI 客户端操作 | [41 个游戏 CLI / MCP 工具](自动化接口.md) 共用本机作品库，支持预检、候选、导出与桌面回执 |
 
 ### 从角色到场景
 
@@ -48,13 +56,13 @@
 
 Godot 导入 `project.godot`，运行 `PostTown.tscn`。Unity 建议先在空白项目导入组合包，打开 `Assets/WeaveTown/PostTown.unity`。地图利用 2D 分层与镜头位移制造纵深。示例在 Godot 4.8、Unity 2022.3 和 Unity 6 的 Windows 环境中验证过。
 
-### 给同一件作品换个用处
+### 用自己的素材做关卡
 
-| 阅读计时器 | 夜游路线 |
-| --- | --- |
-| ![可交互的阅读计时器](samples/focus/web/preview.png) | ![夜灯镇路线画板](samples/valley/web/preview.png) |
+1. 打开分件角色，或在「网格对照」中选中待用动作。在「分层地图」编辑地图，选择「带角色试走」。
+2. 选片段、比例、离地高度与速度。九帧抽查里点一帧，就能回到对应位置。检查完成后单独保存关卡快照。
+3. 在「导出关卡」选择 Godot、Unity 或两者一起。Godot 运行 Preview.tscn。Unity 导入 Assets 后选 Tools → MotionWeave → Create Rig Playtest 或 Create Mesh Playtest，单独打开新场景后播放。
 
-下载后打开 `作品与使用入口.html` 可以浏览所有示例。打开 `review/盲选.html` 可以先做一次匿名构图对照。网页请保留相邻资源目录。App 输出为设计素材。
+默认工作台只显示游戏相关入口。要打开旧画板，请从程序目录使用 `Windows\mw.exe studio --all-tools`。完整模式包含原有素材用途。旧工程不需要迁移。
 
 ## 模型、隐私与费用
 

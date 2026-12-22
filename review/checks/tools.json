@@ -1,5 +1,178 @@
 [
   {
+    "name": "mw_game_start",
+    "description": "Start an empty game map with a new brief and no sample artwork.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "subject": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "medium": {
+          "type": "string",
+          "enum": [
+            "press",
+            "pixel",
+            "pen",
+            "cel"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "character",
+            "scene"
+          ]
+        },
+        "audience": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "actorName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "title",
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_design_guide",
+    "description": "Read design and psychology cards with references and practical game checks.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_level_create",
+    "description": "Snapshot a map and an editable actor or baked mesh as a separate playtest. size is the longest side in pixels, pace is seconds per tile, follow controls parallax.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "world": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "worldRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "actorRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "size": {
+          "type": "number",
+          "minimum": 28,
+          "maximum": 260
+        },
+        "lift": {
+          "type": "number",
+          "minimum": -32,
+          "maximum": 180
+        },
+        "pace": {
+          "type": "number",
+          "minimum": 0.12,
+          "maximum": 2
+        },
+        "follow": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 0.4
+        }
+      },
+      "required": [
+        "world",
+        "actor"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_level_check",
+    "description": "Measure occlusion and luma separation along the selected route. The numbers locate places for human inspection.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 3,
+          "maximum": 25
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
     "name": "mw_status",
     "description": "Show available local programs, allowed providers and the selected workspace. No generation.",
     "inputSchema": {
@@ -939,7 +1112,7 @@
   },
   {
     "name": "mw_export",
-    "description": "Write a new archive or portable source file in exports. both, unity, godot apply to maps/surfaces. A character archive always contains Spine 4.2 and both engines. Boards export all sizes.",
+    "description": "Write a new archive or portable source file in exports. both, unity, godot apply to game levels/maps/surfaces. A character archive always contains Spine 4.2 and both engines. Boards export all sizes.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2390,7 +2563,7 @@
   },
   {
     "name": "mw_art_sample",
-    "description": "Open a recorded example in the library: post, keeper and muhe are articulated characters; focus, letter, key and valley are boards.",
+    "description": "Open a recorded example in the library: post, keeper and muhe are articulated characters; focus, letter, key and valley are boards. Town and windmill are game maps.",
     "inputSchema": {
       "type": "object",
       "properties": {
@@ -2404,7 +2577,8 @@
             "letter",
             "key",
             "valley",
-            "town"
+            "town",
+            "windmill"
           ]
         }
       },

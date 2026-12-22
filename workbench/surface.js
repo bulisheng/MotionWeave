@@ -2,9 +2,9 @@
 const VERTEX='attribute vec2 aXY; attribute vec2 aUV; uniform vec4 camera; varying vec2 uv; void main(){gl_Position=vec4((aXY-camera.xy)*camera.zw,0.,1.);uv=aUV;}';
 const FRAGMENT='precision highp float; varying vec2 uv; uniform sampler2D sheet; uniform vec4 tint; uniform float glow; uniform float premul; void main(){vec4 c=texture2D(sheet,uv);gl_FragColor=vec4(c.rgb*mix(c.a,1.,premul)*tint.rgb*tint.a,c.a*tint.a*(1.-glow));}';
 export class Player{
-  constructor(canvas){
+  constructor(canvas,transparent=false){
     this.canvas=canvas;
-    const gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:false,preserveDrawingBuffer:true});
+    const gl=this.gl=canvas.getContext('webgl',{antialias:true,alpha:transparent,preserveDrawingBuffer:true});
     if(!gl)throw Error('此设备未开启 WebGL，仍可通过导出 PNG 或引擎预览。');
     const program=this.program=gl.createProgram();
     for(const [text,kind] of [[VERTEX,gl.VERTEX_SHADER],[FRAGMENT,gl.FRAGMENT_SHADER]]){
@@ -20,7 +20,7 @@ export class Player{
     this.sheet=gl.createTexture();
     this.xy=gl.createBuffer();this.uv=gl.createBuffer();this.tris=gl.createBuffer();
     gl.enable(gl.BLEND);gl.blendFunc(gl.ONE,gl.ONE_MINUS_SRC_ALPHA);
-    gl.clearColor(.095,.112,.156,1)
+    if(transparent)gl.clearColor(0,0,0,0);else gl.clearColor(.095,.112,.156,1)
   }
   async load(p,source){
     const gl=this.gl;

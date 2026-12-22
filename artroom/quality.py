@@ -258,6 +258,12 @@ def audit(p,images=True,clip_name=None):
     hard=sum(row["severity"]=="error" for row in rows)
     soft=sum(row["severity"]=="warn" for row in rows)
     out=dict(hash=render_hash(p),status=signature_state(p),rows=rows,checks=HUMAN,stats=stats,errors=hard,warnings=soft,notes=sum(row["severity"]=="note" for row in rows))
+    if kind in ('map','character','surface'):
+        out["checks"]=dict(HUMAN)
+        out["checks"]["intent"]=("关闭路线提示后仍能区分入口、可走区域与终点，前景没有长期挡住角色" if kind=='map'
+                                 else "不看文字也能读出动作方向，预备、发力与收势符合玩法")
+        out["checks"]["construction"]=("检查地形落差、碰撞、装饰与路径是否一致" if kind=='map'
+                                        else "已按原尺寸检查关节、接触点和道具，未发现穿帮")
     if images:
         out["previews"]=dict(dark=b64(mini(pic,270,"#17222D",border=10)),light=b64(mini(pic,270,"#FAF7F0",border=10)),
                              mask=b64(mini(pic,128,"#F2EAD9",True,7)),small=b64(tiny),poses=poses)

@@ -13,7 +13,7 @@ from studio.models import infer,status,DEFAULTS
 from studio.rig import require,InputError,word,b64,encode_png,decode_image
 from studio.motion import enum,array,num,compile_clip,easy,ACTIONS
 from app import operation as actor_op
-from . import board,scene,paint,mesh,world_export,surface_export,spineio,choreography,illustration
+from . import playtest,board,scene,paint,mesh,world_export,surface_export,spineio,choreography,illustration
 from .library import KINDS,validated,json_bytes
 
 TEXT={"type":"string","minLength":1,"maxLength":900}
@@ -40,6 +40,14 @@ TOOLS={}
 def declare(tool_name,desc,required=(),**params):
     TOOLS[tool_name]=dict(name=tool_name,description=desc,inputSchema=spec(required,**params))
 
+declare("mw_game_start","Start an empty game map with a new brief and no sample artwork.",["title","subject"],
+        title=TITLE,subject=TEXT,medium=enum('press','pixel','pen','cel'),role=enum('character','scene'),audience=TEXT,actorName=TITLE)
+declare("mw_design_guide","Read design and psychology cards with references and practical game checks.")
+declare("mw_level_create","Snapshot a map and an editable actor or baked mesh as a separate playtest. size is the longest side in pixels, pace is seconds per tile, follow controls parallax.",
+        ["world","actor"],world=ID,actor=ID,worldRevision=REV,actorRevision=REV,clip=TITLE,title=TITLE,
+        **{k:num(*v) for k,v in playtest.LIMITS.items()})
+declare("mw_level_check","Measure occlusion and luma separation along the selected route. The numbers locate places for human inspection.",
+        ["id"],id=ID,revision=REV,samples=num(3,25,True))
 declare("mw_status","Show available local programs, allowed providers and the selected workspace. No generation.")
 declare("mw_list","List saved projects, latest revisions and importable inbox files. No image or prompt content.")
 declare("mw_create","Create a named preset without a model call. For map or board choose a built-in preset. For character choose milo, nova, cloud, ranger or vision.",
@@ -74,7 +82,7 @@ declare("mw_surface_edit","Edit baked mesh timing, intensity, reflection or neut
         ["id","base"],id=ID,base=REV,seconds=num(.1,180),intensity=num(0,2.5),loop=BOOL,mirror=BOOL,muted=array(TEXT,0,200))
 declare("mw_preview","Render the requested project to a new local PNG. position is normalized. Map look is pixel parallax offset.",
         ["id"],id=ID,revision=REV,view=enum(*board.SIZES),position=num(0,1),clip=TITLE,x=num(-90,90),y=num(-54,54))
-declare("mw_export","Write a new archive or portable source file in exports. both, unity, godot apply to maps/surfaces. A character archive always contains Spine 4.2 and both engines. Boards export all sizes.",
+declare("mw_export","Write a new archive or portable source file in exports. both, unity, godot apply to game levels/maps/surfaces. A character archive always contains Spine 4.2 and both engines. Boards export all sizes.",
         ["id"],id=ID,revision=REV,format=enum("both","unity","godot","project","zip"),clip=TITLE)
 declare("mw_restore","Restore a previous revision as a new head, leaving the full history intact.",
         ["id","base","revision"],id=ID,base=REV,revision=REV)
@@ -140,6 +148,7 @@ def actor_image(p,clip=None,position=.4,size=640):
 def preview(p,view="web",position=.4,clip=None,x=0,y=0,**_):
     tag=KINDS[p["format"]]
     require(tag!='direction','项目设定可用 mw_inspect 查看')
+    if tag=="level":return playtest.View(p).render(position)[0]
     if tag=="map":return paint.compose(p,pan=(x,y))
     if tag=="board":return board.render(p,view).im
     if tag=="surface":return surface_export.thumbnail(p,position)
@@ -149,9 +158,10 @@ def preview(p,view="web",position=.4,clip=None,x=0,y=0,**_):
 def export_bytes(p,fmt="both",initial=None):
     tag=KINDS[p["format"]]
     if fmt=="project":
-        return json_bytes(p),dict(direction=".mwbrief.json",map=".mwmap.json",board=".mwboard.json",surface=".mws.json",character=".mw.json")[tag]
+        return json_bytes(p),dict(level=".mwlevel.json",direction=".mwbrief.json",map=".mwmap.json",board=".mwboard.json",surface=".mws.json",character=".mw.json")[tag]
     mode="both" if fmt=="zip" else fmt
     if tag=='direction':return json_bytes(p),'.mwbrief.json'
+    if tag=="level":return playtest.package(p,mode),".zip"
     if tag=="map":return world_export.package(p,mode),".zip"
     if tag=="board":return board.package(p),".zip"
     if tag=="surface":return surface_export.package(p,mode),".zip"
@@ -161,6 +171,12 @@ def export_bytes(p,fmt="both",initial=None):
 def imported(payload):
     # A file can carry feedback. An external approval is never a local review.
     require(isinstance(payload,dict) and type(payload.get("signoff",{})) is dict,"工程内容无效")
+    if payload.get('format')==playtest.FORMAT:
+        for key in ('actor','world'):
+            item=payload.get(key)
+            require(isinstance(item,dict),"关卡数据缺少素材")
+            if isinstance(item.get('signoff'),dict) and item['signoff'].get('state')=='approved':
+                item.pop('signoff')
     if payload.get("signoff",{}).get("state")=="approved":
         payload.pop("signoff")
     return validated(payload)
@@ -279,6 +295,19 @@ def available():
 def execute(lib,name,req,allow_cloud=False):
     require(name in TOOLS,"未知工具")
     check(req,TOOLS[name]["inputSchema"])
+    if name=="mw_game_start":
+        from artroom.production import game_start
+        return lib.save(game_start({"role":"character","medium":"press",**req}))
+    if name=="mw_design_guide":
+        from artroom.game_design import cards
+        return dict(cards=cards())
+    if name=="mw_level_create":
+        p=playtest.create(lib.read(req['world'],req.get('worldRevision')),lib.read(req['actor'],req.get('actorRevision')),req)
+        return lib.save(p)
+    if name=="mw_level_check":
+        p=lib.read(req["id"],req.get("revision"))
+        require(p["format"]==playtest.FORMAT,"请选择关卡")
+        return playtest.check(p,req.get("samples",9))
     if name in studio3.CLI_NAMES:return studio3.cli(lib,name,req,allow_cloud)
     if name=="mw_status":return dict(**available(),cloudEnabled=allow_cloud,workspace=str(lib.root))
     if name=="mw_list":
@@ -307,6 +336,7 @@ def execute(lib,name,req,allow_cloud=False):
     if name=="mw_inspect":
         result=lib.read(key,rev,False)
         result['versions']=lib.versions(key)
+        if kind=='level':result['playtest']=playtest.details(p)
         if kind=='direction':result['direction']=p
         if p.get('brief'):result['direction']=p['brief']
         if p.get('drawing'):result['artLayers']=[dict(id=l['id'],label=l['label'],marks=len(l['marks'])) for l in p['drawing']['layers']]

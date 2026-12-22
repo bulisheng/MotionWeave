@@ -1,0 +1,92 @@
+[
+  {
+    "kind": "Rig",
+    "index": 0,
+    "ioU": 0.9988465974625144,
+    "engineMAE": 0.11928544193506241,
+    "softwareMAE": 0.5097303986549377,
+    "godotArea": 3466,
+    "unityArea": 3466
+  },
+  {
+    "kind": "Rig",
+    "index": 1,
+    "ioU": 0.9982788296041308,
+    "engineMAE": 0.16683053970336914,
+    "softwareMAE": 1.3341155052185059,
+    "godotArea": 3483,
+    "unityArea": 3483
+  },
+  {
+    "kind": "Rig",
+    "index": 2,
+    "ioU": 0.9981296758104738,
+    "engineMAE": 0.15723927319049835,
+    "softwareMAE": 0.8611131310462952,
+    "godotArea": 3205,
+    "unityArea": 3205
+  },
+  {
+    "kind": "Rig",
+    "index": 3,
+    "ioU": 0.9985524030110018,
+    "engineMAE": 0.1428598165512085,
+    "softwareMAE": 1.2553960084915161,
+    "godotArea": 3450,
+    "unityArea": 3453
+  },
+  {
+    "kind": "Rig",
+    "index": 4,
+    "ioU": 0.9988499137435307,
+    "engineMAE": 0.11393864452838898,
+    "softwareMAE": 0.7199904918670654,
+    "godotArea": 3475,
+    "unityArea": 3477
+  },
+  {
+    "kind": "Mesh",
+    "index": 0,
+    "ioU": 0.9996784565916399,
+    "engineMAE": 0.1199631616473198,
+    "softwareMAE": 0.5154087543487549,
+    "godotArea": 6220,
+    "unityArea": 6218
+  },
+  {
+    "kind": "Mesh",
+    "index": 1,
+    "ioU": 0.9990706319702602,
+    "engineMAE": 0.16761814057826996,
+    "softwareMAE": 1.3057132959365845,
+    "godotArea": 6454,
+    "unityArea": 6452
+  },
+  {
+    "kind": "Mesh",
+    "index": 2,
+    "ioU": 0.9984012789768185,
+    "engineMAE": 0.15690834820270538,
+    "softwareMAE": 0.8800155520439148,
+    "godotArea": 6251,
+    "unityArea": 6249
+  },
+  {
+    "kind": "Mesh",
+    "index": 3,
+    "ioU": 0.9995291163082719,
+    "engineMAE": 0.14250285923480988,
+    "softwareMAE": 1.2230560779571533,
+    "godotArea": 6370,
+    "unityArea": 6369
+  },
+  {
+    "kind": "Mesh",
+    "index": 4,
+    "ioU": 0.9987433239082626,
+    "engineMAE": 0.1135067343711853,
+    "softwareMAE": 0.705773651599884,
+    "godotArea": 6362,
+    "unityArea": 6362
+  }
+]

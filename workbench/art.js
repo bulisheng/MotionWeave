@@ -1,3 +1,4 @@
+import {images as loadTextures,frame as drawPose,box as poseBounds} from '/scene.js';
 import {icon} from '/icons.js';
 const $=k=>document.getElementById(k),all=(s,el=document)=>Array.from(el.querySelectorAll(s));
 const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -23,9 +24,36 @@ const buttons=(id,ico,label,cl='')=>'<button class="'+cl+'" id="'+id+'">'+icon(i
 
 export function startRoom(host){
   const {api,modal,task,note,fail}=host;
-  const catalog=host.cfg().catalog;
+  const catalog=host.cfg().catalog,games=host.cfg().gameOnly;
+  const examples=games?[['post','阿渡','送信 · 飞行'],['keeper','桥伯','守桥 · 站姿'],['muhe','木禾','修灯 · 接触'],['town','夜灯镇','地图 · 视差'],['windmill','风车驿站','地图 · 引导']]:sampleList;
+  let live=!matchMedia('(prefers-reduced-motion: reduce)').matches;
+  async function playback(p,id){
+    const canvas=$('poseStage');if(!canvas)return;
+    const clip=p.clips.find(k=>k.name===host.clip())||p.clips[0];
+    const assets=await loadTextures(p),bounds=poseBounds(p,clip);
+    if(id!==token||!visible())return;
+    let t=clip.duration*.15,last=0;
+    const label=()=>{$('liveToggle').textContent=live?'暂停':'播放';$('liveToggle').setAttribute('aria-pressed',String(live))};
+    $('liveToggle').onclick=()=>{live=!live;if(live&&t>=clip.duration)t=0;label()};
+    $('liveStep').oninput=ev=>{live=false;t=Number(ev.target.value)/1000*clip.duration;label();render()};
+    function render(){
+      drawPose(canvas,p,assets,clip,t,bounds,null);
+      $('liveStep').value=Math.round(t/clip.duration*1000);
+      $('liveTime').textContent=t.toFixed(2)+' / '+clip.duration.toFixed(2)+' s'
+    }
+    function tick(now){
+      if(id!==token||!visible()||!canvas.isConnected)return;
+      if(live&&!document.querySelector('dialog[open]')&&!document.hidden){
+        t+=Math.min(.08,(now-last)/1000);
+        if(t>=clip.duration){if(clip.loop)t%=clip.duration;else{t=clip.duration;live=false;label()}}
+        render()
+      }
+      last=now;requestAnimationFrame(tick)
+    }
+    label();render();canvas.hidden=false;$('proof3').classList.add('still');requestAnimationFrame(tick)
+  }
   let proofClip=null,layerId='',role='director',format='web',token=0,pending=false;
-  let draft,guide,scope='headline',sourceKey='letter',qa=null,previewUrl='',loaded=new Map(),meta=null;
+  let draft,guide,scope='headline',sourceKey=games?'post':'letter',qa=null,previewUrl='',loaded=new Map(),meta=null;
   const texts=new Map(),notes=new Map();
   const visible=()=>document.body.classList.contains('in-room');
   const on=(id,fn)=>{if($(id))$(id).onclick=task(fn)};
@@ -92,10 +120,10 @@ export function startRoom(host){
     await sync();await paint()
   }
   function left(){
-    return '<section class="room-intro"><div class="row"><span class="kicker">当前项目</span><div class="fill"></div><button id="startNew" title="新建空白项目">'+icon('plus',13)+' 新建</button></div><button id="projectMenu" title="打开设定库"><b>'+esc(guide.title)+'</b>'+icon('arrow',14)+'</button><div class="infoLine">'+esc(catalog.products[guide.product])+'<span> / </span>'+esc(catalog.media[guide.medium].name)+'</div></section>'+
+    return '<section class="room-intro"><div class="row"><span class="kicker">当前项目</span><div class="fill"></div><button id="startNew" title="新建空白项目">'+icon('plus',13)+' 新建</button></div><button id="projectMenu" title="打开设定库"><b>'+esc(guide.title)+'</b>'+icon('arrow',14)+'</button><div class="infoLine">'+esc(catalog.products[guide.product]||'游戏素材')+'<span> / </span>'+esc(catalog.media[guide.medium].name)+'</div></section>'+
       '<div class="room-label">工作角色</div><div id="jobs">'+Object.entries(catalog.jobs).map(([id,v])=>
       '<button data-job="'+id+'" aria-pressed="'+(role===id)+'" class="'+(id===role?'selected':'')+'"><i>'+icon(iconNames[id],17)+'</i><span><b>'+v.name+'</b><small>'+v.task+'</small></span>'+icon('right',13)+'</button>').join('')+'</div>'+
-      '<div class="roomFoot">'+buttons('directionBook','folder','项目设定库')+buttons('guideBtn','help','开工与交付说明')+'</div>'
+      '<div class="roomFoot">'+buttons('directionBook','folder','项目设定库')+buttons('designNotes','eye','设计与心理学')+buttons('guideBtn','help','开工与交付说明')+'</div>'
   }
   function lead(){
     const c=member(guide);
@@ -137,7 +165,7 @@ export function startRoom(host){
       body+='<div class="block3">'+field('roleScope','本次只做',Object.fromEntries(sl.map(k=>[k,scopeNames[k]])),scope)+
       (scope==='repair'?field('repairLayer','目标图层',Object.fromEntries(p.drawing.layers.map(l=>[l.id,l.label+' · '+l.id])),layerId)+
        '<p>仅向模型提供这一层的笔画和文字要求，保留其余 '+(p.drawing.layers.length-1)+' 层与绑定。</p>':'')+
-      '<div class="summaryLine">'+esc(catalog.media[guide.medium].name)+' · '+esc(catalog.products[guide.product])+'</div>'+
+      '<div class="summaryLine">'+esc(catalog.media[guide.medium].name)+' · '+esc(catalog.products[guide.product]||'游戏素材')+'</div>'+
       (badges?'<div class="rules">'+badges+'</div>':'')+
       (p.signoff?.state==='revise'?'<p class="reviewNote">退修意见　'+esc(p.signoff.note)+'</p>':'')+
       area('jobPrompt','具体要求',texts.get(promptKey())??hint(p,scope,guide),900,4)+
@@ -153,19 +181,22 @@ export function startRoom(host){
   function center(){
     const p=draft,formats=isBoard(p)?{web:'网页',app:'手机',poster:'海报',icon:'图标'}:null;
     const header='<div id="stage3Header"><div><strong>'+esc(p.title)+'</strong><span>'+esc(host.label())+'</span></div>'+
+      (games&&role!=='review'&&isActor(p)?'<div class="playLine"><button id="liveToggle" aria-label="播放或暂停动作">播放</button><input type="range" min="0" max="1000" id="liveStep" aria-label="预览动作进度"><output id="liveTime"></output></div>':'')+
       (formats?'<div class="switch">'+Object.entries(formats).map(([k,v])=>'<button data-format="'+k+'" class="'+(k===format?'on':'')+'">'+v+'</button>').join('')+'</div>':'')+
       '<div class="row">'+(formats?buttons('variation','layer','比构图'):'')+buttons('goEditor','pen','精修')+'</div></div>';
     let main=role==='review'?'<div class="inspection" id="inspection"></div>':
       '<div class="paper3"><img id="proof3" alt="当前作品预览"><button id="big" title="原尺寸查看">'+icon('fit')+'</button></div>';
+    if(games&&role!=='review'&&isActor(p))main=main.replace('<button id="big"','<canvas id="poseStage" hidden width="820" height="820" aria-label="角色动作实时预览"></canvas><button id="big"');
     let tools='<div id="previewBar"><span class="statusDot"></span><span id="stageStatus">当前作品</span><div class="fill"></div>';
-    if(!isBoard(p)&&!isMap(p))tools+=buttons('animateProof','play','看动作')+buttons('actorToBoard','send','转到画板');
-    if(isMap(p))tools+=buttons('actorToBoard','send','转到画板');
+    if(!isBoard(p)&&!isMap(p)&&!games)tools+=buttons('animateProof','play','看动作');
+    if(!isBoard(p)&&!games)tools+=buttons('actorToBoard','send','转到画板');
+    if(games)tools+=buttons('intoLevel','play',isMap(p)?'带角色试走':'放进地图','primary');
     if(isActor(p))tools+=buttons('pinCheck','lock','查接触');
     if(role!=='review')tools+=buttons('checkNow','ok','审稿');
     tools+='</div>';
     return header+main+tools+
-       '<div class="projects"><div class="examplesTitle">本机样例<span>点选即可试用，不消耗模型额度</span></div><div class="examples">'+sampleList.map(([key,title,c])=>
-       '<button class="sample '+(sourceKey===key?'current':'')+'" data-example="'+key+'"><div><img alt="" src="/demo-'+key+'.png"></div><span><b>'+title+'</b><small>'+c+'</small></span></button>').join('')+'</div></div>'
+       '<div class="projects"><div class="examplesTitle">本机样例<span>点选即可试用，不消耗模型额度</span></div><div class="examples">'+examples.map(([key,title,c])=>
+       '<button class="sample '+(sourceKey===key?'current':'')+'" data-example="'+key+'"><div><img alt="" src="/demo-'+(key==='town'?'valley':key)+'.png"></div><span><b>'+title+'</b><small>'+c+'</small></span></button>').join('')+'</div></div>'
   }
   async function paint(){
     if(!visible())return;
@@ -205,6 +236,12 @@ export function startRoom(host){
     on('castLibrary',gallery);on('sourceClip',()=>$('open').click());
     on('setEverything',()=>settings('work'));on('editCast',()=>settings('cast'));
     on('openWorkspace',edit);on('goEditor',edit);
+    on('intoLevel',host.launchLevel);
+    on('designNotes',()=>host.design(role,$('jobPrompt')?text=>{
+      const field=$('jobPrompt');if(field.value.includes(text))return;
+      if(field.value.length+text.length+1>900)throw Error('要求超过 900 字，请精简后再添加。');
+      field.value+=' '+text;recordInput();field.focus()
+    }:null));
     on('guideBtn',guideHelp);on('checkNow',async()=>{recordInput();role='review';await paint()});
     on('variation',variants);on('seePlan',()=>describe());on('createTask',()=>run());
     on('big',async()=>zoomPreview(img((await api('art-original',{doc:draft,view:format})).image)));on('animateProof',async()=>{const chosen=$('reviewClip')?.value;await edit();host.play(chosen)});
@@ -240,6 +277,7 @@ export function startRoom(host){
     previewUrl=preview.image;proof.src=previewUrl;
     if(draft.signoff&&draft.signoff.hash!==preview.hash)$('stageStatus').textContent=phaseNames.changed;
     await proof.decode().catch(()=>{});
+    if(id===token&&$('poseStage'))await playback(draft,id);
     if(id===token)el.dataset.ready='true'
   }
   function blocked(){
@@ -261,8 +299,8 @@ export function startRoom(host){
   }
   function newProject(){
     const jobs=Object.fromEntries(Object.entries(catalog.jobs).filter(([k])=>['character','scene','interface','illustrator'].includes(k)));
-    modal('新建项目',
-      '<p>先说明这件作品准备给谁、用在哪里。新项目不会带入样例的主图和文案。</p>'+
+    modal(games?'新建游戏项目':'新建项目',
+      (games?'<p>先创建一张空地图和一份设定。选角色原画可继续生成分件角色，也可以直接导入自己的角色。</p>':'<p>先说明这件作品准备给谁、用在哪里。新项目不会带入样例的主图和文案。</p>')+
       '<div class="two">'+input('newTitle','项目名','',30)+field('newProduct','产品类型',catalog.products,'game')+'</div>'+
       '<div class="two">'+field('newRole','第一步交给',jobs,'character')+field('newMedium','起始画风',catalog.media,'press')+'</div>'+
       area('newSubject','要画的主体、识别物或动作','',168,3)+input('newAudience','目标用户（可后补）','',96)+
@@ -271,7 +309,7 @@ export function startRoom(host){
         const data={title:$('newTitle').value.trim(),subject:$('newSubject').value.trim(),product:$('newProduct').value,medium:$('newMedium').value,
           role:$('newRole').value,audience:$('newAudience').value,actorName:$('newCast').value};
         if(!data.title||!data.subject)throw Error('至少填写项目名和主体');
-        const r=await api('art-new',data);
+        const r=await api(games?'game-new':'art-new',data);
         const x=await api('save',{doc:r.doc.brief});
         const work=await api('save',{doc:r.doc});
         $('overlay').close();
@@ -309,7 +347,8 @@ export function startRoom(host){
       '<p><strong>1　定项目</strong>　设定受众、用途、画风与四个主色。参考图只在本机提取颜色，不随模型请求发送。</p>'+
       '<p><strong>2　定角色</strong>　给每位角色一个能认出的剪影和标志物。切换设定不会擅自重画已有素材。</p>'+
       '<p><strong>3　选岗位</strong>　用不同岗位约束这次能改什么。模型只负责本次任务，生成结果可放弃、另存或采纳。生成的新角色与动画可以进入原编辑器微调。</p>'+
-      '<p><strong>4　审稿</strong>　先看实寸缩略图、剪影和细节，再检查不同画幅或动作时刻。退修意见会进入下一次任务。带勾选的人工确认仅对当次内容有效。</p>'+
+      (games?'<p><strong>4　关卡联调</strong>　放进地图，先关路线找主角，再用灰阶和九帧检查复查。把角色和地图组合保存为关卡，导出后按引擎说明运行。</p>':'')+
+      '<p><strong>审稿</strong>　先看实寸缩略图、剪影和细节，再检查不同画幅或动作时刻。退修意见会进入下一次任务。带勾选的人工确认仅对当次内容有效。</p>'+
       '<p>工作岗位决定创作方式，不涉及账号权限。模型生成可能有偏差，结构、权属和最终风格仍需要人核对。</p>',[['知道了',()=>{},'primary']],520)
   }
 
@@ -326,7 +365,7 @@ export function startRoom(host){
       for(const k of Object.keys(catalog.fields))if($('c-'+k))card[k]=g('c-'+k);
       if($('b-color0'))tmp.colors=tmp.colors.map((_,i)=>g('b-color'+i).toUpperCase());
       if($('roleNotes'))tmp.notes[$('jobNotesSelect').dataset.active]=g('roleNotes');
-      if($('lockBoard'))tmp.locks=all('[data-lock]:checked').map(el=>el.dataset.lock)
+      if($('lockBoard'))tmp.locks=[...tmp.locks.filter(k=>games&&['words','composition'].includes(k)),...all('[data-lock]:checked').map(el=>el.dataset.lock)]
     }
     function draw(){
       const el=$('setFields'),castLocked=tmp.locks.includes('cast');
@@ -334,7 +373,7 @@ export function startRoom(host){
       if(page==='work'){
         el.innerHTML='<div class="two">'+input('b-title','项目名',tmp.title,36)+field('b-product','产品类型',catalog.products,tmp.product)+'</div>'+
           input('b-audience','给谁看',tmp.audience,96)+area('b-use','看完希望用户做什么',tmp.use,150)+area('b-subject','主体与动作，写清对象、姿态和道具',tmp.subject,180)+
-          input('b-voice','文案语气',tmp.voice,140)+'<p>这份设定可以跨岗位使用。每次出稿只提取与当前任务相关的字段。</p>'
+          (games?'':input('b-voice','文案语气',tmp.voice,140))+'<p>这份设定可以跨岗位使用。每次出稿只提取与当前任务相关的字段。</p>'
       }
       if(page==='style'){
         const fixed=tmp.locks.includes('palette');
@@ -377,7 +416,7 @@ export function startRoom(host){
         on('plusPerson',()=>add(false));on('copyPerson',()=>add(true))
       }
       if(page==='rules'){
-        el.innerHTML='<h3>保留哪些内容</h3><div id="lockBoard">'+Object.entries(catalog.locks).map(([k,n])=>'<label><input type="checkbox" data-lock="'+k+'" '+(tmp.locks.includes(k)?'checked':'')+'>'+n+'</label>').join('')+'</div>'+
+        el.innerHTML='<h3>保留哪些内容</h3><div id="lockBoard">'+Object.entries(catalog.locks).filter(([k])=>!games||!['words','composition'].includes(k)).map(([k,n])=>'<label><input type="checkbox" data-lock="'+k+'" '+(tmp.locks.includes(k)?'checked':'')+'>'+n+'</label>').join('')+'</div>'+
           '<p>针对模型生成和同一作品的版本提交。手工调整后仍可另存副本。主视觉锁定时，切换色板可能需要先解锁主图。</p>'+
           area('b-constraints','全项目补充限制',tmp.constraints,180)+field('jobNotesSelect','岗位',catalog.jobs,role)+
           area('roleNotes','只给这个岗位的额外要求',tmp.notes[role]||'',240,3);
@@ -407,7 +446,7 @@ export function startRoom(host){
   }
   async function book(){
     const {projects}=await api('list');
-    const known=projects.filter(p=>p.kind==='direction');
+    const known=projects.filter(p=>p.kind==='direction'&&(!games||p.product==='game'));
     const options=Object.entries(catalog.presets).map(([key,v])=>'<button class="bookItem" data-base="'+key+'"><b>'+esc(v.title)+'</b><span>'+esc(catalog.media[v.medium].name)+' · '+v.cast.length+' 名角色</span><div>'+v.colors.map(c=>'<i style="background:'+c+'"></i>').join('')+'</div></button>').join('');
     const list=known.map(item=>'<button class="fileRow bookRow" data-brief="'+item.id+'"><b>'+esc(item.title)+'</b><span class="fill"></span>'+esc(item.active)+' · '+item.count+' 人 · v'+item.revision+icon('right')+'</button>').join('');
     modal('项目设定库','<p>选择后先核对，再应用到当前作品。此操作不会调用模型。</p><div class="bookGrid">'+options+'</div><h3>我的设定</h3>'+
@@ -451,7 +490,7 @@ export function startRoom(host){
     const item=payload(),plan=await api('art-plan',item);
     const f=plan.instructions;
     const list=[['岗位',f.role],['只做',scopeNames[f.scope]],['目标',f.use],['受众',f.audience],['要求',f.direction],['媒介',f.technique],['颜色',Object.values(f.inks).join(' ')],
-      ['设定',f.cast?Object.values(f.cast).join(' · '):''],['语气',f.voice],['禁止',f.avoid.join(' · ')],['局部笔画',f.repair?f.repair.label+' · '+f.repair.marks.length+' 条，展开下方结构化要求核对坐标':''],['补充',f.constraint],['岗位要求',f.custom],['返修',f.revision],['当前文案',f.current?Object.values(f.current).join(' / '):'']];
+      ['设定',f.cast?Object.values(f.cast).join(' · '):''],['语气',f.voice],['禁止',f.avoid.join(' · ')],['局部笔画',f.repair?f.repair.label+' · '+f.repair.marks.length+' 条，展开下方结构化要求核对坐标':''],['补充',f.constraint],['游戏画面提示',f.gameReadability],['岗位要求',f.custom],['返修',f.revision],['当前文案',f.current?Object.values(f.current).join(' / '):'']];
     modal('发送前核对',list.filter(([k,v])=>v).map(([name,v])=>'<div class="briefRow"><b>'+name+'</b><span>'+esc(v)+'</span></div>').join('')+
       '<p>'+esc(plan.removed.length?'已从本次要求移除泛化画质词 '+plan.removed.join('、'):'未检测到常见画质堆词。')+'</p>'+
       '<p>只会发送必要的文字与结构规则。动作还需要关节名称和父子结构。参考图不会随设定发出。以上为摘要，可展开查看结构化约束。</p>'+
@@ -576,7 +615,7 @@ export function startRoom(host){
     const items=(await api('list')).projects.filter(p=>p.kind==='character');
     if(current!==token||!visible())return;
     if(!items.length){
-      modal('角色原稿库','<p>先打开一份角色稿并点顶部「保存」，就能在这里复用。已保存的角色可以换动作、挑姿势，或放进网页、手机和海报。</p>',
+      modal('角色原稿库','<p>先打开一份角色稿并点顶部「保存」，就能在这里复用。已保存的角色可以换动作、挑姿势或放进地图。</p>',
         [['返回',()=>true],['从角色原画开始',async()=>{role='character';scope='actor';await paint()},'primary']],520);return
     }
     const d=guide;
@@ -588,7 +627,7 @@ export function startRoom(host){
     const body=field('castArt','选择已保存的角色',options,0)+
       '<div class="reuseGrid"><div id="reusePhoto"><img id="reuseImage" alt="所选动作姿势"></div><div><div id="assetPose"></div>'+
       '<label class="column"><span>动作位置　<output id="poseValue">0%</output></span><input type="range" min="0" max="100" value="0" id="poseIndex"></label>'+
-      '<p id="assetDesc"></p><p>'+(attach?'放到当前画板只替换主图。文案、构图、角色档案和按钮保持原样。':'打开原稿可接着编辑。要复用到画板，先进入带项目设定的画板，确认主图已解锁。')+
+      '<p id="assetDesc"></p><p>'+(attach?'放到当前画板只替换主图。文案、构图、角色档案和按钮保持原样。':games?'打开角色后，选择「关卡联调」即可和地图一起预演。':'打开原稿可接着编辑。要复用到画板，先进入带项目设定的画板，确认主图已解锁。')+
       '</p><p>从存档读取真实分件和动作，全程在本机完成。</p></div></div>';
     const selected=()=>items[Number($('castArt').value)];
     function req(){

@@ -1,0 +1,55 @@
+using System;
+using UnityEditor;
+using UnityEditor.SceneManagement;
+using UnityEngine;
+using UnityEngine.SceneManagement;
+using MotionWeave.Worlds;
+using MotionWeave.Playtest;
+using Performer = __PERFORMER__;
+
+public static class __KIND__RouteBuilder
+{
+    private const string Folder="Assets/MotionWeavePlay/";
+    [MenuItem("Tools/MotionWeave/Create __KIND__ Playtest")]
+    public static void Create()
+    {
+        var data=AssetDatabase.LoadAssetAtPath<TextAsset>(Folder+"__KIND__Playtest.json");
+        if (!data) throw new InvalidOperationException("Missing playtest settings");
+        var settings=JsonUtility.FromJson<__KIND__RouteSettings>(data.text);
+        var world=AssetDatabase.LoadAssetAtPath<GameObject>("Assets/MotionWeaveWorld/Maps/"+settings.mapName+".mwmap");
+        var actor=AssetDatabase.LoadAssetAtPath<GameObject>("__ACTOR_PATH__"+settings.heroName+"__EXT__");
+        if (!world || !actor || settings.route==null || settings.route.Length<2)
+            throw new InvalidOperationException("Import the matching map and actor before creating the scene");
+        var mode=NewSceneMode.Additive;
+        for (int i=0;i<SceneManager.sceneCount;i++)
+        {
+            var loaded=SceneManager.GetSceneAt(i);
+            if (!string.IsNullOrEmpty(loaded.path)) continue;
+            if (loaded.isDirty || SceneManager.sceneCount!=1)
+                throw new InvalidOperationException("Save your untitled scene first. No changes were made.");
+            mode=NewSceneMode.Single;
+        }
+        var scene=EditorSceneManager.NewScene(NewSceneSetup.EmptyScene,mode);
+        SceneManager.SetActiveScene(scene);
+        var camera=new GameObject("Main Camera").AddComponent<Camera>();
+        camera.tag="MainCamera";
+        camera.orthographic=true;
+        camera.orthographicSize=4.1f;
+        camera.clearFlags=CameraClearFlags.SolidColor;
+        camera.backgroundColor=new Color32(20,23,36,255);
+        camera.transform.position=new Vector3(6.4f,-4.1f,-10);
+        new GameObject("Key Light").AddComponent<Light>().type=LightType.Directional;
+        var host=new GameObject("Playtest").AddComponent<__KIND__RouteDemo>();
+        host.settings=settings;
+        host.world=((GameObject)PrefabUtility.InstantiatePrefab(world,scene)).GetComponent<WorldMap>();
+        host.actor=((GameObject)PrefabUtility.InstantiatePrefab(actor,scene)).GetComponent<Performer>();
+        if(!host.world || !host.actor) throw new InvalidOperationException("Missing native player");
+        host.actor.transform.localScale=Vector3.one*settings.scale;
+        var first=settings.route[0];
+        host.actor.transform.localPosition=WorldMap.Local(first.x+settings.ox,first.y+settings.oy);
+        PrefabUtility.RecordPrefabInstancePropertyModifications(host.actor.transform);
+        string path=AssetDatabase.GenerateUniqueAssetPath(Folder+"__KIND__Playtest.unity");
+        if(!EditorSceneManager.SaveScene(scene,path)) throw new InvalidOperationException("Cannot save playtest");
+        Debug.Log("MW_PLAYTEST_CREATED "+path);
+    }
+}

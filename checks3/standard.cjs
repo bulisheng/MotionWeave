@@ -24,6 +24,50 @@ async function main(){
   assert.equal(tools.size,registry.tools.length);
   assert(tools.get('mw_roles').annotations.readOnlyHint);
   assert(!tools.has('mw_sign')&&!tools.has('mw_approve'));
+  if(kind==='game'||kind==='game-block'||kind==='game-open'){
+   assert.equal(tools.size,41);
+   for(const key of ['mw_board_art','mw_board_patch','mw_repurpose','mw_actor_pose','mw_variant','mw_kickoff'])assert(!tools.has(key));
+   const guide=await call('mw_design_guide');assert.equal(guide.cards.length,6);
+   const jobs=await call('mw_roles');assert.equal(Object.keys(jobs.jobs).length,5);
+   await call('mw_art_sample',{preset:'focus'},true);
+   await call('mw_create',{kind:'board'},true);
+   const w=await call('mw_art_sample',{preset:'town'});
+   const hero=await call('mw_art_sample',{preset:'post'});
+   const session=await call('mw_level_create',{world:w.id,actor:hero.id,clip:'alive',lift:34,size:132});
+   if(kind==='game'){
+    const start=await call('mw_game_start',{title:'Sea',subject:'A lamp',role:'scene'});
+    assert.equal(start.kind,'map');
+    const measurements=await call('mw_level_check',{id:session.id,samples:5});
+    assert(measurements.ok&&measurements.samples.length===5);
+    const image=await call('mw_preview',{id:session.id,position:.5});
+    const bundle=await call('mw_export',{id:session.id,format:'both'});
+    assert(fs.existsSync(image.path)&&fs.statSync(bundle.path).size>120000);
+    const task=await call('mw_task_plan',{id:hero.id,base:1,role:'animator',scope:'keys',prompt:'抬头看路'});
+    assert(task.instructions.gameReadability.includes('预备'));
+    console.log("MCP_GAME_OK",tools.size,measurements.steps,measurements.minVisible,bundle.bytes);
+    return
+   }
+   const message=await call('mw_focus',{id:session.id,action:'seek',position:.65});
+   for(let i=0;i<120;i++){
+    const ack=await call('mw_receipt',{uid:message.uid});
+    if(ack.status!=='queued'){
+      assert.equal(ack.status,kind==='game-open'?'applied':'unsaved');
+      if(kind==='game-open'){
+         const next=await call('mw_focus',{id:session.id,action:'seek',position:.42});
+         let applied=false;
+         for(let attempt=0;attempt<70;attempt++){
+           const state=await call('mw_receipt',{uid:next.uid});
+           if(state.status!=='queued'){assert.equal(state.status,'applied');applied=true;break}
+           await new Promise(ok=>setTimeout(ok,200))
+         }
+         assert(applied)
+      }
+      console.log('GAME_RECEIPT',ack.status);return
+    }
+    await new Promise(resolve=>setTimeout(resolve,220))
+   }
+   throw Error('No desktop receipt')
+  }
   if(kind==='live'||kind==='block'){
    const p=await call('mw_art_sample',{preset:'focus'});
    const message=await call('mw_focus',{id:p.id,action:'role',role:'interface',view:'app'});
