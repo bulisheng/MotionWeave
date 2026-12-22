@@ -1,0 +1,19 @@
+{
+  "prompt": "云隐夜灯镇的手机应用和网页邀请页。主色选深靛蓝和金色，写柔和清爽的两行中文文案，突出夜游和收集灯火，不写价格和真实业务承诺。",
+  "plan": {
+    "brand": "云隐夜灯镇",
+    "overline": "小镇夜游邀请",
+    "title1": "趁着月色",
+    "title2": "拾一盏灯火",
+    "description": "漫步小镇的夜色里，收集沿途的点点灯火",
+    "button": "开启夜游",
+    "palette": "plum",
+    "subject": "night",
+    "layout": "centered"
+  },
+  "model": {
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "elapsed": 7.31
+  }
+}

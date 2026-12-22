@@ -1,0 +1,620 @@
+{
+  "brief": {
+    "format": "mw-direction-1",
+    "title": "渡口邮局",
+    "product": "game",
+    "medium": "press",
+    "audience": "喜欢探索和收集故事的玩家",
+    "use": "一眼认出信使正叼着信穿过风口",
+    "subject": "剪尾雨燕跃过浪尖，喙中一封朱红色信，翅膀一收一展",
+    "voice": "像一封写给收信人的短笺。",
+    "avoid": "塑料高光、无功能的光点与四角星、渐变光晕、伪文字、堆砌装饰、对称站桩",
+    "constraints": "",
+    "colors": [
+      "#F3EBD6",
+      "#172F2F",
+      "#B73624",
+      "#C9973D"
+    ],
+    "cast": [
+      {
+        "id": "lead",
+        "name": "阿渡",
+        "identity": "逆风投递的雨燕邮差",
+        "outline": "细长镰刀翼、白喉、深叉尾，身体前倾朝右",
+        "signature": "朱红色三角封口信，叼住一角",
+        "acting": "低头探路再抬翼，尾叉晚半拍",
+        "avoid": "不戴飞行帽，不画人手，不改成鸽子"
+      },
+      {
+        "id": "keeper",
+        "name": "桥伯",
+        "identity": "老练的海鹭守桥人",
+        "outline": "长喙弯颈，单腿站立，带折角的旧披肩",
+        "signature": "黄铜钥匙穿在红色短绳上",
+        "acting": "缓慢点头，停住后才打开翅膀",
+        "avoid": "不拿信封，不画成雨燕"
+      }
+    ],
+    "active": "lead",
+    "locks": [],
+    "notes": {},
+    "reference": null
+  },
+  "prompt": "画阿渡在风中向右俯冲投信的一瞬间。远翼向上，近翼划出一个大弧，分叉尾拖到左下，白喉在头部下面，眼睛注视前下方。小红信封确实被短喙夹住。用雕刻留白讲羽毛的方向，识别性胜过纹样。循环 2.4 秒，翅膀围绕肩关节有先后地扇动。",
+  "plan": {
+    "id": "AduWindCourier",
+    "layers": [
+      {
+        "id": "farWing",
+        "label": "远翼",
+        "parent": "body",
+        "role": "armR",
+        "x": 277,
+        "y": 228,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 252 247 C 233 221 223 192 218 162 C 210 116 181 67 133 29 C 191 43 243 78 277 121 C 300 151 310 188 300 218 Q 294 240 276 250 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 152 40 C 203 68 242 107 260 151 C 238 115 206 77 152 40 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 195 88 C 222 117 241 151 247 184 C 234 148 216 115 195 88 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 224 147 Q 240 178 243 206 Q 233 190 224 147 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 269 133 Q 292 161 289 192 Q 284 162 269 133 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 259 183 Q 269 202 266 218 Q 259 207 259 183 Z"
+          }
+        ]
+      },
+      {
+        "id": "forkTail",
+        "label": "剪尾",
+        "parent": "body",
+        "role": "tail",
+        "x": 196,
+        "y": 255,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 222 232 C 192 234 163 247 134 269 C 99 296 60 320 27 333 C 59 336 105 324 147 302 C 129 333 105 365 71 393 C 120 377 166 339 193 303 Q 211 280 229 271 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 48 330 Q 106 310 156 274 Q 116 310 48 330 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 93 381 Q 144 336 171 292 Q 151 338 93 381 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 150 288 Q 171 262 201 251 Q 180 265 150 288 Z"
+          }
+        ]
+      },
+      {
+        "id": "body",
+        "label": "俯冲躯干",
+        "parent": "root",
+        "role": "body",
+        "x": 257,
+        "y": 244,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 154 272 C 179 253 190 224 227 207 C 260 191 302 193 333 210 Q 356 222 366 246 C 362 270 342 287 319 294 C 282 306 246 287 216 280 Q 185 272 154 272 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 182 267 C 227 251 258 262 288 270 Q 323 282 350 257 C 341 282 317 293 296 292 C 259 290 233 268 182 267 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 189 250 Q 219 217 255 215 Q 225 225 189 250 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 197 248 Q 222 231 242 230 Q 217 240 197 248 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 256 271 Q 273 273 287 283 Q 268 276 256 271 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 273 272 Q 290 276 302 285 Q 283 279 273 272 Z"
+          }
+        ]
+      },
+      {
+        "id": "head",
+        "label": "白喉探首",
+        "parent": "body",
+        "role": "head",
+        "x": 320,
+        "y": 237,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 286 220 C 305 202 327 194 350 202 C 372 209 383 228 383 246 Q 385 258 393 269 L 373 273 C 356 295 326 302 303 286 Q 288 275 284 258 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 301 249 Q 316 258 331 255 Q 344 253 355 260 Q 366 266 380 263 C 369 282 352 291 332 291 Q 312 289 298 276 L 310 278 Q 297 265 301 249 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 308 217 Q 338 199 361 218 Q 339 207 308 217 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 319 228 Q 346 218 367 236 Q 347 229 332 234 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 313 260 Q 324 262 336 270 Q 322 267 313 260 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 311 267 Q 322 271 329 278 Q 317 273 311 267 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 333 280 Q 345 280 355 274 Q 348 282 333 280 Z"
+          }
+        ]
+      },
+      {
+        "id": "eye",
+        "label": "迎风眼",
+        "parent": "head",
+        "role": "eye",
+        "x": 353,
+        "y": 241,
+        "marks": [
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 338 235 Q 353 231 366 242 Q 362 253 351 252 Q 342 250 338 235 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 346 236 Q 358 234 364 243 Q 362 251 354 251 Q 345 249 346 236 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 352 239 Q 360 237 364 244 Q 362 251 355 250 Q 350 247 352 239 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 331 229 Q 352 227 369 243 Q 349 234 337 236 Z"
+          }
+        ]
+      },
+      {
+        "id": "lowerBill",
+        "label": "下喙",
+        "parent": "head",
+        "role": "other",
+        "x": 374,
+        "y": 264,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 367 258 Q 384 261 405 284 Q 384 281 371 273 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 375 266 L 398 280 Q 383 277 375 266 Z"
+          }
+        ]
+      },
+      {
+        "id": "letter",
+        "label": "朱红信封",
+        "parent": "head",
+        "role": "prop",
+        "x": 398,
+        "y": 279,
+        "marks": [
+          {
+            "fill": "accent",
+            "stroke": "ink",
+            "width": 4,
+            "path": "M 397 276 L 480 296 L 466 355 L 383 334 Z"
+          },
+          {
+            "fill": "none",
+            "stroke": "ink",
+            "width": 2.5,
+            "path": "M 385 332 L 427 308 L 465 353"
+          },
+          {
+            "fill": "accent",
+            "stroke": "ink",
+            "width": 3,
+            "path": "M 397 277 L 479 296 L 430 324 Q 427 326 424 322 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 402 282 L 472 298 L 430 320 Q 428 322 426 319 L 411 297 L 428 316 L 463 299 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 392 326 L 409 317 L 394 329 Z"
+          }
+        ]
+      },
+      {
+        "id": "upperBill",
+        "label": "衔信短喙",
+        "parent": "head",
+        "role": "other",
+        "x": 376,
+        "y": 255,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 369 248 Q 392 250 407 282 Q 395 280 383 269 L 369 264 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 377 255 Q 395 260 402 277 Q 390 265 377 263 Z"
+          },
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 380 258 Q 386 258 388 262 Q 382 262 380 258 Z"
+          }
+        ]
+      },
+      {
+        "id": "nearWing",
+        "label": "近翼长弧",
+        "parent": "body",
+        "role": "armL",
+        "x": 265,
+        "y": 234,
+        "marks": [
+          {
+            "fill": "ink",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 244 211 C 265 202 287 213 293 236 C 302 272 287 318 265 353 C 230 409 164 456 86 479 C 136 442 173 401 199 350 Q 211 326 212 304 L 203 312 Q 211 287 212 265 Q 213 230 244 211 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 105 470 C 170 432 227 372 252 311 C 235 373 179 435 105 470 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 139 443 C 186 407 220 353 232 304 C 228 356 187 413 139 443 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 170 405 Q 209 354 218 304 Q 216 354 170 405 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 229 235 Q 261 211 277 236 Q 256 223 229 235 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 224 255 Q 237 239 253 241 Q 237 246 224 269 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 241 264 Q 252 247 268 247 Q 253 254 241 280 Z"
+          },
+          {
+            "fill": "paper",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 260 268 Q 270 254 279 257 Q 267 266 259 289 Z"
+          },
+          {
+            "fill": "spot",
+            "stroke": "none",
+            "width": 0,
+            "path": "M 266 320 Q 281 286 281 268 Q 288 286 266 320 Z"
+          }
+        ]
+      }
+    ],
+    "seconds": 2.4,
+    "keys": [
+      {
+        "joint": "body",
+        "channel": "y",
+        "at": 0.15,
+        "value": 4
+      },
+      {
+        "joint": "body",
+        "channel": "y",
+        "at": 0.37,
+        "value": -7
+      },
+      {
+        "joint": "body",
+        "channel": "y",
+        "at": 0.65,
+        "value": 5
+      },
+      {
+        "joint": "body",
+        "channel": "y",
+        "at": 0.84,
+        "value": 3
+      },
+      {
+        "joint": "body",
+        "channel": "r",
+        "at": 0.14,
+        "value": -2
+      },
+      {
+        "joint": "body",
+        "channel": "r",
+        "at": 0.36,
+        "value": -4
+      },
+      {
+        "joint": "body",
+        "channel": "r",
+        "at": 0.64,
+        "value": 3
+      },
+      {
+        "joint": "body",
+        "channel": "r",
+        "at": 0.86,
+        "value": 1
+      },
+      {
+        "joint": "head",
+        "channel": "r",
+        "at": 0.1,
+        "value": -5
+      },
+      {
+        "joint": "head",
+        "channel": "r",
+        "at": 0.26,
+        "value": -9
+      },
+      {
+        "joint": "head",
+        "channel": "r",
+        "at": 0.46,
+        "value": -3
+      },
+      {
+        "joint": "head",
+        "channel": "r",
+        "at": 0.65,
+        "value": 5
+      },
+      {
+        "joint": "head",
+        "channel": "r",
+        "at": 0.85,
+        "value": 2
+      },
+      {
+        "joint": "farWing",
+        "channel": "r",
+        "at": 0.13,
+        "value": -7
+      },
+      {
+        "joint": "farWing",
+        "channel": "r",
+        "at": 0.34,
+        "value": 10
+      },
+      {
+        "joint": "farWing",
+        "channel": "r",
+        "at": 0.52,
+        "value": 13
+      },
+      {
+        "joint": "farWing",
+        "channel": "r",
+        "at": 0.72,
+        "value": -5
+      },
+      {
+        "joint": "farWing",
+        "channel": "r",
+        "at": 0.88,
+        "value": -3
+      },
+      {
+        "joint": "farWing",
+        "channel": "sy",
+        "at": 0.16,
+        "value": 0.87
+      },
+      {
+        "joint": "farWing",
+        "channel": "sy",
+        "at": 0.4,
+        "value": 1.01
+      },
+      {
+        "joint": "farWing",
+        "channel": "sy",
+        "at": 0.72,
+        "value": 0.91
+      },
+      {
+        "joint": "nearWing",
+        "channel": "r",
+        "at": 0.18,
+        "value": -6
+      },
+      {
+        "joint": "nearWing",
+        "channel": "r",
+        "at": 0.35,
+        "value": -3
+      },
+      {
+        "joint": "nearWing",
+        "channel": "r",
+        "at": 0.54,
+        "value": 12
+      },
+      {
+        "joint": "nearWing",
+        "channel": "r",
+        "at": 0.72,
+        "value": 7
+      },
+      {
+        "joint": "nearWing",
+        "channel": "r",
+        "at": 0.89,
+        "value": -2
+      },
+      {
+        "joint": "nearWing",
+        "channel": "sy",
+        "at": 0.18,
+        "value": 0.93
+      },
+      {
+        "joint": "nearWing",
+        "channel": "sy",
+        "at": 0.42,
+        "value": 0.84
+      },
+      {
+        "joint": "nearWing",
+        "channel": "sy",
+        "at": 0.59,
+        "value": 0.93
+      },
+      {
+        "joint": "nearWing",
+        "channel": "sy",
+        "at": 0.81,
+        "value": 0.98
+      },
+      {
+        "joint": "forkTail",
+        "channel": "r",
+        "at": 0.23,
+        "value": 2
+      },
+      {
+        "joint": "forkTail",
+        "channel": "r",
+        "at": 0.45,
+        "value": -6.5
+      }
+    ]
+  },
+  "model": {
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "elapsed": 76.71,
+    "role": "character",
+    "briefHash": "5701d2c9305e4643fc6028e6bbc8a7234543d94c663792e1f6c79899a404e0bd",
+    "removed": []
+  },
+  "at": "2026-12-22T01:01:39.260257+00:00"
+}

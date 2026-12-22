@@ -1,0 +1,2484 @@
+[
+  {
+    "name": "mw_status",
+    "description": "Show available local programs, allowed providers and the selected workspace. No generation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_list",
+    "description": "List saved projects, latest revisions and importable inbox files. No image or prompt content.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_create",
+    "description": "Create a named preset without a model call. For map or board choose a built-in preset. For character choose milo, nova, cloud, ranger or vision.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "character",
+            "map",
+            "board"
+          ]
+        },
+        "preset": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "kind"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_generate",
+    "description": "Generate a new map, marketing board, character kit or free illustration. Uses local Qwen unless provider is explicit. Codex requires opt-in when the server starts. No file uploads.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "kind": {
+          "type": "string",
+          "enum": [
+            "map",
+            "board",
+            "character",
+            "illustration"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "local"
+          ]
+        },
+        "modelName": {
+          "type": "string",
+          "maxLength": 65
+        }
+      },
+      "required": [
+        "kind",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "mw_inspect",
+    "description": "Get project structure, revisions, editable cells/objects, animation names and validation results. Never returns source images.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_import",
+    "description": "Import an inbox file. Accepts a MotionWeave project, PSD/PNG or single-page Spine JSON/atlas/PNG ZIP. For a 4.2 single-skin region ZIP with loose images set asRig=true to recover editable parts and clips. Mesh mode uses one clip and optional PMA.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 16,
+          "maximum": 256
+        },
+        "pma": {
+          "type": "boolean"
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "asRig": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_spine_clips",
+    "description": "Read supported animation names and runtime version from a ZIP in the inbox. No generation.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_map_patch",
+    "description": "Apply a batch atomically against the current revision. paint needs i,j,kind grass/path/stone/water/bridge/void or z. place needs id,kind,i,j. layer accepts depth,visible,alpha. Use spawn/exit with i,j. reorder needs layer id,index. List known object kinds via mw_status.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "operations": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "op": {
+                "type": "string",
+                "enum": [
+                  "paint",
+                  "object",
+                  "place",
+                  "delete",
+                  "layer",
+                  "spawn",
+                  "exit",
+                  "style",
+                  "reorder",
+                  "drop-layer"
+                ]
+              },
+              "i": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              },
+              "j": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 12
+              },
+              "kind": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              },
+              "id": {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+              },
+              "z": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              },
+              "scale": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 5
+              },
+              "dx": {
+                "type": "number",
+                "minimum": -300,
+                "maximum": 300
+              },
+              "dy": {
+                "type": "number",
+                "minimum": -300,
+                "maximum": 300
+              },
+              "x": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "y": {
+                "type": "number",
+                "minimum": -8192,
+                "maximum": 8192
+              },
+              "solid": {
+                "type": "boolean"
+              },
+              "visible": {
+                "type": "boolean"
+              },
+              "alpha": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 1
+              },
+              "depth": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 2.5
+              },
+              "index": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 17
+              },
+              "theme": {
+                "type": "string",
+                "enum": [
+                  "jade",
+                  "dawn",
+                  "snow",
+                  "ember",
+                  "night"
+                ]
+              },
+              "title": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 40
+              }
+            },
+            "required": [
+              "op"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 128
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "operations"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_map_check",
+    "description": "Check collision, route, endpoint reachability and terrain height changes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_attach",
+    "description": "Use a PNG from inbox as a parallax layer or reusable tile prop (asProp=true) on a map or replace the hero illustration on a board. No uploads.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "depth": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "asProp": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_board_patch",
+    "description": "Update page copy, layout, palette or size. Text is escaped in SVG and web output.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "brand": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "overline": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "title1": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "title2": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "description": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 900
+            },
+            "button": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "palette": {
+              "type": "string",
+              "enum": [
+                "lake",
+                "plum",
+                "apricot",
+                "blue",
+                "mono"
+              ]
+            },
+            "layout": {
+              "type": "string",
+              "enum": [
+                "split",
+                "centered"
+              ]
+            },
+            "subject": {
+              "type": "string",
+              "enum": [
+                "jade",
+                "dawn",
+                "snow",
+                "ember",
+                "night"
+              ]
+            },
+            "scale": {
+              "type": "number",
+              "minimum": 0.45,
+              "maximum": 1.5
+            },
+            "title": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 40
+            },
+            "composition": {
+              "type": "string",
+              "enum": [
+                "folio",
+                "cover",
+                "utility"
+              ]
+            },
+            "action": {
+              "type": "string",
+              "enum": [
+                "timer",
+                "poster",
+                "subject",
+                "none"
+              ]
+            },
+            "minutes": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 90
+            },
+            "iconLayers": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+              },
+              "minItems": 0,
+              "maxItems": 14
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_repurpose",
+    "description": "Make an independent marketing board from a map, mesh clip or animated character. Keeps original unchanged.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "palette": {
+          "type": "string",
+          "enum": [
+            "lake",
+            "plum",
+            "apricot",
+            "blue",
+            "mono"
+          ]
+        },
+        "position": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_board_art",
+    "description": "Draw a transparent original vector illustration on a board using an explicitly authorized Codex subscription. Exports editable SVG and raster assets. Does not send the existing art or copy.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "modelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "mw_animate",
+    "description": "Add a new animation to a character. Use preset with move, or motion/keys with an explicit prompt. Existing clips remain.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "mode": {
+          "type": "string",
+          "enum": [
+            "preset",
+            "motion",
+            "keys"
+          ]
+        },
+        "name": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "move": {
+          "type": "string",
+          "enum": [
+            "idle",
+            "wave",
+            "jump",
+            "walk",
+            "run",
+            "bow",
+            "nod",
+            "shake",
+            "attack",
+            "kick",
+            "cheer",
+            "dance",
+            "squat",
+            "hurt",
+            "sleep",
+            "spin",
+            "point",
+            "float"
+          ]
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0.3,
+          "maximum": 15
+        },
+        "side": {
+          "type": "string",
+          "enum": [
+            "left",
+            "right",
+            "both"
+          ]
+        },
+        "times": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 6
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "local"
+          ]
+        },
+        "modelName": {
+          "type": "string",
+          "maxLength": 65
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "mode",
+        "name"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "mw_key",
+    "description": "Set one character key at a time in seconds, including relative rotation and scale. Existing frame replaced only in new revision.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "bone": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "t": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 60
+        },
+        "x": {
+          "type": "number",
+          "minimum": -8192,
+          "maximum": 8192
+        },
+        "y": {
+          "type": "number",
+          "minimum": -8192,
+          "maximum": 8192
+        },
+        "r": {
+          "type": "number",
+          "minimum": -720,
+          "maximum": 720
+        },
+        "sx": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 10
+        },
+        "sy": {
+          "type": "number",
+          "minimum": 0.02,
+          "maximum": 10
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "clip",
+        "bone",
+        "t"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_surface_edit",
+    "description": "Edit baked mesh timing, intensity, reflection or neutralize attachments. Writes new revision.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "seconds": {
+          "type": "number",
+          "minimum": 0.1,
+          "maximum": 180
+        },
+        "intensity": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 2.5
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "mirror": {
+          "type": "boolean"
+        },
+        "muted": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 900
+          },
+          "minItems": 0,
+          "maxItems": 200
+        }
+      },
+      "required": [
+        "id",
+        "base"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_preview",
+    "description": "Render the requested project to a new local PNG. position is normalized. Map look is pixel parallax offset.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "web",
+            "app",
+            "poster",
+            "icon"
+          ]
+        },
+        "position": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "x": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "y": {
+          "type": "number",
+          "minimum": -54,
+          "maximum": 54
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_export",
+    "description": "Write a new archive or portable source file in exports. both, unity, godot apply to maps/surfaces. A character archive always contains Spine 4.2 and both engines. Boards export all sizes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "format": {
+          "type": "string",
+          "enum": [
+            "both",
+            "unity",
+            "godot",
+            "project",
+            "zip"
+          ]
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_restore",
+    "description": "Restore a previous revision as a new head, leaving the full history intact.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "revision"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_focus",
+    "description": "Request a running studio in the same workspace to display or play a saved project. Poll mw_receipt to verify. Unsaved edits are protected.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "action": {
+          "type": "string",
+          "enum": [
+            "open",
+            "play",
+            "pause",
+            "seek",
+            "look",
+            "layout",
+            "role"
+          ]
+        },
+        "position": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "director",
+            "character",
+            "animator",
+            "illustrator",
+            "interface",
+            "scene",
+            "review"
+          ]
+        },
+        "x": {
+          "type": "number",
+          "minimum": -90,
+          "maximum": 90
+        },
+        "y": {
+          "type": "number",
+          "minimum": -54,
+          "maximum": 54
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "web",
+            "app",
+            "poster",
+            "icon"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "action"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_compare",
+    "description": "Compare two stored surface motions at equal normalized phase. Reports alpha IoU, premultiplied RGB error and common joint error for matching skeletons.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "other": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "otherRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 4,
+          "maximum": 48
+        }
+      },
+      "required": [
+        "id",
+        "other"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_receipt",
+    "description": "Read the acknowledgement for a previous mw_focus command.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "uid": {
+          "type": "string",
+          "pattern": "^[0-9]{20}-[0-9a-f]{10}$"
+        }
+      },
+      "required": [
+        "uid"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_surface_motion",
+    "description": "Generate a separate motion from the source setup only. Map abstract part roles to local joints. No images, original names or source keys sent to the model.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "binding": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "joint": {
+                "type": "string",
+                "minLength": 1,
+                "maxLength": 900
+              },
+              "role": {
+                "type": "string",
+                "enum": [
+                  "core",
+                  "torso",
+                  "head",
+                  "neck",
+                  "jaw",
+                  "ear",
+                  "eye",
+                  "wing",
+                  "wingTip",
+                  "claw",
+                  "clawBase",
+                  "clawElbow",
+                  "clawTip",
+                  "leg",
+                  "knee",
+                  "foot",
+                  "tailBase",
+                  "tailMiddle",
+                  "tailTip",
+                  "turret",
+                  "cloud",
+                  "prop",
+                  "flare",
+                  "hair",
+                  "cloth"
+                ]
+              },
+              "side": {
+                "type": "integer",
+                "enum": [
+                  1,
+                  -1
+                ],
+                "minimum": -1,
+                "maximum": 1
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0.05,
+                "maximum": 2
+              },
+              "lag": {
+                "type": "number",
+                "minimum": 0,
+                "maximum": 0.4
+              }
+            },
+            "required": [
+              "joint",
+              "role",
+              "side"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 192
+        },
+        "loop": {
+          "type": "boolean"
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "codex",
+            "local"
+          ]
+        },
+        "modelName": {
+          "type": "string",
+          "maxLength": 65
+        }
+      },
+      "required": [
+        "id",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "mw_contact",
+    "description": "Measure maximum and RMS drift of a bone-local contact point at 98 instants. Default relative to world. start/end are normalized. Does not infer physical contact.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "joint": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "relative": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -2048,
+          "maximum": 2048
+        },
+        "y": {
+          "type": "number",
+          "minimum": -2048,
+          "maximum": 2048
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "start": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        },
+        "end": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "id",
+        "clip",
+        "joint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_pin_contact",
+    "description": "Make an independent character with a new clip. Translate one bone to keep a contact point stationary for the whole clip, in world or another bone's space. Inspect the result for stretching.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "joint": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "relative": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "x": {
+          "type": "number",
+          "minimum": -2048,
+          "maximum": 2048
+        },
+        "y": {
+          "type": "number",
+          "minimum": -2048,
+          "maximum": 2048
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clipName": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "clip",
+        "joint"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_kickoff",
+    "description": "Create a clean starting board with an embedded brief. Never brings sample art, copy or characters into a new project.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "maxLength": 30
+        },
+        "subject": {
+          "type": "string",
+          "maxLength": 168
+        },
+        "audience": {
+          "type": "string",
+          "maxLength": 96
+        },
+        "actorName": {
+          "type": "string",
+          "maxLength": 20
+        },
+        "product": {
+          "type": "string",
+          "enum": [
+            "game",
+            "app",
+            "web",
+            "brand"
+          ]
+        },
+        "medium": {
+          "type": "string",
+          "enum": [
+            "press",
+            "pen",
+            "pixel",
+            "cel"
+          ]
+        },
+        "role": {
+          "type": "string",
+          "enum": [
+            "director",
+            "character",
+            "scene",
+            "animator",
+            "illustrator",
+            "interface",
+            "review"
+          ]
+        },
+        "colors": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^#[A-Fa-f0-9]{6}$"
+          },
+          "minItems": 4,
+          "maxItems": 4
+        }
+      },
+      "required": [
+        "title",
+        "subject"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_actor_library",
+    "description": "Find saved rigged artwork. Filter by exact project title and/or cast member ID. Returns available animation names.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "project": {
+          "type": "string",
+          "maxLength": 36
+        },
+        "member": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        }
+      },
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_actor_pose",
+    "description": "Place an existing character pose on an independent copy of a board. id is the board. Source projects never change. Retain layout, text, action and colors.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "actorRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "position": {
+          "type": "number",
+          "minimum": 0,
+          "maximum": 1
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "actor"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_roles",
+    "description": "List work roles, allowed output scopes, cast fields and art direction presets.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {},
+      "required": [],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_brief",
+    "description": "Create a named project art brief. Colors are ordered paper, ink, accent, spot. Returns a versioned ID.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "post",
+            "focus",
+            "valley",
+            "grove"
+          ]
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "product": {
+              "type": "string",
+              "enum": [
+                "game",
+                "app",
+                "web",
+                "brand"
+              ]
+            },
+            "medium": {
+              "type": "string",
+              "enum": [
+                "press",
+                "pen",
+                "pixel",
+                "cel"
+              ]
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[A-Fa-f0-9]{6}$"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "audience": {
+              "type": "string",
+              "maxLength": 96
+            },
+            "use": {
+              "type": "string",
+              "maxLength": 150
+            },
+            "subject": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "avoid": {
+              "type": "string",
+              "maxLength": 220
+            },
+            "constraints": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "voice": {
+              "type": "string",
+              "maxLength": 140
+            },
+            "locks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "art",
+                  "words",
+                  "composition",
+                  "palette",
+                  "cast",
+                  "terrain"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 6
+            },
+            "cast": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "identity": {
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "outline": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "signature": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "acting": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "avoid": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "active": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+            },
+            "notes": {
+              "type": "object",
+              "properties": {
+                "director": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "character": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "scene": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "animator": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "illustrator": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "interface": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "review": {
+                  "type": "string",
+                  "maxLength": 240
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "preset"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_brief_update",
+    "description": "Edit a project brief or switch its active persona. Changing locked fields requires an explicit unlock first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "changes": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "maxLength": 36
+            },
+            "product": {
+              "type": "string",
+              "enum": [
+                "game",
+                "app",
+                "web",
+                "brand"
+              ]
+            },
+            "medium": {
+              "type": "string",
+              "enum": [
+                "press",
+                "pen",
+                "pixel",
+                "cel"
+              ]
+            },
+            "colors": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^#[A-Fa-f0-9]{6}$"
+              },
+              "minItems": 4,
+              "maxItems": 4
+            },
+            "audience": {
+              "type": "string",
+              "maxLength": 96
+            },
+            "use": {
+              "type": "string",
+              "maxLength": 150
+            },
+            "subject": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "avoid": {
+              "type": "string",
+              "maxLength": 220
+            },
+            "constraints": {
+              "type": "string",
+              "maxLength": 180
+            },
+            "voice": {
+              "type": "string",
+              "maxLength": 140
+            },
+            "locks": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "enum": [
+                  "art",
+                  "words",
+                  "composition",
+                  "palette",
+                  "cast",
+                  "terrain"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 6
+            },
+            "cast": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {
+                    "type": "string",
+                    "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+                  },
+                  "name": {
+                    "type": "string",
+                    "maxLength": 20
+                  },
+                  "identity": {
+                    "type": "string",
+                    "maxLength": 70
+                  },
+                  "outline": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "signature": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "acting": {
+                    "type": "string",
+                    "maxLength": 120
+                  },
+                  "avoid": {
+                    "type": "string",
+                    "maxLength": 120
+                  }
+                },
+                "required": [
+                  "id",
+                  "name"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 16
+            },
+            "active": {
+              "type": "string",
+              "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+            },
+            "notes": {
+              "type": "object",
+              "properties": {
+                "director": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "character": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "scene": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "animator": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "illustrator": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "interface": {
+                  "type": "string",
+                  "maxLength": 240
+                },
+                "review": {
+                  "type": "string",
+                  "maxLength": 240
+                }
+              },
+              "required": [],
+              "additionalProperties": false
+            }
+          },
+          "required": [],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "changes"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_reference_palette",
+    "description": "Extract four proposed swatches from a local reference in inbox. Never sends or saves the image.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "file": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        }
+      },
+      "required": [
+        "file"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_apply_brief",
+    "description": "Attach the selected brief to the specified work as a new revision. Re-ink supported character drawings, retain manual edits.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "direction": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "direction"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_task_plan",
+    "description": "Preview the filtered role brief and protected scope without calling a model. Provide id/base for a source document, or a direction ID. Repair requires layerId.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "character",
+            "scene",
+            "animator",
+            "illustrator",
+            "interface"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "actor",
+            "repair",
+            "map",
+            "motion",
+            "keys",
+            "surface",
+            "visual",
+            "board",
+            "headline",
+            "description",
+            "button",
+            "layout"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "revisionNote": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "direction": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clipName": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "layerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "local",
+            "codex"
+          ]
+        },
+        "modelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "role",
+        "scope",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_role_task",
+    "description": "Run a scoped role task. Supply direction or a work with embedded brief via id/base. Repair requires layerId. Saves a separate work; the source is never overwritten. Codex must be explicitly enabled by the launcher.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "role": {
+          "type": "string",
+          "enum": [
+            "character",
+            "scene",
+            "animator",
+            "illustrator",
+            "interface"
+          ]
+        },
+        "scope": {
+          "type": "string",
+          "enum": [
+            "actor",
+            "repair",
+            "map",
+            "motion",
+            "keys",
+            "surface",
+            "visual",
+            "board",
+            "headline",
+            "description",
+            "button",
+            "layout"
+          ]
+        },
+        "prompt": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 900
+        },
+        "revisionNote": {
+          "type": "string",
+          "maxLength": 280
+        },
+        "direction": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clipName": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "layerId": {
+          "type": "string",
+          "pattern": "^[a-zA-Z][a-zA-Z0-9_-]{0,47}$"
+        },
+        "provider": {
+          "type": "string",
+          "enum": [
+            "local",
+            "codex"
+          ]
+        },
+        "modelName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "role",
+        "scope",
+        "prompt"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true
+    }
+  },
+  {
+    "name": "mw_review",
+    "description": "Read automated checks, thumbnail metrics and stale review state. Cannot approve on a user's behalf.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_return",
+    "description": "Mark a revision for changes with a specific note. Only a human in the desktop UI can mark a work approved.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "base": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "note": {
+          "type": "string",
+          "maxLength": 280
+        }
+      },
+      "required": [
+        "id",
+        "base",
+        "note"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_variant",
+    "description": "Create another local composition with the same asset and copy. No model call.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "composition": {
+          "type": "string",
+          "enum": [
+            "folio",
+            "cover",
+            "utility"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "composition"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_blind_pair",
+    "description": "Make a standalone, randomized two-work blind review with local JSON opinions. The first id is the reference. Images only. No identifying project labels, no account or upload.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "other": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "otherRevision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "task": {
+          "type": "string",
+          "maxLength": 130
+        },
+        "view": {
+          "type": "string",
+          "enum": [
+            "web",
+            "app",
+            "poster",
+            "icon"
+          ]
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "otherClip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        },
+        "ground": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark",
+            "paper"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "other",
+        "task"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_ground_variant",
+    "description": "Make a separate high-contrast ink variant for a vector character against a light or dark background. Preserves rig and clips.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "ground": {
+          "type": "string",
+          "enum": [
+            "light",
+            "dark"
+          ]
+        }
+      },
+      "required": [
+        "id",
+        "ground"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_art_sample",
+    "description": "Open a recorded example in the library: post, keeper and muhe are articulated characters; focus, letter, key and valley are boards.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "preset": {
+          "type": "string",
+          "enum": [
+            "post",
+            "keeper",
+            "muhe",
+            "focus",
+            "letter",
+            "key",
+            "valley",
+            "town"
+          ]
+        }
+      },
+      "required": [
+        "preset"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_clean_export",
+    "description": "Export art/engine assets without editable project files, work notes or review comments. Does not publish.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  },
+  {
+    "name": "mw_art_handoff",
+    "description": "Write an internal review packet with preview poses for the chosen clip, project brief and decisions. Never publishes.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^mw[a-f0-9]{14}$"
+        },
+        "revision": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9999999
+        },
+        "clip": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 40
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": false
+    }
+  }
+]

@@ -1,0 +1,83 @@
+[
+  {
+    "sample": "Adu",
+    "version": "4.2.22",
+    "layers": 9,
+    "bones": 10,
+    "clips": [
+      "alive",
+      "look"
+    ],
+    "sameBitmaps": true,
+    "meshReadable": true,
+    "matrices": 660,
+    "peakElementDelta": 0
+  },
+  {
+    "sample": "AduNight",
+    "version": "4.2.22",
+    "layers": 9,
+    "bones": 10,
+    "clips": [
+      "alive",
+      "look"
+    ],
+    "sameBitmaps": true,
+    "meshReadable": true,
+    "matrices": 660,
+    "peakElementDelta": 0
+  },
+  {
+    "sample": "AduSeal",
+    "version": "4.2.22",
+    "layers": 9,
+    "bones": 10,
+    "clips": [
+      "alive",
+      "look"
+    ],
+    "sameBitmaps": true,
+    "meshReadable": true,
+    "matrices": 660,
+    "peakElementDelta": 0
+  },
+  {
+    "sample": "Qiaobo",
+    "version": "4.2.22",
+    "layers": 9,
+    "bones": 10,
+    "clips": [
+      "alive"
+    ],
+    "sameBitmaps": true,
+    "meshReadable": true,
+    "matrices": 330,
+    "peakElementDelta": 0
+  },
+  {
+    "sample": "QiaoboNight",
+    "version": "4.2.22",
+    "layers": 9,
+    "bones": 10,
+    "clips": [
+      "alive"
+    ],
+    "sameBitmaps": true,
+    "meshReadable": true,
+    "matrices": 330,
+    "peakElementDelta": 0
+  },
+  {
+    "sample": "Muhe",
+    "version": "4.2.22",
+    "layers": 9,
+    "bones": 10,
+    "clips": [
+      "alive"
+    ],
+    "sameBitmaps": true,
+    "meshReadable": true,
+    "matrices": 330,
+    "peakElementDelta": 0
+  }
+]

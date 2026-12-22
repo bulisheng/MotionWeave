@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>织动 3.0 产品走查 · 从一封信看美术返工</title>
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' file: data:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<link rel="stylesheet" href="../studio-pages.css"><script src="../studio-pages.js" defer></script></head>
+<body><header class="outer"><a class="mark" href="../作品与使用入口.html">织动　产品走查</a><nav><a href="#process">制作流程</a><a href="#review">审稿</a><a href="#delivery">接入</a><a href="#risks">下一轮</a><a href="盲选.html">盲选看稿</a></nav></header>
+<main>
+<div class="prose"><p class="kicker">3.0　 /　2026 年 12 月 22 日　 /　实际程序与导出样例</p>
+<h1>一眼看出是信使，<br>再去看羽毛画得怎样。</h1>
+<p>这次走查把「AI 味」拆成三个可讨论的问题。拿掉装饰，角色的身份还看得出来吗？换一张海报，它还像同一个角色吗？把它放进游戏里，手、脚和道具还接得上吗？</p>
+<p>先试<a href="盲选.html">四组匿名看稿</a>，再往下翻。下面有版本答案。这里的结论来自产品走查、模型试做与程序测试，尚无真人偏好统计。</p></div>
+
+<section class="issue" id="process">
+<div class="number">01　开工</div><h2>先交代这件作品要解决什么问题</h2>
+<div class="duo"><figure><img data-zoom src="before/03-focus.png" alt="2.0 计时器画板，右侧的指令还在说古镇邀请页"><figcaption>旧版操作现场。打开计时器样例后，右侧输入仍是夜游古镇的邀请页，直接生成会带错需求。</figcaption></figure>
+<figure><img data-zoom src="after/07-focus.png" alt="新版拾刻计时器的用途、目标读者和机械表设定"><figcaption>新版同一用途的工作台。计时器有自己的工作要求、受众、颜色和形体规则。</figcaption></figure></div>
+<div class="duo"><div><h3>怎么复查</h3><p>在创作台点「拾刻」，进入 App / 网页，查看下一次模型请求。再新建一个只写了项目名和主体的空白项目。检查有无上一份图或文案。导入旧网格时也应有独立的起始要求。</p></div>
+<div><h3>保留给用户的决定</h3><p>给谁用、要看懂什么、哪些特征不能改，仍由创作者决定。新项目允许先用占位图开工，审稿会指出主图未定。已有设定可以另存复用。</p></div></div>
+</section>
+
+<section class="issue">
+<div class="number">02　分工</div><h2>工作岗位和画中的人物分开管理</h2>
+<div class="case"><div><p>选「动作设计」只改变本次工作的范围。选「桥伯」会带入这位角色的长喙、旧披肩、钥匙和慢半拍的动作习惯。角色原稿库可以直接调用原有角色，无需凭文字重新生成。</p>
+<p>切换已有绑定的档案时，如果当前角色编号与骨架记录不符，工具会拦下继续改动作的请求。导入没有档案的作品时，从本作品开始填写。</p>
+<p class="note">岗位约束模型可提交的范围。没有账号、主管权限、云端协作或跨设备身份验证。档案按项目管理，名字相同仍需核对原稿。</p>
+<a href="after/03-cast.png">查看角色档案</a></div><figure><img data-zoom src="after/14-gallery.png" alt="原稿库选中有印章的阿渡，使用 43% 姿势"><figcaption>复用一帧后，目标画板保留原文案、按钮和构图。来源版本与动作进度写在可编辑工程里。</figcaption></figure></div>
+<div class="scroller"><table><thead><tr><th>岗位</th><th>应交付</th><th>审稿重点</th></tr></thead><tbody>
+<tr><td>美术指导</td><td>受众、用途、媒介、主色、禁项与锁定项</td><td>角色放到实际背景上能否识别</td></tr>
+<tr><td>角色原画</td><td>分件、轴心、父子关系、初始动作或单部件修订</td><td>重心是否合理，道具是否有用，关节下有无遮挡余量</td></tr>
+<tr><td>场景美术</td><td>等距地形、前后景、物件与可通行路线</td><td>出入口、遮挡和视差是否支持玩家行动</td></tr>
+<tr><td>动作设计</td><td>追加片段、姿势、关键帧或网格重编</td><td>接触、停顿、循环、动作是否符合角色性格</td></tr>
+<tr><td>视觉插画</td><td>独立主图、透明边缘、可编辑矢量稿或局部修订</td><td>缩小后还剩什么，结构是否说得通</td></tr>
+<tr><td>界面设计</td><td>指定文案字段、构图、手机与网页美术</td><td>能否看懂下一步，按钮结果是否兑现文字</td></tr>
+<tr><td>审稿交付</td><td>风险、返修依据、人工核对、净包与内部审稿包</td><td>人能否说明采用理由，追溯到具体作品版本</td></tr>
+</tbody></table></div>
+</section>
+
+<section class="issue">
+<div class="number">03　构图</div><h2>同一张图，换掉惯用装饰</h2>
+<p>旧版将圆形底板、四角星、配色色点和重复眉题用于多个产品，换主题也容易出现相似的轮廓。这个对照保持主图像素、标题、说明、按钮文字和基础颜色相同，让你只看信息层级、构图和装饰的差别。</p>
+<div class="rule"><span>切换用途</span><button data-key="post" aria-pressed="true">信使图鉴</button><button data-key="focus" aria-pressed="false">阅读计时</button><button data-key="valley" aria-pressed="false">夜游地图</button></div>
+<div class="duo"><figure><img id="classic" data-zoom src="blind/post-classic.png" alt="信使图鉴 · 经典版构图"><figcaption>经典构图。为控制变量，使用当前主图和文案重新排版。</figcaption></figure>
+<figure><img id="new" data-zoom src="blind/post-new.png" alt="信使图鉴 · 新版构图"><figcaption>新版构图。信使靠轮廓和信封识别，阅读页优先显示时间，地图让出更大的路线空间。</figcaption></figure></div>
+<p class="note">这组比较能检查旧版装饰是否还在，无法单独验证绘画风格是否更受欢迎。下一次可以固定同一构图，只换主图。当前三种排版仍可能重复，需要按品牌补充可编辑版式。</p>
+</section>
+
+<section class="issue">
+<div class="number">04　返修</div><h2>改信封时，把鸟留下来</h2>
+<div class="case"><div><p>在「阿渡」里选「角色原画 → 只修一个部件 → 朱红信封」。先核对发送范围。模型只得到这一层的笔画坐标和相关文字规则，没有拿到其他图层的路径或贴图。</p>
+<p>实测向 Codex 提出的改动是加一枚黄铜封印。原有 5 条笔画保留，新增 2 条。其余 8 个部件、10 根骨骼与两段动画保持一致。</p>
+<p>候选可放弃、另存或采用。载入外部 PNG 后不能直接按语义拆开某一层。手工改过的绑定也会阻止从旧画稿重建覆盖。</p>
+<a href="real/seal.json">查看这次生成记录</a></div><figure><img data-zoom src="after/13-repair.png" alt="局部返修窗口中对照加封印前后的信封和飞行姿势"><figcaption>观察两种尺寸。近看封印是否在封口上，远看能否保留信使的识别度。</figcaption></figure></div>
+</section>
+
+<section class="issue" id="review"><div class="number">05　看稿</div><h2>把可测错误和审美取舍分别说清楚</h2>
+<div class="case"><div><p>阿渡在纸色上很清楚，放在夜色里容易丢掉翼尖。选「审稿交付 → 试做深底适配稿」，可以比较并另存一份只换墨色的角色。</p>
+<p>标准深底为 <code>#17222D</code>。原稿边缘有 94.91% 的采样点低于 1.7∶1，适配稿测得 0%。新墨色偏灰，需由美术指导确认是否损失品牌特征。</p>
+<p>这只说明标准色块上的边缘对比。场景里的天空、亮灯、雾气会改变实际结果。图标还要按 48 像素复看，检查喙、眼睛和道具。</p></div>
+<div class="duo"><figure><img data-zoom src="roles/Adu-dark.png" alt="暗底上的阿渡原始墨色"><figcaption>原稿　#172F2F</figcaption></figure>
+<figure><img data-zoom src="roles/AduNight-dark.png" alt="修改墨色后能看清雨燕翼尖"><figcaption>适配稿　#5A6B69</figcaption></figure></div></div>
+<div class="duo"><div><h3>动作检查也有边界</h3><p>木禾的扳手轴心和螺母中心在画稿上都位于 (409, 302)。98 个时刻中，相对灯座的最大漂移为 0。额外给测试副本横向偏移 12、纵向偏移 5 后，检查找出 13 像素，修正片段低于 0.001 像素。脚只在一部分时间触地时，先测那段时间，再手调。</p><a href="checks/contacts.json">查看接触点数据</a></div>
+<div><h3>仍需真人判断的部分</h3><p>握爪有没有力量、围裙的红补丁是不是口袋、缩小后能不能认出水獭，这些都需要看图。当前角色的耳朵和圆嘴也可能被误认为小熊。误认反馈集中的话，优先调整尾巴厚度和口鼻比例。</p><a href="after/16-tool-pivot.png">查看实测窗口</a></div></div></section>
+
+<section class="issue"><div class="number">06　手机</div><h2>好看的按钮也要点得对</h2>
+<div class="case"><div><p>计时页原来的重置按钮在 320 像素宽度下盖住暂停按钮，交叠面积约 1,580 平方像素。现在重置移到独立区域。开始、暂停、继续、重置和放大原画都做了实际触发。</p>
+<p>导出的网页使用可聚焦按钮、单独的阅读顺序文本和计时语义。主按钮在测试画幅下至少高 44 像素。盲选允许选「看不出来」或「两版都不合适」。</p>
+<p class="note">这些是 Chromium 和文件检查。尚未做实体手机、系统读屏、键盘全流程和多语言极限排版验收。画板能产出美术素材和示例网页，原生 App 业务仍需接入。</p>
+<a href="../samples/focus/web/index.html">打开阅读计时页</a></div>
+<div class="phonePair"><figure><img data-zoom src="pages/timer-before.png" alt="修正前重置遮住暂停"><figcaption>修正前 · 按钮相叠</figcaption></figure><figure><img data-zoom src="pages/timer-320.png" alt="修正后重置在暂停的下方"><figcaption>修正后 · 操作区分开</figcaption></figure></div>
+</div></section>
+
+<section class="issue" id="delivery"><div class="number">07　集成</div><h2>单角色正常，同屏时仍可能消失</h2>
+<div class="duo"><figure><img data-zoom src="engines/occlusion-found.png" alt="Unity 旧场景中修灯匠和守桥人被地图遮住"><figcaption>初次同屏检查。木禾的手和扳手还在，身体被地图盖住。背景占比大时，全画面平均误差对这个问题并不敏感。</figcaption></figure>
+<figure><img data-zoom src="engines/rig22/town0.png" alt="修正后 Unity 2022 的三名角色完整显示"><figcaption>修正后。每个可见分件都保留内部顺序，并整体移到地图前方的指定层。示例位置固定，行走时的动态遮挡另需接入地图排序接口。</figcaption></figure></div>
+<p>用同一引擎在相同镜头下开关角色，取 RGB 任一通道变化超过 16 的区域，再按各角色局部范围计算轮廓重合。三时刻、三人、两版 Unity 对 Godot 共 18 次，最低 99.09%。整幅画面三个时刻的 RGB 平均绝对差约 0.0994 / 255。</p>
+<div class="links"><a href="../engines/PostTown.webm">实际视频</a><a href="engines/engine22.json">Unity 2022 数据</a><a href="engines/engine6.json">Unity 6 数据</a><a href="../验收记录.md">完整口径</a></div></section>
+
+<section class="issue" id="risks"><div class="number">08　产品取舍</div><h2>上线前，还需要回答的四个问题</h2>
+<div class="scroller"><table><thead><tr><th>优先顺序</th><th>真实风险</th><th>下一轮怎样做决定</th></tr></thead><tbody>
+<tr><td>先验证审美</td><td>同一团队做稿又评稿，容易偏爱自己的新方案。四种媒介也可能变成下一批固定模板。</td><td>请目标用户和美术人员分别做匿名对照。记录第一眼认成什么、哪处显得套路、用途选择和具体理由，分开统计。没有偏好时允许保留旧稿。</td></tr>
+<tr><td>再做一批同系列</td><td>已复用的是同一份分件。跨视角、换装、新镜头仍可能改变面部、比例和持物手。</td><td>先定正侧背、比例标尺和不可变部件。用未参加调试的角色，按同一任务分别统计一次采用率、局改次数和耗时。避免把同一张图的多份导出当独立样本。</td></tr>
+<tr><td>看进项目后的成本</td><td>已有角色网格的还原精度很高，单靠文字还原陌生动作仍不稳定。长地图、多页图集、复杂约束和低端机内存也可能超出能力。</td><td>有原作时用网格对照，原创时先确定几个关键姿势。按实际工程统计包体、首帧、帧率、贴图内存、灯光材质和加载峰值。先试典型资产，再定批量接入范围。</td></tr>
+<tr><td>最后接团队流程</td><td>本机审稿记录不能代替有身份的审批。参考图提色也不证明素材有授权。</td><td>对外前核对素材许可、用途、地区和责任人。要多人协作时，再接账号、权限、版本冲突处理和审稿记录。普通交付净包不带内部意见，仍应复查文件内容。</td></tr>
+</tbody></table></div>
+<div class="call"><h2>最值得先试的一件事</h2><p>拿一张你愿意保留的角色原画，只允许模型动一个部件。把两版在目标使用尺寸下匿名对比，记录采用理由。如果局部修改仍需要整张重画，先补分件和绑定，再投入更多生成额度。</p></div>
+</section>
+</main><footer class="outer"><div class="links"><a href="../作品与使用入口.html">回到作品与入口</a><a href="盲选.html">打开离线盲选</a><a href="../使用说明.md">操作说明</a><a href="../自动化接口.md">CLI 和 MCP</a></div></footer></body></html>

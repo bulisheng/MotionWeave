@@ -1,0 +1,3 @@
+Pillow==12.1.1
+numpy==2.4.3
+psd-tools==1.14.2

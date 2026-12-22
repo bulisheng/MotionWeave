@@ -1,0 +1,26 @@
+{
+  "prompt": "做一座入夜的云端古镇，主角从西南门进入，穿过木桥边的溪涧，上台阶抵达高处古塔。路边有灯笼、民居和少量发光水晶，松树与紫色花树相间。",
+  "plan": {
+    "title": "云隐夜灯镇",
+    "theme": "night",
+    "seed": 37281,
+    "water": "brook",
+    "landmark": "pagoda",
+    "route": "steps",
+    "hills": 3,
+    "density": 48,
+    "trees": "mixed",
+    "features": [
+      "gate",
+      "bridge",
+      "lamp",
+      "house",
+      "crystal"
+    ]
+  },
+  "model": {
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "elapsed": 6.87
+  }
+}

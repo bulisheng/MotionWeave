@@ -1,0 +1,65 @@
+[
+  {
+    "actor": "Muhe",
+    "clip": "alive",
+    "seconds": 2.8,
+    "gifMillis": 2800,
+    "unique": 42
+  },
+  {
+    "actor": "Adu",
+    "clip": "alive",
+    "seconds": 2.4,
+    "gifMillis": 2400,
+    "unique": 42
+  },
+  {
+    "actor": "Adu",
+    "clip": "look",
+    "seconds": 2.2,
+    "gifMillis": 2200,
+    "unique": 37
+  },
+  {
+    "actor": "Qiaobo",
+    "clip": "alive",
+    "seconds": 3,
+    "gifMillis": 3000,
+    "unique": 42
+  },
+  {
+    "actor": "AduSeal",
+    "clip": "alive",
+    "seconds": 2.4,
+    "gifMillis": 2400,
+    "unique": 42
+  },
+  {
+    "actor": "AduSeal",
+    "clip": "look",
+    "seconds": 2.2,
+    "gifMillis": 2200,
+    "unique": 37
+  },
+  {
+    "actor": "AduNight",
+    "clip": "alive",
+    "seconds": 2.4,
+    "gifMillis": 2400,
+    "unique": 42
+  },
+  {
+    "actor": "AduNight",
+    "clip": "look",
+    "seconds": 2.2,
+    "gifMillis": 2200,
+    "unique": 37
+  },
+  {
+    "actor": "QiaoboNight",
+    "clip": "alive",
+    "seconds": 3,
+    "gifMillis": 3000,
+    "unique": 42
+  }
+]

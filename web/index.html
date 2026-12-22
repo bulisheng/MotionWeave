@@ -1,0 +1,109 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="mw-session" content="__MW_SESSION__">
+<title>织动 MotionWeave · 骨骼动画工作台</title>
+<link rel="icon" href="/logo.svg"><link rel="stylesheet" href="/style.css">
+<script type="module" src="/app.js"></script>
+</head>
+<body>
+<div id="studio">
+<header class="top">
+  <div class="brand"><img src="/logo.svg" alt=""><b>Motion<span>Weave</span></b></div>
+  <button id="projectTitle" class="project" title="更改项目名称"></button>
+  <div class="group"><button id="undo" title="撤销  Ctrl+Z" data-i="undo"></button><button id="redo" title="重做  Ctrl+Y" data-i="redo"></button></div>
+  <span id="saveState" class="muted shrink"></span>
+  <div class="grow"></div>
+  <button id="samples"><i data-i="grid"></i>样例</button>
+  <button id="open"><i data-i="open"></i>导入</button>
+  <button id="save"><i data-i="save"></i>保存工程</button>
+  <button id="export" class="primary"><i data-i="export"></i>导出<i data-i="arrow" data-size="13"></i></button>
+  <button id="help" title="使用帮助与快捷键" data-i="help" data-size="19"></button>
+</header>
+<aside id="outliner">
+  <div class="sectionHead">
+    <div class="tabs" id="treeTabs"><button class="active" data-view="bone">骨骼</button><button data-view="layer">图层</button></div>
+    <div class="grow"></div>
+    <button id="search" data-i="search" title="查找骨骼或图层"></button><button id="addBone" data-i="plus" title="添加子骨骼"></button>
+  </div>
+  <input id="filter" placeholder="按名字筛选…" hidden>
+  <div id="tree" class="scroll"></div>
+  <section id="clipsPane">
+    <div class="sectionHead"><h3><i data-i="clips"></i>动画片段<span id="clipCount"></span></h3><div class="grow"></div><button data-i="more" title="编辑当前片段" id="editClip"></button><button id="newClip" title="新建片段或添加预设" data-i="plus"></button></div>
+    <div id="clips" class="scroll"></div>
+  </section>
+</aside>
+<main id="workbench">
+  <div class="toolbar">
+    <div id="modes" class="switch"><button data-mode="rig">绑定</button><button data-mode="animate" class="active">动画</button></div>
+    <div class="divider"></div>
+    <div id="tools" class="group">
+    <button data-tool="move" title="平移  W" data-i="move"></button>
+    <button data-tool="rotate" title="旋转  E" class="active" data-i="rotate"></button>
+    <button data-tool="pivot" title="移动轴心并保留绑定姿势  P" data-i="center"></button>
+    <button data-tool="ik" title="双骨 IK · 拖动腕部或脚部  I" data-i="ik"></button>
+    </div>
+    <div class="grow"></div>
+    <button id="toggleBones" title="骨架显示  B"><i data-i="bone"></i><span class="optional">骨架</span></button>
+    <button id="onion" title="前后帧残影  O" data-i="ghost"></button>
+    <button id="toggleGrid" class="active" title="网格  G" data-i="grid"></button>
+    <button id="fit" data-i="fit" title="适应视图  F"></button>
+  </div>
+  <div id="stage">
+    <canvas id="canvas" aria-label="骨骼动画画布"></canvas>
+    <div class="corner"><div id="stageClip"></div><div id="stageSource"></div></div>
+    <div id="zoom"><button data-i="minus" id="zoomOut" title="缩小"></button><button id="zoomText" title="重置缩放"></button><button data-i="plus" id="zoomIn" title="放大"></button></div>
+    <div id="gestureHint"></div>
+    <div id="drop" hidden>松开导入工程或图片</div>
+  </div>
+</main>
+<aside id="inspector" class="scroll">
+  <div class="ai">
+    <div class="sectionHead"><h3><i data-i="spark" data-size="19"></i>AI 创作</h3><div class="grow"></div><button id="settings" data-i="settings" title="配置模型"></button></div>
+    <div class="pad">
+      <div class="switch" id="aiTabs"><button class="active" data-ai="motion">编排动作</button><button data-ai="keys">写关键帧</button><button data-ai="design">做角色</button><button data-ai="vision">拆图</button></div>
+      <div id="designType" class="switch" hidden><button class="active" data-design="illustrate">自由绘制与绑定</button><button data-design="design">信使套件</button></div>
+      <div class="model"><span id="led"></span><select id="provider" aria-label="选择模型服务"></select><i data-i="arrow" data-size="13"></i></div>
+      <div id="aiFileRow" hidden><button id="pickImage" class="wide"><i data-i="image"></i>选择待拆分的透明 PNG</button></div>
+      <div class="brief"><textarea spellcheck="false" maxlength="900" id="brief" aria-label="动画或角色描述"></textarea><span id="counter"></span></div>
+      <div id="suggestions" class="row"></div>
+      <div id="aiNotice"></div>
+      <button id="generate" class="primary wide"><i data-i="spark"></i><span>生成动画</span><span class="hotkey">Ctrl ↵</span></button>
+      <div id="aiResult" hidden></div>
+    </div>
+  </div>
+  <section id="properties">
+    <div class="sectionHead"><h3><i data-i="adjust"></i>属性</h3><span class="grow"></span><button id="resetPose" title="重置本帧变换" data-i="rotate"></button></div>
+    <div class="pad">
+      <div class="row selectedBone"><i data-i="bone"></i><b id="boneName"></b><span class="grow"></span><button id="editBone" data-i="pen" title="编辑名称与绑定"></button></div>
+      <div id="fields">
+        <label>位移</label><label class="field"><b>X</b><input type="number" step="1" data-field="x"></label><label class="field"><b>Y</b><input type="number" step="1" data-field="y"></label>
+        <label>旋转</label><label class="field"><b>°</b><input type="number" step="1" data-field="r"></label><button id="setKey"><i data-i="key"></i>打帧</button>
+        <label>缩放</label><label class="field"><b>X</b><input type="number" step="0.05" min="0.02" max="10" data-field="sx"></label><label class="field"><b>Y</b><input type="number" step="0.05" min="0.02" max="10" data-field="sy"></label>
+      </div>
+      <div class="row" id="layerRow"><button id="partSettings"><i data-i="layer"></i>编辑图层</button><button id="addLayer"><i data-i="image"></i>添加图片</button></div>
+      <div class="fine" id="fieldHint"></div>
+    </div>
+  </section>
+</aside>
+<section id="timeline">
+  <div id="transport">
+    <button id="timelineName" title="片段设置"></button>
+    <div class="group"><button id="toStart" title="回到起点  Home" data-i="start"></button><button id="play" data-i="play" title="播放 / 暂停  空格"></button><button id="toEnd" data-i="next" title="跳到结尾  End"></button><button id="loop" title="循环开关" data-i="loop"></button></div>
+    <span id="time"></span><select id="speed" aria-label="播放速度"><option value=".25">0.25×</option><option value=".5">0.5×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    <div class="grow"></div>
+    <button id="allTracks" title="筛选已打帧的骨骼"><i data-i="layer"></i><span>已打帧</span></button>
+    <div class="divider"></div>
+    <button id="addKey" title="新增关键帧  K" data-i="key"></button><button data-i="trash" id="removeKey" title="删除此关键帧  Delete"></button>
+  </div>
+  <div id="timelineBody"><canvas id="ruler"></canvas><div id="lanes" class="scroll"><canvas id="trackCanvas"></canvas></div><div id="needle"></div></div>
+</section>
+<footer><i data-i="ok" data-size="13"></i><span id="status"></span><span class="grow"></span><span id="stats"></span><span>MotionWeave 1.0</span></footer>
+</div>
+<div id="pop" hidden></div><div id="toast" role="status" hidden></div>
+<dialog id="dialog"><div class="sectionHead"><h3 id="dialogTitle"></h3><div class="grow"></div><button id="dialogClose" data-i="close" title="关闭"></button></div><div id="dialogBody"></div></dialog>
+<input type="file" id="file" accept=".json,.zip,.png,.jpg,.jpeg,.webp,.psd" multiple hidden>
+<input type="file" id="art" accept="image/png,image/webp,image/jpeg" hidden>
+<input type="file" id="visionFile" accept="image/png,image/webp,image/jpeg" hidden>
+</body></html>

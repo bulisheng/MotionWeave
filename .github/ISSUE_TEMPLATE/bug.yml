@@ -1,0 +1,40 @@
+name: "报告问题 · Bug report"
+description: "程序出错、画面异常、导入或导出失败 · Reproducible bugs"
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        这里的内容对所有人公开。尽量使用内置样例复现。只摘录必要的错误信息，删掉个人路径、账号、令牌和业务数据。
+        Public form. Use a bundled example when possible. Remove credentials, names, paths and private data. Use the security policy for sensitive reports.
+  - type: input
+    id: environment
+    attributes:
+      label: "版本与环境 · Version and environment"
+      placeholder: "MotionWeave 3.0.0 · Windows 11 · Godot 4.8"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "怎样复现？ · Steps to reproduce"
+      placeholder: |
+        1. 打开内置的阿渡
+        2. 选择角色原画
+        3. …
+    validations:
+      required: true
+  - type: textarea
+    id: behavior
+    attributes:
+      label: "希望看到什么，实际发生了什么？ · Expected and actual behavior"
+    validations:
+      required: true
+  - type: checkboxes
+    id: privacy
+    attributes:
+      label: "隐私检查 · Privacy check"
+      options:
+        - label: "已去除密码、密钥和私人资料。I removed credentials and private information."
+          required: true

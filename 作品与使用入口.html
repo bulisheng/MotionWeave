@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self' data: file:; connect-src 'none'; object-src 'none'; base-uri 'none'">
+<title>织动 3.0 · 作品与使用入口</title><link rel="stylesheet" href="studio-pages.css"><script src="studio-pages.js" defer></script></head>
+<body>
+<header class="outer"><a class="mark" href="#top">织动　STUDIO 3.0</a><nav><a href="#cast">角色</a><a href="#boards">网页与 App</a><a href="#engines">引擎接入</a><a href="review/盲选.html">盲选看稿</a><a href="review/产品走查.html">产品走查</a></nav></header>
+<main id="top">
+<section class="hero">
+<div><p class="kicker">织动美术工具箱　 /　Windows</p><h1>为同一个世界，<br>画出不同的角色。</h1>
+<p class="intro">雨燕送信，海鹭守桥，修灯匠把一盏旧灯修好。先看剪影和动作，再看同一份原稿怎样进入地图、网页与手机。</p>
+<div class="menu"><a class="btn solid" href="review/盲选.html">先盲选，再看版本</a><a class="btn" href="#start">开始使用</a></div></div>
+<figure><video id="film" controls muted loop playsinline preload="metadata" poster="review/engines/gd/town0.png" aria-label="雨燕飞过夜灯镇，桥伯和木禾在不同位置活动。"><source src="engines/PostTown.webm" type="video/webm"></video><figcaption>Godot 4.8 实际渲染　·　8 秒无声　·　6 层视差地图　·　3 组独立骨骼动画　　<a href="engines/PostTown.webm">单独看视频</a></figcaption></figure>
+</section>
+<section id="cast"><div class="sectionTop"><h2>认得出，动起来也不走样</h2><small>点动画可以放大。工程可继续编辑，接入包内有 Spine 4.2 JSON、Godot 与 Unity 资源。</small></div>
+<div class="trio">
+<article class="work"><figure><img data-zoom src="samples/AduSeal/look.gif" alt="阿渡的低头探路动作，信封上保留黄铜印章"></figure>
+<h3>阿渡　<em>逆风送信</em></h3><p>镰刀翼、分叉尾和一封红信。修改印章时，只换信封这一件，其余 8 件、两段动作和 10 根骨骼都保留。</p>
+<div class="links"><a href="samples/AduSeal/AduSeal.mw.json" download>角色工程</a><a href="samples/AduSeal/AduSeal.zip">接入包</a><a href="samples/Adu/alive.gif">原始飞行</a><a href="samples/AduNight/AduNight.zip">深底版</a></div></article>
+<article class="work"><figure><img data-zoom src="samples/Qiaobo/alive.gif" alt="桥伯单足站立，缓慢低头，披肩上悬一把钥匙"></figure>
+<h3>桥伯　<em>在桥头等信</em></h3><p>和阿渡共用项目四色。长喙弯颈、单腿站姿和披肩下的钥匙，让两位鸟类角色在小尺寸下仍有不同轮廓。</p>
+<div class="links"><a href="samples/Qiaobo/Qiaobo.mw.json" download>角色工程</a><a href="samples/Qiaobo/Qiaobo.zip">接入包</a><a href="samples/Qiaobo/Qiaobo.svg">矢量原稿</a><a href="samples/QiaoboNight/QiaoboNight.zip">深底版</a></div></article>
+<article class="work"><figure><img data-zoom src="samples/Muhe/alive.gif" alt="木禾一手扶稳旧方灯，一手用扳手拧紧螺母"></figure>
+<h3>木禾　<em>修好一盏灯</em></h3><p>手和扳手在同一分件上，轴心落在螺母中心。2.8 秒循环，检查 98 个时刻，轴心相对灯座未测到漂移。</p>
+<div class="links"><a href="samples/Muhe/Muhe.mw.json" download>角色工程</a><a href="samples/Muhe/Muhe.zip">接入包</a><a href="samples/Muhe/Muhe.svg">矢量原稿</a><a href="review/after/16-tool-pivot.png">接触检查</a></div></article>
+</div></section>
+<section id="start" class="split">
+<div class="copy"><p class="kicker">在本机试一遍</p><h2>从一封信开始</h2>
+<p>解压完整目录后，双击 <code>Windows\MotionWeave.exe</code>。保留旁边的 <code>_internal</code> 文件夹。</p>
+<p>点底部「阿渡」，选「角色原画」里的「试一次信封返修」。可以放大看黄铜印章，放弃、另存或采用。演示回放已有记录，不调用模型。</p>
+<p>真正开工时点左上「新建」，先填项目名和主体。想保持画风，先在「设定」里选色板、固定剪影、写明禁项，再给岗位派活。</p>
+<div class="links"><a href="使用说明.md">使用说明</a><a href="自动化接口.md">CLI 与 MCP</a><a href="review/产品走查.html">产品走查</a></div></div>
+<figure><img data-zoom class="full" src="review/after/13-repair.png" alt="信封局部返修的候选预览"><figcaption>上方放大部件，下方核对全身。当前原稿在选择采用前不会被候选稿替换。</figcaption></figure>
+</section>
+<section id="boards"><div class="sectionTop"><h2>同一份原画，换一种用途</h2><small>网页按钮可以实际操作。每套另附 SVG、手机切图、海报、图标和颜色参数。</small></div>
+<div class="ledger">
+<article><a href="samples/focus/web/index.html"><img src="samples/focus/web/preview.png" alt="拾刻阅读计时器页面"></a><h3>拾刻 · 开始一轮阅读</h3><div class="line"><a href="samples/focus/web/index.html">试用计时器</a><a href="samples/focus/app/preview.png">手机</a><a href="samples/focus/poster/preview.png">海报</a><a href="samples/focus/icon/preview.png">图标</a><a href="samples/focus/delivery.zip">素材包</a></div></article>
+<article><a href="samples/post/web/index.html"><img src="samples/post/web/preview.png" alt="渡口邮局图鉴页面"></a><h3>渡口邮局 · 信使图鉴</h3><div class="line"><a href="samples/post/web/index.html">查看网页</a><a href="samples/post/app/preview.png">手机</a><a href="samples/post/poster/preview.png">海报</a><a href="samples/post/icon/preview.png">图标</a><a href="samples/post/delivery.zip">素材包</a></div></article>
+<article><a href="samples/valley/web/index.html"><img src="samples/valley/web/preview.png" alt="夜灯镇夜游地图与竖排标题"></a><h3>云隐夜灯镇 · 夜游路线</h3><div class="line"><a href="samples/valley/web/index.html">查看网页</a><a href="samples/valley/app/preview.png">手机</a><a href="samples/valley/poster/preview.png">海报</a><a href="samples/valley/icon/preview.png">图标</a><a href="samples/valley/delivery.zip">素材包</a></div></article>
+<article><a href="samples/repair/web/index.html"><img src="samples/repair/web/preview.png" alt="取自木禾维修动画的 45% 姿势"></a><h3>苔原修补铺 · 复用动作的 45% 姿势</h3><div class="line"><a href="samples/repair/web/index.html">查看网页</a><a href="samples/repair/app/preview.png">手机</a><a href="samples/repair/poster/preview.png">海报</a><a href="samples/repair/icon/preview.png">图标</a><a href="samples/repair/delivery.zip">素材包</a></div></article>
+</div></section>
+<section id="engines" class="split"><div class="copy"><p class="kicker">同一场景 · 两套原生播放器</p><h2>放进真实镜头里看</h2>
+<p>用 Godot 导入 <code>engines/Godot/project.godot</code>，运行主场景。在空白 Unity 工程导入 <code>WeaveTown.unitypackage</code>，打开 <code>Assets/WeaveTown/PostTown.unity</code> 后播放。</p>
+<p>示例包含地图和六套角色资源，其中三套在场景内同时播放。地图为带层深与碰撞的二维场景。角色包适合分件动画，复杂的原作网格需单独走「网格对照」。</p>
+<div class="links"><a href="engines/WeaveTown.unitypackage">Unity 包</a><a href="engines/WeaveTown-Godot.zip">Godot 包</a><a href="samples/LanternTown.mwmap.json" download>地图工程</a><a href="samples/LanternTown.zip">地图素材</a></div></div>
+<figure><img data-zoom class="full" src="review/engines/rig6/town1.png" alt="Unity 6 同屏接入实测图，修灯匠在前，海鹭守桥，雨燕飞过"><figcaption>Unity 6 实际画面　·　出生点到目标 16 格　·　50 个精灵与 112 个地图碰撞体</figcaption></figure>
+</section>
+</main>
+<footer class="outer"><div class="line"><b>织动 3.0</b><a href="验收记录.md">验证范围与误差</a><a href="第三方资料.md">授权与来源</a><a href="review/产品走查.html">设计与取舍</a></div><p class="note">这些是用于体验流程的示例，尚未通过你的人工审稿。页面与素材可离线查看，未链接任何外部服务。</p></footer>
+</body></html>

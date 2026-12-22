@@ -1,0 +1,898 @@
+[gd_scene load_steps=25 format=3]
+
+[ext_resource type="Script" path="res://MotionWeaveWorld/world_map.gd" id="1"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/sky.png" id="2"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/peaks.png" id="3"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/clouds.png" id="4"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/front.png" id="5"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/land.png" id="6"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/pagoda_0.png" id="7"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/gate_0.png" id="8"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/lamp_0.png" id="9"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/house_0.png" id="10"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/crystal_0.png" id="11"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/pine_2.png" id="12"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/stone_0.png" id="13"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/bush_1.png" id="14"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/bloom_2.png" id="15"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/pine_0.png" id="16"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/pool_0.png" id="17"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/pine_1.png" id="18"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/bush_0.png" id="19"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/bush_2.png" id="20"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/bloom_1.png" id="21"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/bloom_0.png" id="22"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/shade.png" id="23"]
+[ext_resource type="Texture2D" path="res://MotionWeaveWorld/Valley37281/lights.png" id="24"]
+
+[node name="Valley37281" type="Node2D"]
+script = ExtResource("1")
+map_json = "{\"name\":\"Valley37281\",\"layers\":[{\"id\":\"sky\",\"label\":\"天空\",\"visible\":true,\"alpha\":1,\"depth\":0.04},{\"id\":\"peaks\",\"label\":\"远山\",\"visible\":true,\"alpha\":1,\"depth\":0.16},{\"id\":\"clouds\",\"label\":\"云海\",\"visible\":true,\"alpha\":1,\"depth\":0.36},{\"id\":\"land\",\"label\":\"地形\",\"visible\":true,\"alpha\":1,\"depth\":1},{\"id\":\"props\",\"label\":\"建筑与植被\",\"visible\":true,\"alpha\":1,\"depth\":1},{\"id\":\"front\",\"label\":\"前景\",\"visible\":true,\"alpha\":1,\"depth\":1.5}],\"props\":[{\"y\":234,\"order\":10},{\"y\":254,\"order\":12},{\"y\":291,\"order\":14},{\"y\":294,\"order\":16},{\"y\":314,\"order\":18},{\"y\":325,\"order\":20},{\"y\":328,\"order\":22},{\"y\":334,\"order\":24},{\"y\":348,\"order\":26},{\"y\":354,\"order\":28},{\"y\":354,\"order\":30},{\"y\":365,\"order\":32},{\"y\":365,\"order\":34},{\"y\":365,\"order\":36},{\"y\":374,\"order\":38},{\"y\":385,\"order\":40},{\"y\":385,\"order\":42},{\"y\":394,\"order\":44},{\"y\":414,\"order\":46},{\"y\":425,\"order\":48},{\"y\":431,\"order\":50},{\"y\":445,\"order\":52},{\"y\":445,\"order\":54},{\"y\":465,\"order\":56},{\"y\":465,\"order\":58},{\"y\":465,\"order\":60},{\"y\":465,\"order\":62},{\"y\":468,\"order\":64},{\"y\":471,\"order\":66},{\"y\":485,\"order\":68},{\"y\":485,\"order\":70},{\"y\":485,\"order\":72},{\"y\":505,\"order\":74},{\"y\":505,\"order\":76},{\"y\":525,\"order\":78},{\"y\":545,\"order\":80},{\"y\":545,\"order\":82},{\"y\":545,\"order\":84},{\"y\":565,\"order\":86},{\"y\":565,\"order\":88},{\"y\":585,\"order\":90},{\"y\":605,\"order\":92},{\"y\":625,\"order\":94}],\"actorBase\":9,\"path\":[[2,10],[2,9],[2,8],[2,7],[3,7],[4,7],[4,6],[4,5],[4,4],[5,4],[6,4],[7,4],[8,4],[9,4],[9,3],[9,2]],\"nodes\":[{\"i\":3,\"j\":0,\"x\":760,\"y\":214,\"z\":3},{\"i\":7,\"j\":0,\"x\":920,\"y\":294,\"z\":3},{\"i\":9,\"j\":0,\"x\":1000,\"y\":334,\"z\":3},{\"i\":10,\"j\":0,\"x\":1040,\"y\":354,\"z\":3},{\"i\":2,\"j\":1,\"x\":680,\"y\":231,\"z\":2},{\"i\":3,\"j\":1,\"x\":720,\"y\":251,\"z\":2},{\"i\":4,\"j\":1,\"x\":760,\"y\":271,\"z\":2},{\"i\":5,\"j\":1,\"x\":800,\"y\":291,\"z\":2},{\"i\":7,\"j\":1,\"x\":880,\"y\":331,\"z\":2},{\"i\":10,\"j\":1,\"x\":1000,\"y\":374,\"z\":3},{\"i\":2,\"j\":2,\"x\":640,\"y\":251,\"z\":2},{\"i\":3,\"j\":2,\"x\":680,\"y\":271,\"z\":2},{\"i\":4,\"j\":2,\"x\":720,\"y\":291,\"z\":2},{\"i\":5,\"j\":2,\"x\":760,\"y\":311,\"z\":2},{\"i\":7,\"j\":2,\"x\":840,\"y\":351,\"z\":2},{\"i\":9,\"j\":2,\"x\":920,\"y\":374,\"z\":3},{\"i\":10,\"j\":2,\"x\":960,\"y\":394,\"z\":3},{\"i\":12,\"j\":2,\"x\":1040,\"y\":434,\"z\":3},{\"i\":1,\"j\":3,\"x\":560,\"y\":251,\"z\":2},{\"i\":2,\"j\":3,\"x\":600,\"y\":271,\"z\":2},{\"i\":3,\"j\":3,\"x\":640,\"y\":308,\"z\":1},{\"i\":8,\"j\":3,\"x\":840,\"y\":391,\"z\":2},{\"i\":9,\"j\":3,\"x\":880,\"y\":411,\"z\":2},{\"i\":10,\"j\":3,\"x\":920,\"y\":431,\"z\":2},{\"i\":11,\"j\":3,\"x\":960,\"y\":451,\"z\":2},{\"i\":0,\"j\":4,\"x\":480,\"y\":251,\"z\":2},{\"i\":1,\"j\":4,\"x\":520,\"y\":271,\"z\":2},{\"i\":2,\"j\":4,\"x\":560,\"y\":291,\"z\":2},{\"i\":3,\"j\":4,\"x\":600,\"y\":328,\"z\":1},{\"i\":4,\"j\":4,\"x\":640,\"y\":348,\"z\":1},{\"i\":5,\"j\":4,\"x\":680,\"y\":368,\"z\":1},{\"i\":6,\"j\":4,\"x\":720,\"y\":388,\"z\":1},{\"i\":7,\"j\":4,\"x\":760,\"y\":408,\"z\":1},{\"i\":8,\"j\":4,\"x\":800,\"y\":428,\"z\":1},{\"i\":9,\"j\":4,\"x\":840,\"y\":448,\"z\":1},{\"i\":10,\"j\":4,\"x\":880,\"y\":468,\"z\":1},{\"i\":11,\"j\":4,\"x\":920,\"y\":488,\"z\":1},{\"i\":12,\"j\":4,\"x\":960,\"y\":508,\"z\":1},{\"i\":0,\"j\":5,\"x\":440,\"y\":288,\"z\":1},{\"i\":1,\"j\":5,\"x\":480,\"y\":308,\"z\":1},{\"i\":2,\"j\":5,\"x\":520,\"y\":328,\"z\":1},{\"i\":4,\"j\":5,\"x\":600,\"y\":385,\"z\":0},{\"i\":5,\"j\":5,\"x\":640,\"y\":405,\"z\":0},{\"i\":6,\"j\":5,\"x\":680,\"y\":425,\"z\":0},{\"i\":8,\"j\":5,\"x\":760,\"y\":465,\"z\":0},{\"i\":9,\"j\":5,\"x\":800,\"y\":485,\"z\":0},{\"i\":10,\"j\":5,\"x\":840,\"y\":505,\"z\":0},{\"i\":12,\"j\":5,\"x\":920,\"y\":545,\"z\":0},{\"i\":1,\"j\":6,\"x\":440,\"y\":345,\"z\":0},{\"i\":2,\"j\":6,\"x\":480,\"y\":365,\"z\":0},{\"i\":3,\"j\":6,\"x\":520,\"y\":385,\"z\":0},{\"i\":4,\"j\":6,\"x\":560,\"y\":405,\"z\":0},{\"i\":5,\"j\":6,\"x\":600,\"y\":425,\"z\":0},{\"i\":6,\"j\":6,\"x\":640,\"y\":445,\"z\":0},{\"i\":7,\"j\":6,\"x\":680,\"y\":465,\"z\":0},{\"i\":8,\"j\":6,\"x\":720,\"y\":485,\"z\":0},{\"i\":9,\"j\":6,\"x\":760,\"y\":505,\"z\":0},{\"i\":10,\"j\":6,\"x\":800,\"y\":525,\"z\":0},{\"i\":11,\"j\":6,\"x\":840,\"y\":545,\"z\":0},{\"i\":12,\"j\":6,\"x\":880,\"y\":565,\"z\":0},{\"i\":0,\"j\":7,\"x\":360,\"y\":345,\"z\":0},{\"i\":1,\"j\":7,\"x\":400,\"y\":365,\"z\":0},{\"i\":2,\"j\":7,\"x\":440,\"y\":385,\"z\":0},{\"i\":3,\"j\":7,\"x\":480,\"y\":405,\"z\":0},{\"i\":4,\"j\":7,\"x\":520,\"y\":425,\"z\":0},{\"i\":5,\"j\":7,\"x\":560,\"y\":445,\"z\":0},{\"i\":6,\"j\":7,\"x\":600,\"y\":465,\"z\":0},{\"i\":8,\"j\":7,\"x\":680,\"y\":505,\"z\":0},{\"i\":9,\"j\":7,\"x\":720,\"y\":525,\"z\":0},{\"i\":12,\"j\":7,\"x\":840,\"y\":585,\"z\":0},{\"i\":2,\"j\":8,\"x\":400,\"y\":405,\"z\":0},{\"i\":4,\"j\":8,\"x\":480,\"y\":445,\"z\":0},{\"i\":5,\"j\":8,\"x\":520,\"y\":465,\"z\":0},{\"i\":6,\"j\":8,\"x\":560,\"y\":485,\"z\":0},{\"i\":7,\"j\":8,\"x\":600,\"y\":505,\"z\":0},{\"i\":8,\"j\":8,\"x\":640,\"y\":525,\"z\":0},{\"i\":9,\"j\":8,\"x\":680,\"y\":545,\"z\":0},{\"i\":10,\"j\":8,\"x\":720,\"y\":565,\"z\":0},{\"i\":11,\"j\":8,\"x\":760,\"y\":585,\"z\":0},{\"i\":12,\"j\":8,\"x\":800,\"y\":605,\"z\":0},{\"i\":1,\"j\":9,\"x\":320,\"y\":405,\"z\":0},{\"i\":2,\"j\":9,\"x\":360,\"y\":425,\"z\":0},{\"i\":5,\"j\":9,\"x\":480,\"y\":485,\"z\":0},{\"i\":6,\"j\":9,\"x\":520,\"y\":505,\"z\":0},{\"i\":7,\"j\":9,\"x\":560,\"y\":525,\"z\":0},{\"i\":8,\"j\":9,\"x\":600,\"y\":545,\"z\":0},{\"i\":9,\"j\":9,\"x\":640,\"y\":565,\"z\":0},{\"i\":10,\"j\":9,\"x\":680,\"y\":585,\"z\":0},{\"i\":11,\"j\":9,\"x\":720,\"y\":605,\"z\":0},{\"i\":12,\"j\":9,\"x\":760,\"y\":625,\"z\":0},{\"i\":0,\"j\":10,\"x\":240,\"y\":405,\"z\":0},{\"i\":1,\"j\":10,\"x\":280,\"y\":425,\"z\":0},{\"i\":2,\"j\":10,\"x\":320,\"y\":445,\"z\":0},{\"i\":3,\"j\":10,\"x\":360,\"y\":465,\"z\":0},{\"i\":4,\"j\":10,\"x\":400,\"y\":485,\"z\":0},{\"i\":6,\"j\":10,\"x\":480,\"y\":525,\"z\":0},{\"i\":7,\"j\":10,\"x\":520,\"y\":545,\"z\":0},{\"i\":8,\"j\":10,\"x\":560,\"y\":565,\"z\":0},{\"i\":9,\"j\":10,\"x\":600,\"y\":585,\"z\":0},{\"i\":10,\"j\":10,\"x\":640,\"y\":605,\"z\":0},{\"i\":4,\"j\":11,\"x\":360,\"y\":505,\"z\":0},{\"i\":5,\"j\":11,\"x\":400,\"y\":525,\"z\":0},{\"i\":9,\"j\":11,\"x\":560,\"y\":605,\"z\":0},{\"i\":10,\"j\":11,\"x\":600,\"y\":625,\"z\":0},{\"i\":3,\"j\":12,\"x\":280,\"y\":505,\"z\":0},{\"i\":4,\"j\":12,\"x\":320,\"y\":525,\"z\":0},{\"i\":6,\"j\":12,\"x\":400,\"y\":565,\"z\":0},{\"i\":8,\"j\":12,\"x\":480,\"y\":605,\"z\":0},{\"i\":9,\"j\":12,\"x\":520,\"y\":625,\"z\":0}],\"route\":[{\"i\":2,\"j\":10,\"z\":0,\"x\":320,\"y\":445},{\"i\":2,\"j\":9,\"z\":0,\"x\":360,\"y\":425},{\"i\":2,\"j\":8,\"z\":0,\"x\":400,\"y\":405},{\"i\":2,\"j\":7,\"z\":0,\"x\":440,\"y\":385},{\"i\":3,\"j\":7,\"z\":0,\"x\":480,\"y\":405},{\"i\":4,\"j\":7,\"z\":0,\"x\":520,\"y\":425},{\"i\":4,\"j\":6,\"z\":0,\"x\":560,\"y\":405},{\"i\":4,\"j\":5,\"z\":0,\"x\":600,\"y\":385},{\"i\":4,\"j\":4,\"z\":1,\"x\":640,\"y\":348},{\"i\":5,\"j\":4,\"z\":1,\"x\":680,\"y\":368},{\"i\":6,\"j\":4,\"z\":1,\"x\":720,\"y\":388},{\"i\":7,\"j\":4,\"z\":1,\"x\":760,\"y\":408},{\"i\":8,\"j\":4,\"z\":1,\"x\":800,\"y\":428},{\"i\":9,\"j\":4,\"z\":1,\"x\":840,\"y\":448},{\"i\":9,\"j\":3,\"z\":2,\"x\":880,\"y\":411},{\"i\":9,\"j\":2,\"z\":3,\"x\":920,\"y\":374}]}"
+
+[node name="Layer_sky" type="Node2D" parent="."]
+
+[node name="Prop__sky" type="Sprite2D" parent="Layer_sky"]
+position = Vector2(-104, -104)
+z_index = 0
+centered = false
+texture = ExtResource("2")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Layer_peaks" type="Node2D" parent="."]
+
+[node name="Prop__peaks" type="Sprite2D" parent="Layer_peaks"]
+position = Vector2(-104, -104)
+z_index = 2
+centered = false
+texture = ExtResource("3")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Layer_clouds" type="Node2D" parent="."]
+
+[node name="Prop__clouds" type="Sprite2D" parent="Layer_clouds"]
+position = Vector2(-104, -104)
+z_index = 4
+centered = false
+texture = ExtResource("4")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Layer_land" type="Node2D" parent="."]
+
+[node name="Prop__land" type="Sprite2D" parent="Layer_land"]
+position = Vector2(0, 0)
+z_index = 6
+centered = false
+texture = ExtResource("6")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Layer_props" type="Node2D" parent="."]
+
+[node name="Prop__shade" type="Sprite2D" parent="Layer_props"]
+position = Vector2(0, 0)
+z_index = 8
+centered = false
+texture = ExtResource("23")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p9" type="Sprite2D" parent="Layer_props"]
+position = Vector2(760, 114)
+z_index = 10
+centered = false
+texture = ExtResource("12")
+scale = Vector2(0.97590361, 0.96946565)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p10" type="Sprite2D" parent="Layer_props"]
+position = Vector2(814, 233)
+z_index = 12
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.85714286, 0.84615385)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p13" type="Sprite2D" parent="Layer_props"]
+position = Vector2(772, 258)
+z_index = 14
+centered = false
+texture = ExtResource("14")
+scale = Vector2(1.01818182, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p11" type="Sprite2D" parent="Layer_props"]
+position = Vector2(901, 272)
+z_index = 16
+centered = false
+texture = ExtResource("14")
+scale = Vector2(0.67272727, 0.66666667)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p12" type="Sprite2D" parent="Layer_props"]
+position = Vector2(934, 292)
+z_index = 18
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.87500000, 0.87179487)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p26" type="Sprite2D" parent="Layer_props"]
+position = Vector2(365, 223)
+z_index = 20
+centered = false
+texture = ExtResource("18")
+scale = Vector2(0.95833333, 0.96428571)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p20" type="Sprite2D" parent="Layer_props"]
+position = Vector2(640, 210)
+z_index = 22
+centered = false
+texture = ExtResource("18")
+scale = Vector2(1.11111111, 1.10714286)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p14" type="Sprite2D" parent="Layer_props"]
+position = Vector2(879, 253)
+z_index = 24
+centered = false
+texture = ExtResource("15")
+scale = Vector2(0.83673469, 0.84158416)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p21" type="Sprite2D" parent="Layer_props"]
+position = Vector2(689, 254)
+z_index = 26
+centered = false
+texture = ExtResource("12")
+scale = Vector2(0.75903614, 0.76335878)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p1" type="Sprite2D" parent="Layer_props"]
+position = Vector2(797, 96)
+z_index = 28
+centered = false
+texture = ExtResource("7")
+scale = Vector2(1.17857143, 1.17886179)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p15" type="Sprite2D" parent="Layer_props"]
+position = Vector2(939, 291)
+z_index = 30
+centered = false
+texture = ExtResource("16")
+scale = Vector2(0.75438596, 0.76404494)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p6" type="Sprite2D" parent="Layer_props"]
+position = Vector2(482, 227)
+z_index = 32
+centered = false
+texture = ExtResource("10")
+scale = Vector2(0.98125000, 0.98214286)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p18" type="Sprite2D" parent="Layer_props"]
+position = Vector2(781, 357)
+z_index = 34
+centered = false
+texture = ExtResource("17")
+scale = Vector2(0.80000000, 0.78260870)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p29" type="Sprite2D" parent="Layer_props"]
+position = Vector2(295, 344)
+z_index = 36
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.82142857, 0.82051282)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p16" type="Sprite2D" parent="Layer_props"]
+position = Vector2(970, 339)
+z_index = 38
+centered = false
+texture = ExtResource("14")
+scale = Vector2(1.07272727, 1.07142857)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p30" type="Sprite2D" parent="Layer_props"]
+position = Vector2(340, 368)
+z_index = 40
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.66071429, 0.66666667)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p32" type="Sprite2D" parent="Layer_props"]
+position = Vector2(233, 292)
+z_index = 42
+centered = false
+texture = ExtResource("21")
+scale = Vector2(0.95918367, 0.96039604)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p17" type="Sprite2D" parent="Layer_props"]
+position = Vector2(1018, 376)
+z_index = 44
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.73214286, 0.71794872)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p19" type="Sprite2D" parent="Layer_props"]
+position = Vector2(965, 309)
+z_index = 46
+centered = false
+texture = ExtResource("12")
+scale = Vector2(0.85542169, 0.84732824)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p8" type="Sprite2D" parent="Layer_props"]
+position = Vector2(419, 375)
+z_index = 48
+centered = false
+texture = ExtResource("11")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p22" type="Sprite2D" parent="Layer_props"]
+position = Vector2(895, 402)
+z_index = 50
+centered = false
+texture = ExtResource("19")
+scale = Vector2(0.89090909, 0.88095238)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p2" type="Sprite2D" parent="Layer_props"]
+position = Vector2(344, 367)
+z_index = 52
+centered = false
+texture = ExtResource("8")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p36" type="Sprite2D" parent="Layer_props"]
+position = Vector2(195, 356)
+z_index = 54
+centered = false
+texture = ExtResource("21")
+scale = Vector2(0.91836735, 0.92079208)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p4" type="Sprite2D" parent="Layer_props"]
+position = Vector2(350, 407)
+z_index = 56
+centered = false
+texture = ExtResource("9")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p24" type="Sprite2D" parent="Layer_props"]
+position = Vector2(739, 440)
+z_index = 58
+centered = false
+texture = ExtResource("14")
+scale = Vector2(0.74545455, 0.76190476)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p33" type="Sprite2D" parent="Layer_props"]
+position = Vector2(419, 448)
+z_index = 60
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.69642857, 0.69230769)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p37" type="Sprite2D" parent="Layer_props"]
+position = Vector2(260, 448)
+z_index = 62
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.67857143, 0.66666667)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p5" type="Sprite2D" parent="Layer_props"]
+position = Vector2(870, 410)
+z_index = 64
+centered = false
+texture = ExtResource("9")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p23" type="Sprite2D" parent="Layer_props"]
+position = Vector2(968, 444)
+z_index = 66
+centered = false
+texture = ExtResource("13")
+scale = Vector2(1.07142857, 1.07692308)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p3" type="Sprite2D" parent="Layer_props"]
+position = Vector2(470, 427)
+z_index = 68
+centered = false
+texture = ExtResource("9")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p38" type="Sprite2D" parent="Layer_props"]
+position = Vector2(292, 462)
+z_index = 70
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.92857143, 0.92307692)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p40" type="Sprite2D" parent="Layer_props"]
+position = Vector2(184, 374)
+z_index = 72
+centered = false
+texture = ExtResource("22")
+scale = Vector2(1.14285714, 1.13861386)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p35" type="Sprite2D" parent="Layer_props"]
+position = Vector2(414, 484)
+z_index = 74
+centered = false
+texture = ExtResource("13")
+scale = Vector2(0.85714286, 0.87179487)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p41" type="Sprite2D" parent="Layer_props"]
+position = Vector2(257, 478)
+z_index = 76
+centered = false
+texture = ExtResource("14")
+scale = Vector2(0.81818182, 0.80952381)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p25" type="Sprite2D" parent="Layer_props"]
+position = Vector2(842, 449)
+z_index = 78
+centered = false
+texture = ExtResource("15")
+scale = Vector2(0.77551020, 0.78217822)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p7" type="Sprite2D" parent="Layer_props"]
+position = Vector2(682, 407)
+z_index = 80
+centered = false
+texture = ExtResource("10")
+scale = Vector2(0.98125000, 0.98214286)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p27" type="Sprite2D" parent="Layer_props"]
+position = Vector2(808, 507)
+z_index = 82
+centered = false
+texture = ExtResource("20")
+scale = Vector2(1.14545455, 1.14285714)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p42" type="Sprite2D" parent="Layer_props"]
+position = Vector2(323, 433)
+z_index = 84
+centered = false
+texture = ExtResource("12")
+scale = Vector2(0.90361446, 0.90076336)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p28" type="Sprite2D" parent="Layer_props"]
+position = Vector2(760, 485)
+z_index = 86
+centered = false
+texture = ExtResource("21")
+scale = Vector2(0.81632653, 0.82178218)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p31" type="Sprite2D" parent="Layer_props"]
+position = Vector2(698, 539)
+z_index = 88
+centered = false
+texture = ExtResource("20")
+scale = Vector2(0.80000000, 0.80952381)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p39" type="Sprite2D" parent="Layer_props"]
+position = Vector2(488, 559)
+z_index = 90
+centered = false
+texture = ExtResource("13")
+scale = Vector2(1.05357143, 1.05128205)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p43" type="Sprite2D" parent="Layer_props"]
+position = Vector2(459, 580)
+z_index = 92
+centered = false
+texture = ExtResource("19")
+scale = Vector2(0.76363636, 0.76190476)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop_p34" type="Sprite2D" parent="Layer_props"]
+position = Vector2(731, 591)
+z_index = 94
+centered = false
+texture = ExtResource("19")
+scale = Vector2(1.03636364, 1.04761905)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Prop__lights" type="Sprite2D" parent="Layer_props"]
+position = Vector2(0, 0)
+z_index = 96
+centered = false
+texture = ExtResource("24")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Layer_front" type="Node2D" parent="."]
+
+[node name="Prop__front" type="Sprite2D" parent="Layer_front"]
+position = Vector2(-104, -104)
+z_index = 98
+centered = false
+texture = ExtResource("5")
+scale = Vector2(1.00000000, 1.00000000)
+modulate = Color(1, 1, 1, 1)
+
+[node name="Collision" type="StaticBody2D" parent="Layer_land"]
+
+[node name="Cell_0" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(640, 205)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_1" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(680, 225)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_2" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(720, 245)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_3" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(800, 234)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_4" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(840, 254)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_5" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(880, 325)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_6" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(960, 314)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_7" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1080, 425)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_8" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1120, 445)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_9" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(600, 225)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_10" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(640, 245)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_11" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(840, 345)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_12" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(920, 334)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_13" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(960, 354)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_14" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1040, 394)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_15" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1080, 465)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_16" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(560, 245)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_17" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(600, 265)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_18" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(800, 365)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_19" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(880, 354)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_20" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1000, 414)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_21" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(520, 265)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_22" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(680, 328)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_23" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(720, 348)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_24" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(760, 385)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_25" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(800, 405)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_26" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1000, 471)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_27" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(560, 365)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_28" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(720, 445)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_29" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(880, 525)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_30" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(400, 325)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_31" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(640, 485)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_32" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(760, 545)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_33" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(800, 565)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_34" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(320, 365)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_35" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(360, 385)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_36" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 425)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_37" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(280, 385)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_38" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(400, 445)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_39" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 465)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_40" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 505)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_41" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(680, 625)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_42" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(720, 645)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_43" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(200, 425)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_44" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(240, 445)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_45" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(280, 465)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_46" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(320, 485)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_47" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 545)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_48" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(480, 565)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_49" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(520, 585)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_50" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(640, 645)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_51" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(680, 665)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_52" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(160, 445)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_53" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(200, 465)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_54" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(240, 485)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_55" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(360, 545)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_56" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 585)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_57" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(560, 645)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_58" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(600, 665)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_59" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(640, 685)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_60" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(680, 185)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_61" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(120, 465)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_62" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(600, 185)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_63" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1160, 465)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_64" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(720, 205)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_65" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(160, 485)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_66" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(560, 205)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_67" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1120, 485)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_68" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(760, 225)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_69" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(200, 505)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_70" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(520, 225)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_71" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1080, 505)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_72" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(800, 245)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_73" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(240, 525)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_74" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(480, 245)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_75" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1040, 525)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_76" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(840, 265)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_77" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(280, 545)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_78" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 265)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_79" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1000, 545)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_80" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(880, 285)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_81" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(320, 565)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_82" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(400, 285)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_83" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(960, 565)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_84" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(920, 305)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_85" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(360, 585)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_86" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(360, 305)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_87" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(920, 585)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_88" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(960, 325)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_89" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(400, 605)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_90" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(320, 325)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_91" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(880, 605)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_92" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1000, 345)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_93" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(440, 625)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_94" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(280, 345)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_95" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(840, 625)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_96" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1040, 365)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_97" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(480, 645)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_98" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(240, 365)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_99" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(800, 645)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_100" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1080, 385)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_101" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(520, 665)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_102" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(200, 385)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_103" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(760, 665)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_104" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1120, 405)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_105" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(560, 685)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_106" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(160, 405)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_107" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(720, 685)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_108" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(1160, 425)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_109" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(600, 705)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_110" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(120, 425)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Cell_111" type="CollisionPolygon2D" parent="Layer_land/Collision"]
+position = Vector2(680, 705)
+polygon = PackedVector2Array(0, -20, 40, 0, 0, 20, -40, 0)
+
+[node name="Spawn" type="Marker2D" parent="Layer_land"]
+position = Vector2(320, 445)
+
+[node name="Exit" type="Marker2D" parent="Layer_land"]
+position = Vector2(920, 374)

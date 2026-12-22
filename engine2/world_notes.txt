@@ -1,0 +1,10 @@
+织动 · 分层地图
+
+打开 Godot/project.godot，等待图片首次导入后按 F5。演示会自动横移。已有项目只复制 MotionWeaveWorld 目录并实例化同名场景。
+Unity 把 Unity/Assets/MotionWeaveWorld 目录复制进 Assets。等待编译后把 Maps 下的 .mwmap 资源拖入场景，打开 previewPan。建议正交相机中心 (6.4, -4.1, -10)，视图尺寸 4.1，宽高比 1280:820，每单位 100 像素，需启用 2D Physics 和 ImageConversion 模块。
+
+游戏接入时关闭演示移动。可开启 follow_camera 或 followCamera，由正交相机驱动视差。若使用自己的镜头偏移逻辑，关闭自动跟随并调用 set_look(Vector2) 或 SetLook(Vector2)。参数是屏幕像素，向右、向下为正。
+地图对象按脚底 Y 排序。把角色放在地图的 Layer_land 节点下，移动时将角色精灵的 z_index 或 sortingOrder 更新为 actor_order(y) 或 ActorOrder(y)，参数取脚底在地图内的像素 Y。Unity 中用 -localPosition.y * 100 换算。
+水域、空格、边界及标为碰撞的物件有菱形碰撞体。台阶规则由 can_step / CanStep 判断。导航 JSON 保存起终点、路径和可以行走的格子，并未代替游戏角色控制器。导出之前请先确认通路检查通过。
+
+Map.mwmap.json 可在工具中继续编辑。Layers 为独立透明 PNG，按层级顺序排列，包含编辑器内暂时隐藏的图层。preview.png 是初始视口快照。

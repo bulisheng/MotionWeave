@@ -1,0 +1,92 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>拾刻 · 翻开书读上25分钟</title><link rel="icon" href="icon-32.png"><link rel="stylesheet" href="tokens.css"><style>*{box-sizing:border-box}body{margin:0;color:var(--ink);background:var(--paper);font-family:system-ui,sans-serif}
+main{max-width:1680px;margin:auto;min-height:100vh;display:grid;align-content:center}
+section{position:relative}svg{width:100%;height:auto;display:block}
+.sheet{position:relative;width:100%}.app{display:none}.hit{position:absolute;cursor:pointer;background:transparent;border:0;min-height:44px}
+.sr{position:absolute;height:1px;width:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.hit:hover,.hit:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+dialog{max-width:min(88vw,1000px);max-height:90vh;border:0;background:var(--paper);box-shadow:0 20px 70px #0004}
+dialog::backdrop{background:#12131a9e}dialog img{display:block;max-width:100%;max-height:75vh;margin:auto}
+#close,#reset{font:inherit;color:var(--paper);background:var(--ink);border:0;cursor:pointer;padding:9px 16px}
+.controls{position:absolute;right:6.4%;top:93%;display:flex;align-items:center;gap:15px}#close{float:right}
+@media(max-width:740px){main{display:block;max-width:510px}.app{display:block}.web{display:none}.controls{top:94.3%;font-size:13px}#reset{padding:6px 15px}}</style></head><body><main><div class="sr"><h1>拾刻 · 翻开书读上25分钟</h1><p>专注计时。计时结束，记下这次读到哪一页。</p><span id="readTime" role="timer" aria-label="剩余时间">25:00</span></div><div class="sheet"><section class="web"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 860" width="1440" height="860">
+<rect width="1440" height="860" fill="#F4EEDF"/>
+<polygon points="88,62 113.5,62 113.5,92 100.3,83.9 88,92" fill="#AC3628"/>
+<text data-field="brand" x="128.500" y="86.000" fill="#183934" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="26" font-weight="700" textLength="52.000" lengthAdjust="spacingAndGlyphs">拾刻</text>
+<text data-field="overline" x="1270.000" y="86.000" fill="#4b635b" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="20" font-weight="400" textLength="80.000" lengthAdjust="spacingAndGlyphs">专注计时</text>
+<polyline points="88,131 1352,131" stroke="#939e94" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text data-field="timer" x="82.000" y="331.000" fill="#183934" font-family="Bahnschrift, Arial, sans-serif" font-size="174" font-weight="400" textLength="416.000" lengthAdjust="spacingAndGlyphs">25:00</text>
+<polyline points="93.0,369 93.0,384" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="134.58333333333334,369 134.58333333333334,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="176.16666666666669,369 176.16666666666669,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="217.75,369 217.75,384" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="259.33333333333337,369 259.33333333333337,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="300.91666666666663,369 300.91666666666663,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="342.5,369 342.5,384" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="384.0833333333333,369 384.0833333333333,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="425.6666666666667,369 425.6666666666667,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="467.25,369 467.25,384" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="508.8333333333333,369 508.8333333333333,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="550.4166666666667,369 550.4166666666667,375.75" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="592.0,369 592.0,384" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text data-field="title1" x="90.000" y="482.000" fill="#183934" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="44" font-weight="700" textLength="132.000" lengthAdjust="spacingAndGlyphs">翻开书</text>
+<text data-field="title2" x="350.000" y="482.000" fill="#AC3628" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="44" font-weight="700" textLength="230.000" lengthAdjust="spacingAndGlyphs">读上25分钟</text>
+<text data-field="description" x="93.000" y="554.000" fill="#4b635b" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="22" font-weight="400" textLength="330.000" lengthAdjust="spacingAndGlyphs">计时结束，记下这次读到哪一页。</text>
+<rect x="92" y="686" width="248" height="70" rx="2" fill="#AC3628"/>
+<text data-field="button" x="120.000" y="728.090" fill="#F4EEDF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="27" font-weight="700" textLength="108.000" lengthAdjust="spacingAndGlyphs">开始计时</text>
+<polygon points="300.09999999999997,709.17 316.2,719.25 300.09999999999997,729.33" fill="#F4EEDF"/>
+<image id="artwork-web" x="672" y="160" width="660" height="637" href="../media/subject.png"/>
+</svg><button class="hit" aria-label="开始计时" style="left:6.388889%;top:79.767442%;width:17.222222%;height:8.139535%"></button></section><section class="app"><svg aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 390 844" width="390" height="844">
+<rect width="390" height="844" fill="#F4EEDF"/>
+<polygon points="24,48 42.7,48 42.7,70 33.019999999999996,64.06 24,70" fill="#AC3628"/>
+<text data-field="brand" x="53.700" y="65.000" fill="#183934" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="19" font-weight="700" textLength="38.000" lengthAdjust="spacingAndGlyphs">拾刻</text>
+<text data-field="overline" x="318.000" y="64.000" fill="#4b635b" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="12" font-weight="400" textLength="48.000" lengthAdjust="spacingAndGlyphs">专注计时</text>
+<polyline points="24,94 366,94" stroke="#939e94" stroke-width="1" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<text data-field="timer" x="82.500" y="206.000" fill="#183934" font-family="Bahnschrift, Arial, sans-serif" font-size="94" font-weight="400" textLength="225.000" lengthAdjust="spacingAndGlyphs">25:00</text>
+<polyline points="80.0,224 80.0,234" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="99.16666666666667,224 99.16666666666667,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="118.33333333333334,224 118.33333333333334,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="137.5,224 137.5,234" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="156.66666666666669,224 156.66666666666669,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="175.83333333333331,224 175.83333333333331,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="195.0,224 195.0,234" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="214.16666666666666,224 214.16666666666666,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="233.33333333333334,224 233.33333333333334,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="252.5,224 252.5,234" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="271.66666666666663,224 271.66666666666663,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="290.83333333333337,224 290.83333333333337,228.5" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<polyline points="310.0,224 310.0,234" stroke="#AC3628" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<image id="artwork-app" x="57" y="255" width="276" height="266" href="../media/subject.png"/>
+<text data-field="title1" x="28.000" y="578.000" fill="#183934" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="27" font-weight="700" textLength="81.000" lengthAdjust="spacingAndGlyphs">翻开书</text>
+<text data-field="title2" x="203.000" y="577.000" fill="#AC3628" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="27" font-weight="700" textLength="142.000" lengthAdjust="spacingAndGlyphs">读上25分钟</text>
+<text data-field="description" x="29.000" y="633.000" fill="#4b635b" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="16" font-weight="400" textLength="240.000" lengthAdjust="spacingAndGlyphs">计时结束，记下这次读到哪一页。</text>
+<rect x="25" y="731" width="340" height="59" rx="2" fill="#AC3628"/>
+<text data-field="button" x="48.600" y="766.933" fill="#F4EEDF" font-family="Microsoft YaHei, PingFang SC, sans-serif" font-size="23" font-weight="700" textLength="92.000" lengthAdjust="spacingAndGlyphs">开始计时</text>
+<polygon points="331.37,750.529 344.94,759.025 331.37,767.521" fill="#F4EEDF"/>
+</svg><button class="hit" aria-label="开始计时" style="left:6.410256%;top:86.611374%;width:87.179487%;height:6.990521%"></button></section><div class="controls"><output role="status"></output><button id="reset" hidden>重置</button></div></div></main><dialog aria-label="拾刻 · 翻开书读上25分钟"><button id="close">关闭</button><img src="../media/subject.png" alt="拾刻 · 翻开书读上25分钟"></dialog><script>
+const targets=[...document.querySelectorAll('.hit')],active='timer',initial=25*60;
+let seconds=initial,ending=0,running=false,interval;
+const preview=document.querySelector('dialog'),reader=document.querySelector('#readTime'),reset=document.querySelector('#reset'),notice=document.querySelector('output');
+function setTimer(){
+ const t=String(Math.floor(seconds/60)).padStart(2,'0')+':'+String(seconds%60).padStart(2,'0');
+ document.querySelectorAll('[data-field=timer]').forEach(n=>n.textContent=t);
+ if(reader)reader.textContent=t;
+ const label=running?'暂停计时':seconds===0?'再来一次':seconds===initial?'开始计时':'继续计时';
+ document.querySelectorAll('[data-field=button]').forEach(n=>n.textContent=label);
+ targets.forEach(n=>n.setAttribute('aria-label',label));
+ reset.hidden=seconds===initial&&!running;
+}
+function step(){
+ seconds=Math.max(0,Math.ceil((ending-Date.now())/1000));
+ if(!seconds){running=false;clearInterval(interval);notice.textContent='时间到了';}
+ setTimer()
+}
+function activate(){
+ if(active!=='timer'){preview.showModal();return}
+ clearInterval(interval);notice.textContent='';
+ if(running){step();running=false}else{if(seconds===0)seconds=initial;ending=Date.now()+1000*seconds;running=true;interval=setInterval(step,250)}
+ setTimer()
+}
+targets.forEach(t=>t.addEventListener('click',activate));
+reset.onclick=()=>{running=false;seconds=initial;notice.textContent='';clearInterval(interval);setTimer()};
+document.querySelector('#close').onclick=()=>preview.close()
+</script></body></html>

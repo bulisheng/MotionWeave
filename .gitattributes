@@ -1,0 +1,28 @@
+* text=auto eol=lf
+*.cmd text eol=crlf
+*.bat text eol=crlf
+*.png binary
+*.webp binary
+*.gif binary
+*.webm binary
+*.jpg binary
+*.zip binary
+*.unitypackage binary
+*.mw.json -text linguist-generated
+*.mwmap.json -text linguist-generated
+*.mwboard.json -text linguist-generated
+samples/** linguist-generated
+directions/*.json linguist-generated
+deliverables/** linguist-generated
+review/checks/** linguist-generated
+review/engines/** linguist-generated
+review/盲选.html linguist-generated
+engines/Godot/**/*.tscn linguist-generated
+licenses/** linguist-vendored
+assets/kenney/** linguist-vendored
+
+# Preserve bundled upstream notice texts verbatim.
+assets/kenney/*.txt -text -whitespace
+licenses/** -text -whitespace
+vendor/llama/LICENSE* -text -whitespace
+models/LICENSE* -text -whitespace

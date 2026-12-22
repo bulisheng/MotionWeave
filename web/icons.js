@@ -1,0 +1,41 @@
+const paths={
+  open:'M3 18V6a2 2 0 0 1 2-2h5l3 3h6a2 2 0 0 1 2 2v1M3 19l3-8h16l-3 9H4Z',
+  save:'M5 3h12l4 4v14H3V3Zm2 0v6h9V3M7 21v-7h10v7',
+  export:'M12 3v12m-4-4 4 4 4-4M4 15v5h16v-5',
+  plus:'M12 5v14M5 12h14',minus:'M5 12h14',close:'M6 6l12 12M18 6 6 18',
+  undo:'M9 5 3 11l6 6M3 11h12q6 0 6 8',redo:'m15 5 6 6-6 6m6-6H9q-6 0-6 8',
+  help:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM9.1 8.7c.2-3.4 6.4-3.4 6.4.2 0 2.7-3.5 2.4-3.5 5m0 3.2v.1',
+  arrow:'m6 9 6 6 6-6',right:'m9 6 6 6-6 6',up:'m6 15 6-6 6 6',
+  rotate:'M3 11a9 9 0 1 1 3 8M3 4v7h7M12 11v2',
+  move:'M12 2v20M2 12h20M9 5l3-3 3 3m-6 14 3 3 3-3M5 9l-3 3 3 3m14-6 3 3-3 3',
+  ik:'M4 18 12 5l8 10M6.5 18.5a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0Zm8-13a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0ZM17 19l3-4-5-1',
+  pointer:'M4 3 20 11l-7 2 4 7-3 1-4-7-5 5Z',
+  fit:'M9 3H3v6m12-6h6v6M9 21H3v-6m12 6h6v-6M8 12h8M12 8v8',
+  center:'M5 12a7 7 0 1 0 14 0 7 7 0 1 0-14 0Zm7-10v5m0 10v5M2 12h5m10 0h5',
+  bone:'M8 16 16 8m-8 8a3 3 0 1 1-6 0 3 3 0 1 1 6 0Zm14-10a3 3 0 1 1-6 0 3 3 0 1 1 6 0ZM5 13l12-9M8 18 21 8',
+  tree:'M4 5h6v5H4ZM14 14h6v5h-6ZM7 10v6.5h7',
+  layer:'m3 7 9-5 9 5-9 5Zm0 5 9 5 9-5M3 17l9 5 9-5',
+  search:'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0Zm-2 5 6 6',
+  clips:'M3 5h18v15H3ZM3 10h18M6 5l3 5m3-5 3 5m3-5 3 5',
+  play:'M6 4v16l14-8Z',pause:'M7 5h3v14H7Zm7 0h3v14h-3Z',start:'M5 5v14m13-13L9 12l9 6Z',
+  next:'M19 5v14M6 6l9 6-9 6Z',loop:'m17 2 4 4-4 4M3 11V9q0-3 3-3h15M7 22l-4-4 4-4m14-1v2q0 3-3 3H3',
+  diamond:'m12 3 9 9-9 9-9-9Z',key:'m12 3 9 9-9 9-9-9ZM9 12h6m-3-3v6',
+  grid:'M3 3h7v7H3Zm11 0h7v7h-7ZM3 14h7v7H3Zm11 0h7v7h-7Z',
+  ghost:'M4 21v-10A8 8 0 1 1 20 11v10l-4-3-4 3-4-3ZM9 10v2m6-2v2',
+  spark:'M10 3Q9 11 2 12q7 1 8 9 1-8 8-9-7-1-8-9Zm9-2v6m-3-3h6m-2 12v5m-2.5-2.5h5',
+  send:'M5 12h14m-6-6 6 6-6 6',image:'M2 4h20v16H2Zm0 13 6-5 5 4 4-6 5 5M10 9a1.4 1.4 0 1 1-2.8 0 1.4 1.4 0 0 1 2.8 0Z',
+  adjust:'M3 6h7m4 0h7M3 12h12m4 0h2M3 18h3m4 0h11M10 4h4v4h-4ZM15 10h4v4h-4ZM6 16h4v4H6Z',
+  pen:'M4 16 16 4l4 4L8 20l-5 1ZM13 7l4 4',more:'M5 12h.1m6.9 0h.1m6.9 0h.1',
+  copy:'M9 8h11v13H9ZM5 16H3V3h11v2',trash:'M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7',
+  clock:'M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM12 6v6l4 2',ok:'m4 12 5 5L20 6',
+  eye:'M2 12s3-7 10-7 10 7 10 7-3 7-10 7S2 12 2 12Zm13 0a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  link:'M10 14 14 10M9 7l2-2a5 5 0 0 1 7 7l-2 2m-1 3-2 2a5 5 0 0 1-7-7l2-2',
+  settings:'M12 3l3 2 4 .5.5 4 2 2.5-2 3-.5 4-4 .5-3 2-3-2L5 19l-.5-4-2-3 2-3L5 5l4-.5ZM15 12a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
+  terminal:'m4 5 7 7-7 7m9 0h7',folder:'M2 5h8l2 2h10v13H2Z',
+  info:'M21 12a9 9 0 1 1-18 0 9 9 0 1 1 18 0ZM12 10v6m0-9v.1',
+  lock:'M5 11h14v10H5ZM8 11V7a4 4 0 0 1 8 0v4m-4 4v2',exit:'M10 4H4v16h6M9 12h12m-5-5 5 5-5 5'
+};
+export function icon(name,size=16){
+  return '<svg width="'+size+'" height="'+size+'" viewBox="0 0 24 24" fill="'+(['play','pause'].includes(name)?'currentColor':'none')+'" stroke="currentColor" stroke-width="'+(name==='more'?4:1.8)+'" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="'+(paths[name]||paths.info)+'"/></svg>';
+}
+export function icons(root=document){root.querySelectorAll('[data-i]').forEach(el=>{el.innerHTML=icon(el.dataset.i,el.dataset.size||16)})}

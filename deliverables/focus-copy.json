@@ -1,0 +1,19 @@
+{
+  "prompt": "做一个叫“拾刻”的专注计时 App，清爽柔和，浅色杏橙主题，两行主标题写出开始专注的轻松感，适配网页分栏与手机引导页。",
+  "plan": {
+    "brand": "拾刻",
+    "overline": "专注计时",
+    "title1": "轻轻一点",
+    "title2": "开始专注",
+    "description": "把计时交给拾刻，安心做好眼前这一件事。",
+    "button": "开始计时",
+    "palette": "apricot",
+    "subject": "dawn",
+    "layout": "split"
+  },
+  "model": {
+    "provider": "codex",
+    "model": "gpt-6.3-astra",
+    "elapsed": 6.87
+  }
+}

@@ -1,0 +1,36 @@
+name: "给织动提建议 · Feature request"
+description: "告诉我你想做什么，或者哪一步最费时间。What would make your work easier?"
+title: "[Idea] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        谢谢你试用织动！一句具体的使用场景就很有帮助。这里公开可见，请不要附上账号、密钥、完整日志或未公开的作品。
+        Thanks for trying MotionWeave. This is public. Please leave out credentials, logs and private artwork.
+  - type: dropdown
+    id: area
+    attributes:
+      label: "哪部分最需要改进？ · Area"
+      options:
+        - "角色或骨骼动画 · Characters & rigging"
+        - "地图与视差 · Maps"
+        - "App 与网页素材 · Design boards"
+        - "美术风格与一致性 · Art direction"
+        - "Godot 或 Unity · Engines"
+        - "模型、命令行与 MCP · Models & automation"
+        - "上手、翻译或其他 · Getting started, translations or other"
+    validations:
+      required: true
+  - type: textarea
+    id: goal
+    attributes:
+      label: "你在做什么，希望哪一步更简单？ · Your goal and the friction"
+      placeholder: "我在给一组角色换装。希望换衣服时保留原来的脸和整套动作。"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: "理想结果 · What would success look like?"
+      description: "可以说说现在怎么解决，或用公开样例举例。You can refer to the bundled examples."

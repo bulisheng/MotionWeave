@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "motionweave": {
+      "command": "C:\\MotionWeave-Studio3\\Windows\\mw.exe",
+      "args": ["mcp"]
+    }
+  }
+}

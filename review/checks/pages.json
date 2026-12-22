@@ -1,0 +1,311 @@
+{
+  "blind": {
+    "samples": 4,
+    "uniqueOrdersIn10Loads": 9,
+    "network": 0,
+    "checked": [
+      "gate",
+      "reveal",
+      "undo",
+      "feedback escape",
+      "file",
+      "dedup",
+      "foreign poll",
+      "tally"
+    ],
+    "humanBallots": 0
+  },
+  "focus": [
+    {
+      "width": 1440,
+      "height": 900,
+      "excess": 0,
+      "layout": "web",
+      "label": "开始计时",
+      "button": [
+        92,
+        706,
+        248,
+        70
+      ],
+      "minText": 26,
+      "resetOverlap": 0
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "excess": 0,
+      "layout": "web",
+      "label": "开始计时",
+      "button": [
+        65,
+        566,
+        176,
+        50
+      ],
+      "minText": 19,
+      "resetOverlap": 0
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "excess": 0,
+      "layout": "web",
+      "label": "开始计时",
+      "button": [
+        49,
+        649,
+        132,
+        44
+      ],
+      "minText": 14,
+      "resetOverlap": 0
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "excess": 0,
+      "layout": "app",
+      "label": "开始计时",
+      "button": [
+        25,
+        731,
+        340,
+        59
+      ],
+      "minText": 16,
+      "resetOverlap": 0
+    },
+    {
+      "width": 320,
+      "height": 693,
+      "excess": 0,
+      "layout": "app",
+      "label": "开始计时",
+      "button": [
+        21,
+        600,
+        279,
+        48
+      ],
+      "minText": 13,
+      "resetOverlap": 0
+    }
+  ],
+  "post": [
+    {
+      "width": 1440,
+      "height": 900,
+      "excess": 0,
+      "layout": "web",
+      "label": "查看信使原画",
+      "button": [
+        83,
+        705,
+        224,
+        60
+      ],
+      "minText": 26
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "excess": 0,
+      "layout": "web",
+      "label": "查看信使原画",
+      "button": [
+        59,
+        565,
+        159,
+        44
+      ],
+      "minText": 19
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "excess": 0,
+      "layout": "web",
+      "label": "查看信使原画",
+      "button": [
+        44,
+        648,
+        119,
+        44
+      ],
+      "minText": 14
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "excess": 0,
+      "layout": "app",
+      "label": "查看信使原画",
+      "button": [
+        25,
+        731,
+        340,
+        59
+      ],
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "height": 693,
+      "excess": 0,
+      "layout": "app",
+      "label": "查看信使原画",
+      "button": [
+        21,
+        600,
+        279,
+        48
+      ],
+      "minText": 13
+    }
+  ],
+  "valley": [
+    {
+      "width": 1440,
+      "height": 900,
+      "excess": 0,
+      "layout": "web",
+      "label": "放大路线图",
+      "button": [
+        1048,
+        755,
+        295,
+        58
+      ],
+      "minText": 25
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "excess": 0,
+      "layout": "web",
+      "label": "放大路线图",
+      "button": [
+        745,
+        601,
+        210,
+        44
+      ],
+      "minText": 18
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "excess": 0,
+      "layout": "web",
+      "label": "放大路线图",
+      "button": [
+        559,
+        675,
+        157,
+        44
+      ],
+      "minText": 14
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "excess": 0,
+      "layout": "app",
+      "label": "放大路线图",
+      "button": [
+        25,
+        731,
+        340,
+        59
+      ],
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "height": 693,
+      "excess": 0,
+      "layout": "app",
+      "label": "放大路线图",
+      "button": [
+        21,
+        600,
+        279,
+        48
+      ],
+      "minText": 13
+    }
+  ],
+  "repair": [
+    {
+      "width": 1440,
+      "height": 900,
+      "excess": 0,
+      "layout": "web",
+      "label": "看师傅修灯",
+      "button": [
+        83,
+        705,
+        224,
+        60
+      ],
+      "minText": 26
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "excess": 0,
+      "layout": "web",
+      "label": "看师傅修灯",
+      "button": [
+        59,
+        565,
+        159,
+        44
+      ],
+      "minText": 19
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "excess": 0,
+      "layout": "web",
+      "label": "看师傅修灯",
+      "button": [
+        44,
+        648,
+        119,
+        44
+      ],
+      "minText": 14
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "excess": 0,
+      "layout": "app",
+      "label": "看师傅修灯",
+      "button": [
+        25,
+        731,
+        340,
+        59
+      ],
+      "minText": 16
+    },
+    {
+      "width": 320,
+      "height": 693,
+      "excess": 0,
+      "layout": "app",
+      "label": "看师傅修灯",
+      "button": [
+        21,
+        600,
+        279,
+        48
+      ],
+      "minText": 13
+    }
+  ]
+}

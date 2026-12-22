@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; form-action 'none'; base-uri 'none'">
+<title>盲选看稿 · 织动</title>
+<style>
+*{box-sizing:border-box}
+:root{--paper:#f5f2e9;--edge:#cdd0c3;--ink:#182e2a;--note:#455951;--accent:#b43826;--white:#fffef8}
+body{margin:0 auto;max-width:1700px;padding:24px clamp(16px,4vw,72px) 40px;background:var(--paper);color:var(--ink);font:15px/1.6 "Microsoft YaHei",system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button,.file{cursor:pointer;border:1px solid var(--edge);background:var(--white);padding:10px 20px;border-radius:4px}
+button:hover,.file:hover{border-color:var(--ink)}button:focus-visible,input:focus-visible,textarea:focus-visible,.file:focus-within{outline:3px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}header,footer,.line,.marker,.actions{display:flex;align-items:center;gap:15px;flex-wrap:wrap}
+header{padding-bottom:18px;border-bottom:2px solid var(--ink);justify-content:space-between}
+header b{font-size:19px;letter-spacing:1px}h1:focus{outline:none}
+small,.note,footer{color:var(--note);font-size:13px}
+.marker{font:600 14px Consolas,monospace;letter-spacing:1px;gap:9px}.marker i{background:var(--edge);height:5px;width:30px}.marker .on{background:var(--accent)}
+main{margin:24px auto 28px}
+h1,h2{font-family:"STZhongsong","Songti SC",serif;line-height:1.45;margin:9px 0 6px;text-wrap:balance}
+h1{font-size:clamp(23px,2.1vw,34px)}
+h2{font-size:21px}p{margin:8px 0;overflow-wrap:anywhere}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(8px,1.3vw,24px);margin:22px auto 17px}
+figure{margin:0}figcaption{display:flex;align-items:center;justify-content:space-between;padding:0 0 6px;color:var(--note);font-size:13px}
+figcaption b{font:700 20px Georgia;color:var(--ink)}.art{background:#eeeadf;display:grid;place-items:center;padding:0;width:100%;border-color:#c7cabb;overflow:hidden;border-radius:2px}
+.art img{max-width:100%;width:auto;max-height:47vh;display:block}.shape .art{padding:72px 0;background:#f3ebd6;cursor:default}.shape img{width:48px;height:48px;max-height:48px}
+.shape{max-width:780px;margin:34px auto}.shape .art:hover{border-color:var(--edge)}
+fieldset{border:0;margin:0 0 20px;padding:0;min-width:0}legend,.field{font-weight:600;padding:0 0 8px;display:block}
+.options{display:flex;gap:8px;flex-wrap:wrap}.options label{cursor:pointer;display:flex;align-items:center;border:1px solid var(--edge);border-radius:4px;gap:6px;padding:9px 16px;background:var(--white);font-size:14px}
+.options label:has(:checked){color:#fff;background:var(--ink);border-color:var(--ink)}input{accent-color:var(--accent);margin:0 4px 0 0}
+.inputs{display:grid;grid-template-columns:1fr 1fr;gap:12px 30px;margin-top:20px}.inputs.single{grid-template-columns:1fr}
+textarea{width:100%;border-radius:4px;padding:10px 12px;background:var(--white);border:1px solid var(--edge);resize:vertical}
+.actions{justify-content:flex-end;margin-top:14px}.primary{background:var(--ink);border-color:var(--ink);color:var(--white)}
+.primary:hover{background:#2b5148}.primary:disabled{opacity:.43;cursor:default}footer{border-top:1px solid var(--edge);padding:15px 0;justify-content:space-between}
+dialog{max-width:96vw;max-height:96vh;border:0;background:var(--paper);padding:14px}
+dialog img{max-width:100%;display:block;margin:10px auto 0}dialog::backdrop{background:#0b1514cd}
+#frames{display:flex;gap:10px;align-items:center;justify-content:center}#phase{width:min(350px,45vw)}
+.result{border-top:1px solid var(--edge);padding:18px 0}.tone{font-weight:600;color:#a43222}
+.file{position:relative;display:inline-block;margin:10px 8px 8px 0}.file input{position:absolute;width:100%;height:100%;opacity:0;inset:0;cursor:pointer}
+#summary{padding:15px 0}details{margin-top:30px;border-top:1px solid var(--edge);padding-top:16px}summary{cursor:pointer}
+@media(max-width:760px){body{padding-top:15px}.inputs{grid-template-columns:1fr;gap:0}header b{font-size:16px}.actions button{flex:1;padding:9px}.marker i{width:15px}
+.grid:not(.shape){grid-template-columns:1fr}.shape .art{padding:50px 0}.options label{padding:8px 10px;font-size:14px}.art img{max-height:40vh}main{margin-top:20px}.result{padding:15px 0}}
+</style>
+</head>
+<body>
+<header><b>盲选看稿</b><div id="marker" class="marker"></div></header>
+<main id="review">
+<h1 id="task" tabindex="-1"></h1><p class="note" id="hint"></p>
+<div class="grid" id="grid">
+<figure><figcaption><b>A</b><span></span></figcaption><button type="button" class="art" aria-label="放大 A 稿"><img alt="A 稿"></button></figure>
+<figure><figcaption><b>B</b><span></span></figcaption><button type="button" class="art" aria-label="放大 B 稿"><img alt="B 稿"></button></figure>
+</div>
+<label id="frames" hidden>对照姿势<input type="range" id="phase" min="0" max="4" value="0"><span id="instant"></span></label>
+<form id="form">
+<div class="inputs" id="inputs">
+<fieldset><legend id="question">哪一版更适合这个场景？</legend><div class="options" id="choice"></div></fieldset>
+<fieldset id="style"><legend>哪一版看起来更像套用模板？</legend><div class="options" id="stock"></div></fieldset>
+</div>
+<label class="field" for="feedback">你从哪里看出来的？ <small>选填</small></label>
+<textarea rows="2" id="feedback" maxlength="360" placeholder="写下具体位置和理由，或最想改的一处。请勿填写个人信息。"></textarea>
+<div class="actions"><button type="button" id="prev">上一组</button><button class="primary" id="forward" disabled>下一组</button></div>
+</form>
+</main>
+<main id="done" hidden>
+<h1 id="answer" tabindex="-1">你的选择</h1>
+<p class="note">已揭晓本轮顺序。每一组的左右位置独立随机，只有你下载的文件会保留。刷新会重新开始。</p>
+<div id="results"></div><div class="line"><button class="primary" id="download">下载本轮意见 JSON</button><button id="restart">重新开始</button></div>
+</main>
+<footer><span>全程本地 · 不记名 · 不上传 · 提交全部选择后显示版本</span><span id="code"></span></footer>
+<details id="tally"><summary>收集人入口　汇总同一套题的意见文件</summary>
+<p class="note">选择已收回的 JSON 文件。每次读取当前选中的整批，按本轮编号排除重复文件。无法核实填写人身份。汇总只报告票数。</p>
+<label class="file">选择意见文件<input type="file" id="files" multiple accept=".json"></label><button id="saveSummary" hidden>下载汇总</button><div id="summary" role="status"></div>
+</details>
+<dialog id="zoom"><button type="button" id="close">关闭大图</button><img alt="原图"></dialog>
+<script type="application/json" id="content">__CONTENT__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const all=selector=>Array.from(document.querySelectorAll(selector));
+const data=JSON.parse($('content').textContent);
+const bits=n=>Array.from(crypto.getRandomValues(new Uint8Array(n)));
+const id=bits(12).map(n=>n.toString(16).padStart(2,'0')).join('');
+const rows=data.groups.map((g,i)=>({i,flip:bits(1)[0]%2,choice:null,stock:null,note:''}));
+let at=0,final=null,summary=null;
+const neutral={same:'无明显差别',neither:'两版都不合适',unknown:'看不出来',both:'两版都像',none:'两版都不像'};
+const words=(i,v)=>v===0||v===1?data.groups[i].labels[v]:neutral[v]||'未作答';
+function add(node,tag,title,cls=''){const el=document.createElement(tag);el.textContent=title;el.className=cls;node.append(el);return el}
+function field(target,key,options){
+ const el=$(target);el.replaceChildren();
+ for(const [v,text] of options){
+  const label=add(el,'label',''),input=document.createElement('input');input.type='radio';input.name=key;input.value=v;input.checked=rows[at][key]===v;
+  input.onchange=()=>{rows[at][key]=v;canGo()};label.append(input,document.createTextNode(text))
+ }
+}
+const group=()=>data.groups[at];
+function canGo(){$('forward').disabled=rows[at].choice===null||(group().mode!=='shape'&&rows[at].stock===null)}
+function frame(){
+ const n=Number($('phase').value);
+ all('.art img').forEach((img,i)=>img.src=group().arts[i^rows[at].flip][n]);
+ $('instant').textContent=(n+1)+' / '+group().arts[0].length
+}
+function show(){
+ const g=group(),shape=g.mode==='shape';
+ $('marker').textContent=(at+1)+' / '+rows.length+' ';
+ rows.forEach((_,i)=>add($('marker'),'i','',i<=at?'on':''));
+ $('task').textContent=g.task;
+ $('hint').textContent=shape?'以 48 像素查看两个剪影。按第一眼判断，可以选看不出来。':'先看用途，再看画面。点击图像可放大，按 Esc 返回。';
+ $('grid').classList.toggle('shape',shape);
+ all('figcaption span').forEach(el=>el.textContent=shape?'48 × 48':'查看大图');
+ all('.art').forEach((btn,i)=>{btn.disabled=shape;btn.onclick=()=>{$('zoom').querySelector('img').src=btn.querySelector('img').src;$('zoom').showModal()}});
+ $('style').hidden=shape;$('frames').hidden=g.arts[0].length===1;$('phase').value='0';frame();
+ $('inputs').classList.toggle('single',shape);
+ $('question').textContent=shape?'选择你认出的剪影':'哪一版更符合用途？';
+ const pair=[['a','A'],['b','B']];
+ field('choice','choice',pair.concat(shape?[['unknown','看不出来']]:[['same',neutral.same],['neither',neutral.neither]]));
+ field('stock','stock',shape?[]:pair.concat([['both',neutral.both],['none',neutral.none],['unknown',neutral.unknown]]));
+ $('feedback').value=rows[at].note;
+ $('prev').hidden=!at;
+ $('forward').textContent=at===rows.length-1?'完成并揭晓':'下一组';canGo();window.scrollTo(0,0);
+}
+function real(row,key){return row[key]==='a'?row.flip:row[key]==='b'?1-row.flip:row[key]}
+function save(value,title){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:'application/json'}));a.download=title+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
+function reveal(){
+ $('review').hidden=true;$('done').hidden=false;$('marker').textContent='已完成 '+rows.length+' 组';
+ final={format:'mw-ballot-1',poll:data.poll,id,answers:rows.map(row=>{
+  const i=row.i,choice=real(row,'choice'),stock=real(row,'stock'),g=data.groups[i];
+  const result=add($('results'),'section','','result');
+  add(result,'h2',(i+1)+'　'+g.task);
+  add(result,'p','A 为'+words(i,row.flip)+'　·　B 为'+words(i,1-row.flip),'note');
+  add(result,'p',(g.mode==='shape'?'选中的剪影　':'符合用途　')+words(i,choice)+(stock===null?'':'　　　像套用模板　'+words(i,stock)),'tone');
+  if(row.note)add(result,'p',row.note);
+  return {i,flip:row.flip,choice,stock,note:row.note}
+ })};
+ $('answer').focus();window.scrollTo(0,0)
+}
+$('form').onsubmit=e=>{e.preventDefault();if($('forward').disabled)return;if(at===rows.length-1)reveal();else{at++;show();$('task').focus()}};
+$('feedback').oninput=e=>rows[at].note=e.target.value;
+$('phase').oninput=frame;$('prev').onclick=()=>{at--;show();$('task').focus()};
+$('close').onclick=()=>$('zoom').close();$('download').onclick=()=>save(final,'看稿意见-'+id.slice(0,8));
+$('restart').onclick=()=>{if(confirm('已下载需要的意见文件吗？重新开始会清空本轮回答。'))location.reload()};
+$('code').textContent='编号 '+data.poll.slice(0,8).toUpperCase();
+$('files').onchange=async ev=>{
+ const target=$('summary');target.replaceChildren();$('saveSummary').hidden=true;
+ const seen=new Set();let bad=0,duplicate=0;
+ const result=data.groups.map(g=>({task:g.task,labels:g.labels,choice:{},stock:{},feedback:[]}));
+ const files=Array.from(ev.target.files);if(files.length>500){target.textContent='每次至多读取 500 份。';return}
+ for(const file of files){
+  try{
+   if(file.size>64000)throw Error();
+   const ballot=JSON.parse(await file.text());
+   if(ballot.format!=='mw-ballot-1'||ballot.poll!==data.poll||!/^[a-f0-9]{24}$/.test(ballot.id)||!Array.isArray(ballot.answers)||ballot.answers.length!==rows.length)throw Error();
+   ballot.answers.forEach((r,i)=>{
+    const shape=data.groups[i].mode==='shape';
+    if(r.i!==i||![0,1].includes(r.flip)||typeof r.note!=='string'||r.note.length>360||!(shape?[0,1,'unknown']:[0,1,'same','neither']).includes(r.choice)||
+      !(shape?[null]:[0,1,'both','none','unknown']).includes(r.stock))throw Error()
+   });
+   if(seen.has(ballot.id)){duplicate++;continue}seen.add(ballot.id);
+   ballot.answers.forEach((r,i)=>{
+    for(const k of ['choice','stock'])if(r[k]!==null){const tag=String(r[k]);result[i][k][tag]=(result[i][k][tag]||0)+1}
+    if(r.note)result[i].feedback.push({a:r.flip,note:r.note})
+   })
+  }catch{bad++}
+ }
+ add(target,'p','有效 '+seen.size+' 份　·　重复 '+duplicate+' 份　·　格式无效或题目不同 '+bad+' 份');
+ if(!seen.size)return;
+ result.forEach((group,i)=>{
+  const section=add(target,'div','','result');
+  add(section,'h2',group.task);
+  for(const k of ['choice','stock']){
+   const counts=Object.entries(group[k]).map(([key,count])=>words(i,key==='0'||key==='1'?Number(key):key)+' '+count+' 票');
+   if(counts.length)add(section,'p',(k==='choice'?'选择　':'像套用模板　')+counts.join('　'))
+  }
+  for(const r of group.feedback)add(section,'p','A 为'+words(i,r.a)+'时的意见　'+r.note,'note')
+ });
+ summary={format:'mw-tally-1',poll:data.poll,total:seen.size,duplicate,invalid:bad,result};
+ $('saveSummary').hidden=false;
+};
+$('saveSummary').onclick=()=>save(summary,'意见汇总-'+data.poll.slice(0,8));
+show();
+</script></body></html>
